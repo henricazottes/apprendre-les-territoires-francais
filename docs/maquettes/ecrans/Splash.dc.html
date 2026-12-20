@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Splash screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="./theme.css" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes dot{0%,100%{opacity:0.35}50%{opacity:1}}
+.bob{animation:bob 1.6s ease-in-out infinite}
+.dot{animation:dot 1.2s ease-in-out infinite}
+</style>
+</helmet>
+<div class="screen" style="background: var(--accent); color: var(--white); width: 390px; height: 844px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 32px 28px">
+  <div style="position: relative; width: 300px; height: 300px">
+      <img class="bob" src="/_blob/83a1f32fdc46ff0da6f7c4aae44eec15" alt="" style="animation-delay: -0.00s; position: absolute; left: 130px; top: 10px; width: 39px; height: 39px; object-fit: contain">
+      <img class="bob" src="/_blob/85e0e352f90ae693823589813fc1a8e3" alt="" style="animation-delay: -0.13s; position: absolute; left: 196px; top: 30px; width: 39px; height: 39px; object-fit: contain">
+      <img class="bob" src="/_blob/12bd4377db8fdc28f524ad5bceaacc20" alt="" style="animation-delay: -0.26s; position: absolute; left: 240px; top: 80px; width: 39px; height: 39px; object-fit: contain">
+      <img class="bob" src="/_blob/7b7fcd874546a1262cde91bd340c90f1" alt="" style="animation-delay: -0.39s; position: absolute; left: 249px; top: 148px; width: 39px; height: 39px; object-fit: contain">
+      <img class="bob" src="/_blob/55f118bf10424daf849fab9ed3914e22" alt="" style="animation-delay: -0.52s; position: absolute; left: 221px; top: 209px; width: 39px; height: 39px; object-fit: contain">
+      <img class="bob" src="/_blob/00924b3459fc7c7656d3e620d4b20614" alt="" style="animation-delay: -0.65s; position: absolute; left: 164px; top: 246px; width: 39px; height: 39px; object-fit: contain">
+      <img class="bob" src="/_blob/2806e0cb2ed37dff2e0e584b1ba071ae" alt="" style="animation-delay: -0.78s; position: absolute; left: 97px; top: 246px; width: 39px; height: 39px; object-fit: contain">
+      <img class="bob" src="/_blob/68af65b8228d6f0cd429a4060298014c" alt="" style="animation-delay: -0.91s; position: absolute; left: 40px; top: 209px; width: 39px; height: 39px; object-fit: contain">
+      <img class="bob" src="/_blob/ab240b69d568c835c0db1409a3ce7f9e" alt="" style="animation-delay: -1.04s; position: absolute; left: 12px; top: 148px; width: 39px; height: 39px; object-fit: contain">
+      <img class="bob" src="/_blob/cacd5e34be7d0a3fa98c920573f1ece5" alt="" style="animation-delay: -1.17s; position: absolute; left: 21px; top: 80px; width: 39px; height: 39px; object-fit: contain">
+      <img class="bob" src="/_blob/84f627323cfa4b3b4e7496576df6427b" alt="" style="animation-delay: -1.30s; position: absolute; left: 66px; top: 30px; width: 39px; height: 39px; object-fit: contain">
+    <img class="bob" src="/_blob/f0a47d284ac499cbeba85f22dc597920" alt="" style="position: absolute; left: 66px; top: 66px; width: 168px; height: 168px; object-fit: contain">
+  </div>
+  <div style="text-align: center">
+    <div style="font-size: var(--fs-lg); font-weight: 800; letter-spacing: 0.02em; opacity: 0.95">Apprendre les</div>
+    <h1 style="margin: 2px 0 0; font-size: var(--fs-hero); font-weight: 900; line-height: 1.05">Territoires<br>Français</h1>
+  </div>
+  <div style="position: absolute; bottom: 48px; display: flex; gap: 8px" aria-hidden="true">
+    <span class="dot" style="width: 10px; height: 10px; border-radius: 50%; background: var(--surface)"></span>
+    <span class="dot" style="animation-delay: 0.2s; width: 10px; height: 10px; border-radius: 50%; background: var(--surface)"></span>
+    <span class="dot" style="animation-delay: 0.4s; width: 10px; height: 10px; border-radius: 50%; background: var(--surface)"></span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

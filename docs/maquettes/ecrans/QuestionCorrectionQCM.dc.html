@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Correction : QCM</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="./theme.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--ink)}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="screen" style="width: 390px; height: 844px; padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+  <header style="display: flex; align-items: center; gap: 12px">
+    <a class="btn-icon" href="QuitterSession.dc.html" aria-label="Quitter la partie">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D1442" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+    <div style="flex: 1; height: 12px; border-radius: var(--r-pill); background: var(--neutral); overflow: hidden"><div style="width: 35%; height: 100%; background: var(--accent); border-radius: var(--r-xs)"></div></div>
+    <span style="font-size: var(--fs-md); font-weight: 900">7/20</span>
+  </header>
+
+  <div style="background: var(--ink); color: var(--white); border-radius: var(--r-xl); padding: 14px 20px 16px; text-align: center">
+    <div style="font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--yellow)">Numéro</div>
+    <div style="font-size: var(--fs-display); font-weight: 900; line-height: 1.05">35</div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 8px; background: var(--ok-soft); border: 2px solid var(--ok); border-radius: var(--r-md); padding: 10px 14px">
+      <span style="width: 26px; height: 26px; border-radius: 50%; background: var(--ok); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: var(--fs-md); font-weight: 900; flex: none">✓</span>
+      <div style="flex: 1"><div style="font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; color: var(--ok-ink)">Nom</div><div style="font-size: var(--fs-md); font-weight: 900">Ille-et-Vilaine</div></div>
+    </div>
+    <div style="background: var(--ko-soft); border: 2px solid var(--ko); border-radius: var(--r-md); padding: 12px">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-left: 2px">
+        <span style="width: 26px; height: 26px; border-radius: 50%; background: var(--ko); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: var(--fs-md); font-weight: 900">✕</span>
+        <span style="font-size: var(--fs-md); font-weight: 900">Préfecture</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <div style="height: 52px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: var(--fs-md); font-weight: 800; background: var(--surface); color: var(--outline)">Montpellier</div>
+        <div style="height: 52px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: var(--fs-md); font-weight: 800; background: var(--ok); color: var(--white)">✓ Rennes</div>
+        <div style="height: 52px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: var(--fs-md); font-weight: 800; background: var(--ko); color: var(--white)">✕ Tours</div>
+        <div style="height: 52px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: var(--fs-md); font-weight: 800; background: var(--surface); color: var(--outline)">Châteauroux</div>
+      </div>
+      <div style="font-size: var(--fs-sm); font-weight: 700; margin-top: 10px">Vous avez choisi <strong>Tours</strong> : c'est la préfecture de l'Indre-et-Loire (37).</div>
+    </div>
+  </div>
+
+  <a class="btn btn-primary" href="QuestionSaisie.dc.html" style="margin-top: auto">Suivant</a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

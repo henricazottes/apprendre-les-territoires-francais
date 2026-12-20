@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Calcul des résultats</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="./theme.css" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.04)}}
+@keyframes fill{from{width:8%}to{width:100%}}
+.bob{animation:bob 1.2s ease-in-out infinite}
+.bar{animation:fill 1.8s ease-in-out 1 forwards}
+</style>
+</helmet>
+<div class="screen" style="width: 390px; height: 844px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 24px">
+  <div style="position: relative; width: 320px; height: 320px">
+    <img class="bob" src="/_blob/112685fcb3cff276ed60c621bbf621e1" alt="" style="animation-delay: -0.00s; position: absolute; left: 139px; top: 11px; width: 42px; height: 42px; object-fit: contain">
+    <img class="bob" src="/_blob/79a3c880b6085bf6d00c5161a6249a21" alt="" style="animation-delay: -0.11s; position: absolute; left: 209px; top: 32px; width: 42px; height: 42px; object-fit: contain">
+    <img class="bob" src="/_blob/b9766aa4d74ca9c8392b927502251ed0" alt="" style="animation-delay: -0.22s; position: absolute; left: 256px; top: 86px; width: 42px; height: 42px; object-fit: contain">
+    <img class="bob" src="/_blob/2e676e84bab6b11c4a13fc51b508beed" alt="" style="animation-delay: -0.33s; position: absolute; left: 266px; top: 157px; width: 42px; height: 42px; object-fit: contain">
+    <img class="bob" src="/_blob/8d3f208d3bb374396c1284eda643ea4c" alt="" style="animation-delay: -0.44s; position: absolute; left: 236px; top: 223px; width: 42px; height: 42px; object-fit: contain">
+    <img class="bob" src="/_blob/82d716b369894c6ea7a194dfc3872116" alt="" style="animation-delay: -0.55s; position: absolute; left: 175px; top: 262px; width: 42px; height: 42px; object-fit: contain">
+    <img class="bob" src="/_blob/d8d10ded46382fb9cc37a4e7f87f7454" alt="" style="animation-delay: -0.66s; position: absolute; left: 103px; top: 262px; width: 42px; height: 42px; object-fit: contain">
+    <img class="bob" src="/_blob/71b2b9b5b74089301c9834758ceb51ee" alt="" style="animation-delay: -0.77s; position: absolute; left: 42px; top: 223px; width: 42px; height: 42px; object-fit: contain">
+    <img class="bob" src="/_blob/2324548df61af794168055dceb6b505f" alt="" style="animation-delay: -0.88s; position: absolute; left: 12px; top: 157px; width: 42px; height: 42px; object-fit: contain">
+    <img class="bob" src="/_blob/b16dbeb500477eb67cf87c23621e4488" alt="" style="animation-delay: -0.99s; position: absolute; left: 23px; top: 86px; width: 42px; height: 42px; object-fit: contain">
+    <img class="bob" src="/_blob/28c3c762811e2065af3e4d3d24cd7e8c" alt="" style="animation-delay: -1.10s; position: absolute; left: 70px; top: 32px; width: 42px; height: 42px; object-fit: contain">
+    <img class="bob" src="/_blob/deec6f5fe6a3681c869274923b5ab78a" alt="" style="position: absolute; left: 70px; top: 70px; width: 179px; height: 179px; object-fit: contain">
+  </div>
+  <div style="text-align: center">
+    <h1 style="margin: 0; font-size: var(--fs-xl); font-weight: 900">On fait les comptes…</h1>
+  </div>
+  <div style="width: 220px; height: 10px; border-radius: var(--r-pill); background: var(--line); overflow: hidden"><div class="bar" style="height: 100%; border-radius: var(--r-xs); background: var(--accent)"></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

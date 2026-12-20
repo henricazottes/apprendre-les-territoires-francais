@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Explorer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="./theme.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--ink)}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="screen" style="width: 390px; height: 844px; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 8px">
+    <div>
+      <h1 style="margin: 0; font-size: var(--fs-xl); font-weight: 900">Apprendre les Territoires Français</h1>
+    </div>
+    <a href="Profil.dc.html" aria-label="Profil" style="width: 44px; height: 44px; border-radius: 50%; background: var(--yellow); box-shadow: var(--shadow-btn-accent); display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 900; font-size: var(--fs-md)">H</a>
+  </header>
+
+  <div style="padding: 4px 16px 6px; display: flex; align-items: baseline; justify-content: space-between"><span style="font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Hexagone</span></div>
+  <div style="position: relative; margin: 0 16px; height: 330px; background: var(--surface); border-radius: var(--r-lg); border: 0; box-shadow: var(--shadow-btn); overflow: hidden">
+    <a href="ExplorerZoom.dc.html" aria-label="Explorer l'Hexagone" style="position: absolute; left: 21px; top: 10px; width: 320px; height: 305px"><img src="/_blob/7dda6131050d500e41a96d59b5ea3cf8" alt="Carte de France des départements avec leurs numéros" style="display: block; width: 320px; height: 305px"></a>
+    <a href="ExplorerZoom.dc.html" aria-label="Explorer Paris et la petite couronne" style="position: absolute; left: 10px; bottom: 10px; width: 66px; background: var(--bg); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; text-decoration: none">
+      <img src="/_blob/7421bd117d24b67317b6a026456c1c38" alt="Encart Paris et petite couronne" style="display: block; width: 62px; height: 56px; object-fit: contain; padding: 4px 3px 0; box-sizing: border-box">
+      <div style="font-size: var(--fs-xs); font-weight: 800; text-align: center; color: var(--ink); padding: 0 0 3px">Paris</div>
+    </a>
+  </div>
+
+  <div style="padding: 10px 16px 0; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: baseline; justify-content: space-between"><span style="font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Outre-mer</span></div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <a href="DomTom.dc.html" style="background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; min-width: 0"><img src="/_blob/98021327b9afc6f91e664d525056d6f4" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">971</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Guadeloupe</span></div></a>
+      <div style="background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; min-width: 0"><img src="/_blob/cf11dd4f5da886cba8464179d8bddd88" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">972</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Martinique</span></div></div>
+      <div style="background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; min-width: 0"><img src="/_blob/caeadb492077abeaa5ef33365ea88d2d" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">973</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Guyane</span></div></div>
+      <div style="background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; min-width: 0"><img src="/_blob/1b9190175286ed734c8a3ee60da9b418" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">974</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">La Réunion</span></div></div>
+      <div style="background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; min-width: 0"><img src="/_blob/9f2c54b2cdd8663fcce654753ed598bd" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">976</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Mayotte</span></div></div>
+      <div style="background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; min-width: 0"><img src="/_blob/5d7d126a8ecac5aaced3f4840e25bed2" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">975</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Saint-Pierre-et-Miquelon</span></div></div>
+      <div style="background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; min-width: 0"><img src="/_blob/e126aea198c0163b7b91d51cd9177086" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">977</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Saint-Barthélemy</span></div></div>
+      <div style="background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; min-width: 0"><img src="/_blob/7ed1d4553221e4058192da2d2fd3c4a9" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">978</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Saint-Martin</span></div></div>
+      <div style="background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; min-width: 0"><img src="/_blob/167d41b1759169628d54b2f35fa95085" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">986</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Wallis-et-Futuna</span></div></div>
+      <div style="background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; min-width: 0"><img src="/_blob/a6e0d9e5c2c12614aadfe96f450499c1" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">987</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Polynésie française</span></div></div>
+      <div style="background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; min-width: 0"><img src="/_blob/b3c8eaf17a4ba26a510958bad7491ea7" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">988</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Nouvelle-Calédonie</span></div></div>
+    </div>
+  </div>
+
+  <div style="margin-top: auto; padding: 8px 16px 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <a class="btn btn-training" href="SelectionRegion.dc.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"></path><path d="M22 9v6"></path></svg>
+      Entraînement
+    </a>
+    <a class="btn btn-quizz" href="QuizzSelection.dc.html">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 1-1 1.7V14"></path><circle cx="12" cy="18" r="0.8"></circle><circle cx="12" cy="12" r="10"></circle></svg>
+      Quizz
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

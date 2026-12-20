@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Sélecteur de territoire ouvert</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="./theme.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--ink)}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="screen" style="width: 390px; height: 844px">
+  <img src="/_blob/3da91477b20991e31d93a598dac51ccd" alt="Guadeloupe, titre 971 · Guadeloupe centré au-dessus, préfecture Basse-Terre" style="position: absolute; left: 25px; top: 140px; width: 340px; height: 340px">
+
+  <header style="position: absolute; left: 12px; right: 12px; top: 14px; display: flex; align-items: center; gap: 8px">
+    <a class="btn-icon" href="Main.dc.html" aria-label="Retour à l'accueil">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1442" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg>
+    </a>
+    <div style="flex: 1; min-width: 0; background: var(--surface); border-radius: var(--r-md); padding: 5px 12px"><div>
+      <div style="font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted)">Explorer</div>
+      <h1 style="margin: 0; font-size: var(--fs-lg); font-weight: 900; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">971 · Guadeloupe</h1></div>
+    </div>
+    <a class="btn-icon" href="ExplorerRecherche.dc.html" aria-label="Rechercher un territoire"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1442" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></a>
+    <button class="btn-icon" aria-label="Paramètres d'affichage">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D1442" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
+    </button>
+  </header>
+
+  <div style="position: absolute; right: 12px; top: 74px; display: flex; flex-direction: column; gap: 8px">
+    <button class="btn-icon" aria-label="Zoomer">+</button>
+    <button class="btn-icon" aria-label="Dézoomer">−</button>
+  </div>
+  <div style="position: absolute; inset: 0; background: rgba(29,20,66,0.35)"></div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: 26px 26px 0 0; box-shadow: var(--shadow-sheet); padding: 6px 0 14px">
+    <a href="DomTom.dc.html" aria-label="Fermer le sélecteur de territoire" style="position: absolute; left: 50%; top: -44px; transform: translateX(-50%); width: 150px; height: 46px; box-sizing: border-box; background: var(--surface); border-radius: 18px 18px 0 0; box-shadow: var(--shadow-sheet); clip-path: inset(-20px -20px 0 -20px); display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-size: var(--fs-sm); font-weight: 800; color: var(--ink)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D1442" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      Territoires
+    </a>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px; padding: 8px 14px 14px; max-height: 500px; overflow-y: auto">
+      <a href="ExplorerZoom.dc.html" style="min-width: 0; text-decoration: none; background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/207ace260ad001c8c8ad13339e6772f7" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Hexagone</span></div>
+      </a>
+      <div style="min-width: 0; text-decoration: none; background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/7421bd117d24b67317b6a026456c1c38" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Paris</span></div>
+      </div>
+      <a href="DomTom.dc.html" style="min-width: 0; text-decoration: none; background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/98021327b9afc6f91e664d525056d6f4" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">971</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Guadeloupe</span></div>
+      </a>
+      <div style="min-width: 0; text-decoration: none; background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/cf11dd4f5da886cba8464179d8bddd88" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">972</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Martinique</span></div>
+      </div>
+      <div style="min-width: 0; text-decoration: none; background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/caeadb492077abeaa5ef33365ea88d2d" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">973</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Guyane</span></div>
+      </div>
+      <div style="min-width: 0; text-decoration: none; background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/1b9190175286ed734c8a3ee60da9b418" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">974</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">La Réunion</span></div>
+      </div>
+      <div style="min-width: 0; text-decoration: none; background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/9f2c54b2cdd8663fcce654753ed598bd" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">976</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Mayotte</span></div>
+      </div>
+      <div style="min-width: 0; text-decoration: none; background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/5d7d126a8ecac5aaced3f4840e25bed2" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">975</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Saint-Pierre-et-Miquelon</span></div>
+      </div>
+      <div style="min-width: 0; text-decoration: none; background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/e126aea198c0163b7b91d51cd9177086" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">977</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Saint-Barthélemy</span></div>
+      </div>
+      <div style="min-width: 0; text-decoration: none; background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/7ed1d4553221e4058192da2d2fd3c4a9" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">978</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Saint-Martin</span></div>
+      </div>
+      <div style="min-width: 0; text-decoration: none; background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/167d41b1759169628d54b2f35fa95085" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">986</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Wallis-et-Futuna</span></div>
+      </div>
+      <div style="min-width: 0; text-decoration: none; background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/a6e0d9e5c2c12614aadfe96f450499c1" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">987</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Polynésie française</span></div>
+      </div>
+      <div style="min-width: 0; text-decoration: none; background: var(--surface); border: 0; box-shadow: var(--shadow-btn); border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/b3c8eaf17a4ba26a510958bad7491ea7" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">988</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Nouvelle-Calédonie</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

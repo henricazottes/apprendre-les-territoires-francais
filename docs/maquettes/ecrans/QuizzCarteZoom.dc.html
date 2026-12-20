@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Question lieu : carte en plein écran</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="./theme.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--ink)}
+</style>
+</helmet>
+<div class="screen theme-quizz" style="width: 390px; height: 844px">
+  <img src="/_blob/7fbc31f3c4b355139d583164ee35d615" alt="Carte en plein écran, zoomée sur la Bretagne ; le département touché est en couleur" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+  <header class="header" style="position: relative; padding-top: 14px">
+    <a class="btn-icon" href="QuizzCarte.dc.html" aria-label="Fermer la carte plein écran"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    <div style="flex: 1; min-width: 0; background: var(--ink); color: var(--white); border-radius: var(--r-md); padding: 8px 14px; display: flex; align-items: baseline; gap: 8px">
+      <span style="font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--yellow)">Où est</span>
+      <span style="font-size: var(--fs-lg); font-weight: 900">le 35 ?</span>
+    </div>
+  </header>
+  <div style="position: absolute; right: var(--page-x); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px">
+    <button class="btn-icon" aria-label="Zoomer">+</button>
+    <button class="btn-icon" aria-label="Dézoomer">−</button>
+  </div>
+  <div style="position: absolute; left: var(--page-x); right: var(--page-x); bottom: 24px; display: flex; flex-direction: column; gap: 10px">
+    <a class="btn btn-primary" href="QuizzCarte.dc.html">Choisir ce département</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

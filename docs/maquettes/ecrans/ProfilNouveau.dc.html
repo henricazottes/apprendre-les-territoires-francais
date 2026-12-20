@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Profil – nouvel utilisateur</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="./theme.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--ink)}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="screen" style="width: 390px; height: 1725px; padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+  <header style="display: flex; align-items: center; gap: 8px">
+    <a class="btn-icon" href="Main.dc.html" aria-label="Retour">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D1442" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <h1 class="page-title">Profil</h1>
+    <a class="btn-icon" href="Reglages.dc.html" aria-label="Réglages" style="margin-left: auto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D1442" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></a>
+  </header>
+
+  <div style="display: flex; align-items: center; gap: 16px">
+    <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--yellow); display: flex; align-items: center; justify-content: center; font-size: var(--fs-xxl); font-weight: 900; flex: none">H</div>
+    <div style="flex: 1">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <h2 style="margin: 0; font-size: var(--fs-xl); font-weight: 900">Héloïse</h2>
+        <button aria-label="Modifier le nom" style="width: 32px; height: 32px; border: 0; background: transparent; padding: 0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B5F8F" stroke-width="2.4" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path></svg>
+        </button>
+      </div>
+      <div style="font-size: var(--fs-md); color: var(--muted)">Débutant</div>
+    </div>
+  </div>
+
+  <section class="card" style="padding: 14px 14px 12px">
+    <div style="text-align: center; line-height: 1"><span style="font-size: var(--fs-hero); font-weight: 900">0</span><span style="font-size: var(--fs-lg); font-weight: 800; color: var(--muted)"> / 107</span></div>
+    <div style="text-align: center; font-size: var(--fs-sm); font-weight: 700; color: var(--muted); margin-top: 4px">territoires appris</div>
+    <div style="position: relative; width: 300px; height: 46px; margin: 14px auto 0">
+      <div style="position: absolute; left: 0; top: 7px; width: 300px; height: 6px; border-radius: var(--r-pill); background: var(--line)"></div>
+      
+      <div style="position: absolute; left: -10px; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--teal)"></div>
+      <span style="position: absolute; left: -14px; top: 26px; width: 28px; text-align: center; font-size: var(--fs-xs); font-weight: 800; color: var(--teal-ink)">0</span>
+      <div style="position: absolute; left: 21px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--neutral)"></div>
+      <span style="position: absolute; left: 13px; top: 26px; width: 28px; text-align: center; font-size: var(--fs-xs); font-weight: 800; color: var(--outline)">10</span>
+      <div style="position: absolute; left: 49px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--neutral)"></div>
+      <span style="position: absolute; left: 41px; top: 26px; width: 28px; text-align: center; font-size: var(--fs-xs); font-weight: 800; color: var(--outline)">20</span>
+      <div style="position: absolute; left: 76px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--neutral)"></div>
+      <span style="position: absolute; left: 68px; top: 26px; width: 28px; text-align: center; font-size: var(--fs-xs); font-weight: 800; color: var(--outline)">30</span>
+      <div style="position: absolute; left: 103px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--neutral)"></div>
+      <span style="position: absolute; left: 95px; top: 26px; width: 28px; text-align: center; font-size: var(--fs-xs); font-weight: 800; color: var(--outline)">40</span>
+      <div style="position: absolute; left: 130px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--neutral)"></div>
+      <span style="position: absolute; left: 122px; top: 26px; width: 28px; text-align: center; font-size: var(--fs-xs); font-weight: 800; color: var(--outline)">50</span>
+      <div style="position: absolute; left: 158px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--neutral)"></div>
+      <span style="position: absolute; left: 150px; top: 26px; width: 28px; text-align: center; font-size: var(--fs-xs); font-weight: 800; color: var(--outline)">60</span>
+      <div style="position: absolute; left: 185px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--neutral)"></div>
+      <span style="position: absolute; left: 177px; top: 26px; width: 28px; text-align: center; font-size: var(--fs-xs); font-weight: 800; color: var(--outline)">70</span>
+      <div style="position: absolute; left: 212px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--neutral)"></div>
+      <span style="position: absolute; left: 204px; top: 26px; width: 28px; text-align: center; font-size: var(--fs-xs); font-weight: 800; color: var(--outline)">80</span>
+      <div style="position: absolute; left: 239px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--neutral)"></div>
+      <span style="position: absolute; left: 231px; top: 26px; width: 28px; text-align: center; font-size: var(--fs-xs); font-weight: 800; color: var(--outline)">90</span>
+      <div style="position: absolute; left: 267px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--neutral)"></div>
+      <span style="position: absolute; left: 259px; top: 26px; width: 28px; text-align: center; font-size: var(--fs-xs); font-weight: 800; color: var(--outline)">100</span>
+      <div style="position: absolute; left: 294px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--neutral)"></div>
+      <span style="position: absolute; left: 286px; top: 26px; width: 28px; text-align: center; font-size: var(--fs-xs); font-weight: 800; color: var(--outline)">107</span>
+    </div>
+    <div style="text-align: center; font-size: var(--fs-sm); font-weight: 700; color: var(--muted)">Plus que 10 territoires avant le niveau 1 · Promeneur</div>
+  </section>
+
+  <section class="card" style="padding: 12px">
+    <h2 style="margin: 0 0 4px; font-size: var(--fs-md); font-weight: 900">Ma carte</h2>
+    <div style="font-size: var(--fs-sm); font-weight: 800; color: var(--muted); margin: 4px 0 4px">Hexagone</div>
+    <div style="position: relative; width: 340px; height: 324px; margin: 0 auto">
+      <img src="/_blob/23266af8d9c47257ca7382c1fafdbdef" alt="Carte de progression par département" style="display: block; width: 340px; height: 324px">
+      <div style="position: absolute; left: 0; bottom: 0; width: 66px; background: var(--bg); border: 0; border-radius: var(--r-sm); overflow: hidden">
+        <img src="/_blob/93952503d725de9d945b1a7b6c21db68" alt="Encart Paris et petite couronne" style="display: block; width: 62px; height: 56px; object-fit: contain; padding: 4px 3px 0; box-sizing: border-box">
+        <div style="font-size: var(--fs-xs); font-weight: 800; text-align: center; color: var(--ink); padding: 0 0 3px">Paris</div>
+      </div>
+    </div>
+    <div style="font-size: var(--fs-sm); font-weight: 800; color: var(--muted); margin: 6px 0 6px">Outre-mer</div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <div style="background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; min-width: 0"><img src="/_blob/018ec64e9be2bdb981669d55c1f68dc0" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--neutral); color: var(--ink); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">971</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Guadeloupe</span></div></div>
+      <div style="background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; min-width: 0"><img src="/_blob/87114851fa367acbb9a292672dd71bb9" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--neutral); color: var(--ink); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">972</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Martinique</span></div></div>
+      <div style="background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; min-width: 0"><img src="/_blob/94d2c96c0359a79d75f99f2096e5d755" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--neutral); color: var(--ink); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">973</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Guyane</span></div></div>
+      <div style="background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; min-width: 0"><img src="/_blob/c683996b27e4a08484c8c3ce071642d3" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--neutral); color: var(--ink); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">974</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">La Réunion</span></div></div>
+      <div style="background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; min-width: 0"><img src="/_blob/5b167fa3508ed619e518b1c33f07a697" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--neutral); color: var(--ink); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">976</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Mayotte</span></div></div>
+      <div style="background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; min-width: 0"><img src="/_blob/0261f9940bb97dbd9c6739f1139d28e6" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--neutral); color: var(--ink); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">975</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Saint-Pierre-et-Miquelon</span></div></div>
+      <div style="background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; min-width: 0"><img src="/_blob/cac7d04c4b6688968ba272c5c6d1ef3a" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--neutral); color: var(--ink); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">977</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Saint-Barthélemy</span></div></div>
+      <div style="background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; min-width: 0"><img src="/_blob/47ffb19c9ab972ab707367debcd47fa9" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--neutral); color: var(--ink); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">978</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Saint-Martin</span></div></div>
+      <div style="background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; min-width: 0"><img src="/_blob/f1aef643609071d621d99a425b83ed3f" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--neutral); color: var(--ink); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">986</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Wallis-et-Futuna</span></div></div>
+      <div style="background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; min-width: 0"><img src="/_blob/4eb701975301e51d397822a5eef18ffb" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--neutral); color: var(--ink); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">987</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Polynésie française</span></div></div>
+      <div style="background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; min-width: 0"><img src="/_blob/c7341de51a94f0c68c446e75ca056184" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box"><div style="flex: 1; background: var(--neutral); color: var(--ink); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">988</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Nouvelle-Calédonie</span></div></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--fs-sm); font-weight: 700; margin-top: 10px">
+      <span style="display: flex; align-items: center; gap: 4px"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--teal)"></span>Appris</span>
+      <span style="display: flex; align-items: center; gap: 4px"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--yellow)"></span>En cours</span>
+      <span style="display: flex; align-items: center; gap: 4px"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--st-forgot)"></span>Oubliés</span>
+      <span style="display: flex; align-items: center; gap: 4px"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--neutral)"></span>Pas commencé</span>
+      <span style="display: flex; align-items: center; gap: 4px"><span style="width: 16px; height: 16px; border-radius: 50%; background: var(--teal-ink); display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>Région complète</span>
+    </div>
+  </section>
+
+  <section class="card" style="padding: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <h2 style="margin: 0; font-size: var(--fs-md); font-weight: 900">Progression</h2>
+      <span style="font-size: var(--fs-sm); font-weight: 700; color: var(--muted)">Caractéristiques apprises · 8 semaines</span>
+    </div>
+    <div style="height: 110px; margin-top: 8px; border-radius: var(--r-md); background: var(--field); display: flex; align-items: center; justify-content: center; text-align: center; font-size: var(--fs-sm); font-weight: 700; color: var(--muted); padding: 0 20px">Votre courbe de progression apparaîtra après votre premier entraînement.</div>
+  </section>
+
+  <section class="card" style="padding: 12px">
+    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px">
+      <button class="btn-icon is-xs" aria-label="Mois précédent"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D1442" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <h2 style="flex: 1; margin: 0; font-size: var(--fs-md); font-weight: 900; text-align: center">Décembre 2026</h2>
+      <button class="btn-icon is-xs" aria-label="Mois suivant" disabled style="opacity: 0.35"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D1442" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+    </div>
+    <div style="text-align: center; font-size: var(--fs-sm); font-weight: 700; color: var(--muted); margin-bottom: 10px">Jours d'entraînement · 0 ce mois-ci</div>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; font-size: var(--fs-xs); font-weight: 800; text-align: center; color: var(--muted)">
+      <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+      <span></span>
+      <span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--neutral); color: var(--muted)">1</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--neutral); color: var(--muted)">2</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--neutral); color: var(--muted)">3</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--neutral); color: var(--muted)">4</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--neutral); color: var(--muted)">5</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--neutral); color: var(--muted)">6</span>
+      <span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--neutral); color: var(--muted)">7</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--neutral); color: var(--muted)">8</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--neutral); color: var(--muted)">9</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--neutral); color: var(--muted)">10</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--neutral); color: var(--muted); border: 2px solid var(--ink)">11</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">12</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">13</span>
+      <span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">14</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">15</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">16</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">17</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">18</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">19</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">20</span>
+      <span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">21</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">22</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">23</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">24</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">25</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">26</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">27</span>
+      <span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">28</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">29</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">30</span><span style="height: 30px; border-radius: var(--r-xs); display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 800; background: var(--field); color: var(--outline)">31</span>
+    </div>
+    <div style="display: flex; gap: 12px; font-size: var(--fs-sm); font-weight: 700; margin-top: 8px">
+      <span style="display: flex; align-items: center; gap: 4px"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--teal)"></span>Entraînement</span>
+      <span style="display: flex; align-items: center; gap: 4px"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--neutral)"></span>Pas d'entraînement</span>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1725}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

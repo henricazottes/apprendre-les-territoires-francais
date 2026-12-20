@@ -1,0 +1,656 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-10T20:55:00Z"
+ },
+ "title": "Apprendre les Territoires Français – maquettes",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1 · Explorer (dézoomé)"
+  },
+  "ExplorerZoom.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1b · Explorer zoomé : Hexagone"
+  },
+  "Fiche.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1d · Explorer : fiche département (popup)"
+  },
+  "DomTom.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1c · Explorer zoomé : outre-mer"
+  },
+  "Profil.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 1725,
+   "title": "6 · Profil"
+  },
+  "SelectionRegion.dc.html": {
+   "x": 0,
+   "y": 2350,
+   "w": 390,
+   "h": 1120,
+   "title": "2 · Entraînement : mode histoire"
+  },
+  "ParamsEntrainement.dc.html": {
+   "x": 3290,
+   "y": 2350,
+   "w": 390,
+   "h": 1030,
+   "title": "3 · Paramètres d'entraînement"
+  },
+  "QuestionQCM.dc.html": {
+   "x": 3760,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "4a · Question QCM (plusieurs réponses)"
+  },
+  "QuestionCarte.dc.html": {
+   "x": 4700,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "4b · Question : lieu à cliquer"
+  },
+  "QuestionSaisie.dc.html": {
+   "x": 6580,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "4c · Question : saisie libre"
+  },
+  "Resultats.dc.html": {
+   "x": 8460,
+   "y": 2350,
+   "w": 390,
+   "h": 1100,
+   "title": "5 · Résultats d'entraînement"
+  },
+  "ParamsQuizz.dc.html": {
+   "x": 1410,
+   "y": 4070,
+   "w": 390,
+   "h": 900,
+   "title": "7c · Paramètres du quizz"
+  },
+  "FinQuizz.dc.html": {
+   "x": 5640,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "9 · Fin de quizz"
+  },
+  "TiroirOuvert.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1c bis · Sélecteur de territoire ouvert"
+  },
+  "ExplorerDezoom.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1b bis · Explorer dézoomé : numéros seuls"
+  },
+  "QuestionIndiceLieu.dc.html": {
+   "x": 7050,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "4d · Question : indice lieu"
+  },
+  "QuestionResultat.dc.html": {
+   "x": 5170,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "4b bis · Après « Valider » : correction"
+  },
+  "QuestionIndiceLieuOM.dc.html": {
+   "x": 7520,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "4d bis · Question : indice lieu (outre-mer)"
+  },
+  "Chargement.dc.html": {
+   "x": 7990,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "4f · Chargement des résultats"
+  },
+  "EntrainementInfo.dc.html": {
+   "x": 940,
+   "y": 2350,
+   "w": 390,
+   "h": 1120,
+   "title": "2b · Mode histoire : popup « i »"
+  },
+  "EntrainementDebut.dc.html": {
+   "x": 1410,
+   "y": 2350,
+   "w": 390,
+   "h": 1120,
+   "title": "2c · Premier entraînement : choix de la région"
+  },
+  "EntrainementSuite.dc.html": {
+   "x": 1880,
+   "y": 2350,
+   "w": 390,
+   "h": 1120,
+   "title": "2d · Région complète : choix de la suivante"
+  },
+  "EntrainementCustom.dc.html": {
+   "x": 2350,
+   "y": 2350,
+   "w": 390,
+   "h": 1160,
+   "title": "2e · Entraînement : mode custom"
+  },
+  "EntrainementRegionPopup.dc.html": {
+   "x": 2820,
+   "y": 2350,
+   "w": 390,
+   "h": 1160,
+   "title": "2f · Mode custom : départements d'une région"
+  },
+  "SessionEnCours.dc.html": {
+   "x": 470,
+   "y": 2350,
+   "w": 390,
+   "h": 1120,
+   "title": "2 bis · Mode histoire : partie en cours"
+  },
+  "QuitterSession.dc.html": {
+   "x": 4230,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "4a bis · Quitter en cours de partie"
+  },
+  "Splash.dc.html": {
+   "x": 0,
+   "y": -1300,
+   "w": 390,
+   "h": 844,
+   "title": "0 · Splash screen"
+  },
+  "Icone.dc.html": {
+   "x": 470,
+   "y": -1300,
+   "w": 760,
+   "h": 760,
+   "title": "0b · Icône d'application / favicon"
+  },
+  "ExplorerMonde.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1b ter · Explorer : dézoom maximal (monde)"
+  },
+  "QuizzSelection.dc.html": {
+   "x": 0,
+   "y": 4070,
+   "w": 390,
+   "h": 1160,
+   "title": "7 · Quizz : choix des territoires"
+  },
+  "QuizzRegionPopup.dc.html": {
+   "x": 470,
+   "y": 4070,
+   "w": 390,
+   "h": 1160,
+   "title": "7b · Quizz : départements d'une région"
+  },
+  "QuizzQCM.dc.html": {
+   "x": 1880,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "8a · Quizz : question QCM"
+  },
+  "QuitterQuizz.dc.html": {
+   "x": 2350,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "8a bis · Quitter le quizz"
+  },
+  "QuizzCarte.dc.html": {
+   "x": 2820,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "8b · Quizz : lieu à cliquer"
+  },
+  "QuizzResultat.dc.html": {
+   "x": 3290,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "8b bis · Quizz : correction"
+  },
+  "QuizzSaisie.dc.html": {
+   "x": 3760,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "8c · Quizz : saisie libre"
+  },
+  "QuizzIndiceLieu.dc.html": {
+   "x": 4230,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "8d · Quizz : indice lieu"
+  },
+  "QuizzIndiceLieuOM.dc.html": {
+   "x": 4700,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "8d bis · Quizz : indice lieu (outre-mer)"
+  },
+  "ChargementQuizz.dc.html": {
+   "x": 5170,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "8f · Quizz : chargement"
+  },
+  "QuizzCree.dc.html": {
+   "x": 940,
+   "y": 4070,
+   "w": 390,
+   "h": 1160,
+   "title": "7b bis · Quizz : popup « Créer »"
+  },
+  "OnboardingPrenom.dc.html": {
+   "x": 1310,
+   "y": -1300,
+   "w": 390,
+   "h": 844,
+   "title": "0c · Premier lancement : prénom"
+  },
+  "OnboardingModes.dc.html": {
+   "x": 1780,
+   "y": -1300,
+   "w": 390,
+   "h": 844,
+   "title": "0d · Premier lancement : les modes"
+  },
+  "ExplorerRecherche.dc.html": {
+   "x": 3760,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1e · Explorer : recherche"
+  },
+  "ProfilNouveau.dc.html": {
+   "x": 4230,
+   "y": 0,
+   "w": 390,
+   "h": 1725,
+   "title": "6 bis · Profil : nouvel utilisateur"
+  },
+  "ProfilOMComplet.dc.html": {
+   "x": 4700,
+   "y": 0,
+   "w": 390,
+   "h": 1725,
+   "title": "6 ter · Profil : outre-mer complet"
+  },
+  "Reglages.dc.html": {
+   "x": 5170,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "6c · Réglages"
+  },
+  "QuestionCorrectionQCM.dc.html": {
+   "x": 5640,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "4b ter · Correction : QCM"
+  },
+  "QuestionCorrectionSaisie.dc.html": {
+   "x": 6110,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "4b quater · Correction : saisie libre"
+  },
+  "ResultatsVide.dc.html": {
+   "x": 8930,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "5 ter · Résultats : rien de nouveau"
+  },
+  "QuizzLien.dc.html": {
+   "x": 6110,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "9b · Quizz partagé : arrivée par le lien"
+  },
+  "DesignSystem.dc.html": {
+   "x": -1700,
+   "y": -1300,
+   "w": 1200,
+   "h": 1550,
+   "title": "Design system (theme.css)"
+  },
+  "OnboardingInstaller.dc.html": {
+   "x": 2250,
+   "y": -1300,
+   "w": 390,
+   "h": 844,
+   "title": "0e · Premier lancement : installer l'app"
+  },
+  "Credits.dc.html": {
+   "x": 6110,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "6d · Réglages : crédits et licences"
+  },
+  "ReglagesReinit.dc.html": {
+   "x": 6580,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "6e · Réglages : tout effacer"
+  },
+  "ReglagesImport.dc.html": {
+   "x": 7050,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "6f · Réglages : confirmer l'import"
+  },
+  "ReglagesExport.dc.html": {
+   "x": 7520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "6g · Réglages : export réussi"
+  },
+  "QuestionNonRepondue.dc.html": {
+   "x": 9870,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "4e · Valider avec une question sans réponse"
+  },
+  "QuestionCarteZoom.dc.html": {
+   "x": 10340,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "4b · Lieu : carte en plein écran"
+  },
+  "QuizzNonRepondue.dc.html": {
+   "x": 7050,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "8e · Quizz : question sans réponse"
+  },
+  "QuizzCarteZoom.dc.html": {
+   "x": 7520,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "8b · Quizz : carte en plein écran"
+  },
+  "QuizzDefiResultat.dc.html": {
+   "x": 7990,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "9c · Défi : fin du quizz (personne invitée)"
+  },
+  "QuizzLienInvalide.dc.html": {
+   "x": 8460,
+   "y": 4070,
+   "w": 390,
+   "h": 844,
+   "title": "9d · Quizz partagé : lien invalide"
+  },
+  "QuestionStatutInfo.dc.html": {
+   "x": 10810,
+   "y": 2350,
+   "w": 390,
+   "h": 844,
+   "title": "4c bis · Appui sur la pastille de statut"
+  }
+ },
+ "order": [
+  "DesignSystem.dc.html",
+  "Splash.dc.html",
+  "Icone.dc.html",
+  "OnboardingPrenom.dc.html",
+  "OnboardingModes.dc.html",
+  "OnboardingInstaller.dc.html",
+  "Main.dc.html",
+  "ExplorerZoom.dc.html",
+  "ExplorerDezoom.dc.html",
+  "ExplorerMonde.dc.html",
+  "ExplorerRecherche.dc.html",
+  "Fiche.dc.html",
+  "DomTom.dc.html",
+  "TiroirOuvert.dc.html",
+  "Profil.dc.html",
+  "ProfilNouveau.dc.html",
+  "ProfilOMComplet.dc.html",
+  "Reglages.dc.html",
+  "Credits.dc.html",
+  "ReglagesReinit.dc.html",
+  "ReglagesImport.dc.html",
+  "ReglagesExport.dc.html",
+  "SelectionRegion.dc.html",
+  "SessionEnCours.dc.html",
+  "EntrainementInfo.dc.html",
+  "EntrainementDebut.dc.html",
+  "EntrainementSuite.dc.html",
+  "EntrainementCustom.dc.html",
+  "EntrainementRegionPopup.dc.html",
+  "ParamsEntrainement.dc.html",
+  "QuestionQCM.dc.html",
+  "QuitterSession.dc.html",
+  "QuestionCarte.dc.html",
+  "QuestionResultat.dc.html",
+  "QuestionCorrectionQCM.dc.html",
+  "QuestionCorrectionSaisie.dc.html",
+  "QuestionSaisie.dc.html",
+  "QuestionIndiceLieu.dc.html",
+  "QuestionIndiceLieuOM.dc.html",
+  "Chargement.dc.html",
+  "Resultats.dc.html",
+  "ResultatsVide.dc.html",
+  "QuestionNonRepondue.dc.html",
+  "QuestionCarteZoom.dc.html",
+  "QuestionStatutInfo.dc.html",
+  "QuizzSelection.dc.html",
+  "QuizzRegionPopup.dc.html",
+  "QuizzCree.dc.html",
+  "ParamsQuizz.dc.html",
+  "QuizzQCM.dc.html",
+  "QuitterQuizz.dc.html",
+  "QuizzCarte.dc.html",
+  "QuizzResultat.dc.html",
+  "QuizzSaisie.dc.html",
+  "QuizzIndiceLieu.dc.html",
+  "QuizzIndiceLieuOM.dc.html",
+  "ChargementQuizz.dc.html",
+  "FinQuizz.dc.html",
+  "QuizzLien.dc.html",
+  "QuizzNonRepondue.dc.html",
+  "QuizzCarteZoom.dc.html",
+  "QuizzDefiResultat.dc.html",
+  "QuizzLienInvalide.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Explorer et profil",
+   "kind": "title1",
+   "maxW": 8380
+  },
+  "t2": {
+   "x": 0,
+   "y": 2050,
+   "text": "Entraînement",
+   "kind": "title1",
+   "maxW": 11200
+  },
+  "t3": {
+   "x": 0,
+   "y": 3770,
+   "text": "Quizz",
+   "kind": "title1",
+   "maxW": 8850
+  },
+  "n1": {
+   "x": 5640,
+   "y": 0,
+   "w": 340,
+   "text": "Cartes : vrai tracé des 96 départements de l'Hexagone (svg-maps, CC BY 4.0). Le point de préfecture est placé au centre du département, pas encore à sa vraie position. Outre-mer : vrais contours (Natural Earth, domaine public).",
+   "fill": "yellow"
+  },
+  "n2": {
+   "x": 6580,
+   "y": 4070,
+   "w": 340,
+   "fill": "blue",
+   "text": "Quizz : même parcours que l'entraînement (choix des territoires, paramètres, questions, correction, chargement), en jaune au lieu de rose. Pas de mode histoire ni de déblocage : tous les territoires sont disponibles, sans indicateur FSRS. Le lien partagé rejoue exactement les mêmes questions. Le lien contient le prénom de la personne qui partage (ex. apprendre-les-territoires-francais.hcaz.fr/q/7F3K9A?de=Héloïse) : l'écran d'arrivée (9b) affiche « Héloïse vous défie ! ». Le score n'est jamais partagé : chacun ne voit que son propre résultat."
+  },
+  "n3": {
+   "x": 5170,
+   "y": 3250,
+   "w": 390,
+   "text": "Après « Valider » : les réponses sont verrouillées (plus modifiables). La correction s'affiche question après question, avec une petite animation pour chacune (pop du ✓ ou du ✕ + couleur), jamais toutes en même temps. Lieu : bon département en vert ; si erreur, le département touché en rouge et le bon en vert. Si l'erreur est trop loin, la carte zoome sur le bon seulement (plein écran ou dézoom pour comparer). Dernière question : après la correction, le bouton « Suivant » devient « Terminer », qui mène à l'écran de chargement (4f : l'animation dure le temps d'un seul remplissage de la barre, ~1,8 s) puis aux résultats.",
+   "fill": "green"
+  },
+  "t0": {
+   "x": 0,
+   "y": -1600,
+   "text": "Lancement",
+   "kind": "title1",
+   "maxW": 2640
+  },
+  "n4": {
+   "x": 9400,
+   "y": 2350,
+   "w": 340,
+   "text": "Résultats : la carte « Niveau atteint » n'apparaît que lorsqu'un palier est franchi (toutes les 10 territoires). Les cartes « Caractéristiques apprises » et « Nouveaux départements » ne s'affichent que si elles contiennent au moins un élément (rien quand c'est 0, voir 5 ter). Seule la carte « Progression par département » est toujours affichée. Dans ce tableau, une colonne par caractéristique présente dans la session.",
+   "fill": "yellow"
+  },
+  "n5": {
+   "x": 1880,
+   "y": 1740,
+   "w": 390,
+   "fill": "yellow",
+   "text": "Niveaux : +1 niveau par dizaine de territoires appris (paliers du stepper). Avant 10 : Débutant. 10 → Niveau 1 · Promeneur ; 20 → Niveau 2 · Touriste ; 30 → Niveau 3 · Randonneur ; 40 → Niveau 4 · Voyageur ; 50 → Niveau 5 · Explorateur ; 60 → Niveau 6 · Aventurier ; 70 → Niveau 7 · Navigateur ; 80 → Niveau 8 · Géographe ; 90 → Niveau 9 · Cartographe ; 100 → Niveau Max. Le dernier palier (107, tous les territoires) marque « France complète » : pas de niveau supplémentaire."
+  },
+  "n6": {
+   "x": 2350,
+   "y": 1740,
+   "w": 340,
+   "fill": "yellow",
+   "text": "Profil · Outre-mer : quand les 11 territoires d'outre-mer sont tous appris, la pastille verte avec la coche (la même que « Région complète » sur la carte) s'affiche à droite du titre « Outre-mer »."
+  },
+  "n7": {
+   "x": 3290,
+   "y": 900,
+   "w": 390,
+   "fill": "yellow",
+   "text": "Dézoom maximal : le monde entier tient en hauteur, de l'Arctique (haut) à l'Antarctique (bas). Le dézoom est bloqué à ce niveau (bouton − grisé) pour que la carte ne se répète jamais. La carte est plus large que l'écran : on la déplace en la faisant glisser du doigt (pas de barre de défilement), centrée par défaut sur la France. L'Hexagone garde ses couleurs de région ; les territoires d'outre-mer sont entourés et numérotés car trop petits à cette échelle."
+  },
+  "n8": {
+   "x": 6580,
+   "y": 3250,
+   "w": 390,
+   "fill": "yellow",
+   "text": "Pastille de statut : petit rond avec un « i », en haut à droite de l'indice, sur toutes les questions de l'entraînement (pas dans le Quizz). Couleurs de la légende des stats : vert = appris, jaune = en cours, rose = oublié. Un appui ouvre une bulle qui explique le statut (voir 4c bis). Pas de pastille pour une caractéristique jamais vue."
+  },
+  "n9": {
+   "x": 0,
+   "y": 3510,
+   "w": 860,
+   "fill": "green",
+   "text": "Règle d'apprentissage. 1) Apprentissage : une caractéristique (numéro, nom, préfecture, lieu) est « apprise » après 3 bonnes réponses d'affilée, espacées par d'autres questions (la 3e lors d'une session suivante si possible). Un département est « appris » quand toutes ses caractéristiques le sont : il compte tout de suite pour les niveaux. 2) Révisions : FSRS prend ensuite le relais et planifie les rappels à intervalles croissants. 3) Oubli : une erreur sur une caractéristique apprise la passe en « Oubliés » (proposée plus souvent). Le bouton « Réviser mes oubliés » lance une courte session dédiée : 2 bonnes réponses la remettent en « appris ». Les niveaux déjà gagnés ne sont jamais retirés."
+  },
+  "n11": {
+   "x": 3290,
+   "y": 3420,
+   "w": 390,
+   "fill": "yellow",
+   "text": "Aides retirées des écrans (règles à garder en tête). Indice de départ : une seule option ; « Aléatoire » change le départ à chaque question. Réponses attendues : plusieurs choix, posés l'un après l'autre sur le même écran et notés séparément. Mode Auto : QCM au début, puis saisie libre quand la carte est mieux connue. Nombre de questions : 1 point par question ; maximum = territoires × réponses attendues. Saisie libre : recherche approximative (accents, majuscules, tirets, petite faute tolérés). Recherche : par nom, numéro ou préfecture ; un résultat ouvre la fiche sur la carte. Accueil : toucher la carte ouvre l'Explorer centré sur le département touché. Fiche : « Ma progression » = probabilité de rappel à 7 jours (FSRS)."
+  },
+  "n12": {
+   "x": -1700,
+   "y": 290,
+   "w": 1200,
+   "fill": "blue",
+   "text": "Règles du design system. Toutes les vues importent theme.css : aucune couleur, taille, arrondi ou ombre saisi à la main, on utilise les variables (--accent, --fs-md, --r-lg…) et les classes (btn, btn-icon, chip, card, sheet, modal, option, choice-row, segmented…). Accent : rose pour l'Entraînement, jaune pour le Quizz (classe theme-quizz sur l'écran), sans dupliquer les composants. Cartes : fond blanc sur fond de page plus foncé, ni bordure ni ombre. Ombres : réservées aux boutons (principaux, secondaires, icônes, raccourcis) ; jamais sur les éléments de formulaire (réponses, cases, radios, sélecteurs, tuiles à sélectionner). Exceptions : la carte et les tuiles de territoire de l'accueil et du tiroir Explorer. En-têtes : ✕ pour quitter un mode, ‹ pour revenir d'une sous-page, titre seul (sauf Explorer). Choix exclusif : sélecteur segmenté jusqu'à 3 options, liste de radios au-delà. Couleurs fonctionnelles : bleu info pour l'indice déjà donné, vert / rouge réservés à la correction."
+  },
+  "n13": {
+   "x": 2250,
+   "y": -420,
+   "w": 390,
+   "fill": "yellow",
+   "text": "Installation : cet écran n'apparaît que si l'app est ouverte dans le navigateur. Lancée depuis l'écran d'accueil (déjà installée), on passe directement à l'entraînement. Il n'y a pas de bandeau d'installation ailleurs dans l'app."
+  },
+  "n14": {
+   "x": 9870,
+   "y": 3250,
+   "w": 860,
+   "fill": "yellow",
+   "text": "Validation : « Valider » valide toutes les questions de l'écran d'un coup. S'il en reste une sans réponse, la popup demande confirmation ; « Valider quand même » la compte comme « je ne sais pas » (une erreur pour FSRS, sans pénalité supplémentaire). Le bouton plein écran des questions « lieu » ouvre la carte zoomable et déplaçable ; « Choisir ce département » revient à la question avec la sélection. Cartes des questions : seuls les territoires en jeu sont dessinés avec leurs contours (même gris que la vue 4d, limites de départements en blanc, frontière de la zone en gris) ; le reste de la France est blanc, sans contour, comme les pays voisins dans l'Explorer."
+  },
+  "n15": {
+   "x": 1410,
+   "y": 900,
+   "w": 390,
+   "fill": "yellow",
+   "text": "Chef-lieu : Saint-Barthélemy, Saint-Martin, Saint-Pierre-et-Miquelon, Wallis-et-Futuna, Polynésie française et Nouvelle-Calédonie n'ont pas de préfecture au sens strict. Pour ces territoires, la fiche, les questions et la correction disent « Chef-lieu » au lieu de « Préfecture ». Corse : 2A et 2B se saisissent avec les puces proposées sous le champ (le clavier reste numérique)."
+  },
+  "n16": {
+   "x": 5170,
+   "y": 900,
+   "w": 390,
+   "fill": "yellow",
+   "text": "Mise à jour : quand une nouvelle version est téléchargée en arrière-plan, « Nouvelle version disponible · Mettre à jour » apparaît dans Réglages, rubrique « À propos » (jamais sur l'accueil). Sinon, la nouvelle version s'applique au prochain lancement. Pas de rappel quotidien : l'app n'envoie aucune notification."
+  }
+ },
+ "designSystems": []
+}

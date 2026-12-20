@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Entraînement – explication du mode histoire</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="./theme.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--ink)}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="screen" style="width: 390px; height: 1120px">
+  <header style="display: flex; align-items: center; gap: 8px; padding: 14px 16px 8px">
+    <a class="btn-icon" href="Main.dc.html" aria-label="Fermer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D1442" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+    <h1 style="flex: 1; margin: 0; font-size: var(--fs-xl); font-weight: 900; display: flex; align-items: center; gap: 8px">Entraînement <a href="EntrainementInfo.dc.html" aria-label="Comment fonctionnent les modes d'entraînement" style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--muted); box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-sm); font-weight: 900; text-decoration: none; color: var(--muted)">i</a></h1>
+    <a class="btn-icon" href="ParamsEntrainement.dc.html" aria-label="Paramètres du mode en cours">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
+    </a>
+  </header>
+  <nav style="margin: 0 16px 12px; display: flex; gap: 4px; background: var(--line); border-radius: var(--r-md); padding: 4px">
+    <a href="SelectionRegion.dc.html" style="flex: 1; height: 40px; border-radius: var(--r-sm); background: var(--surface); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: var(--fs-md); font-weight: 900; color: var(--ink); text-decoration: none">Mode histoire</a>
+    <a href="EntrainementCustom.dc.html" style="flex: 1; height: 40px; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: var(--fs-md); font-weight: 800; color: var(--muted); text-decoration: none">Mode custom</a>
+  </nav>
+  <div style="padding: 0 14px 6px; display: flex; align-items: center; gap: 12px"><span style="font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Hexagone</span><span style="margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: var(--fs-xs); font-weight: 700; color: var(--muted)"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--accent)"></span>Débloqués</span><span style="display: flex; align-items: center; gap: 4px; font-size: var(--fs-xs); font-weight: 700; color: var(--muted)"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--neutral)"></span>À venir</span></div>
+  <div style="margin: 0 12px; height: 330px; background: var(--surface); border-radius: var(--r-lg); border: 0; position: relative; overflow: hidden">
+    <img src="/_blob/d042c6f76df2ea9aeeeabec0529edeb1" alt="Carte des départements débloqués en rose" style="position: absolute; left: 21px; top: 10px; width: 320px; height: 305px">
+  </div>
+  <div style="padding: 12px 14px 0; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Outre-mer</span>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <div style="min-width: 0; background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/98021327b9afc6f91e664d525056d6f4" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--accent); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">971</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Guadeloupe</span></div>
+      </div>
+      <div style="min-width: 0; background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column">
+        <img src="/_blob/cf11dd4f5da886cba8464179d8bddd88" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--accent); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">972</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Martinique</span></div>
+      </div>
+      <div style="min-width: 0; background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; opacity: 0.4">
+        <img src="/_blob/caeadb492077abeaa5ef33365ea88d2d" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">973</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Guyane</span></div>
+      </div>
+      <div style="min-width: 0; background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; opacity: 0.4">
+        <img src="/_blob/1b9190175286ed734c8a3ee60da9b418" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">974</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">La Réunion</span></div>
+      </div>
+      <div style="min-width: 0; background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; opacity: 0.4">
+        <img src="/_blob/9f2c54b2cdd8663fcce654753ed598bd" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">976</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Mayotte</span></div>
+      </div>
+      <div style="min-width: 0; background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; opacity: 0.4">
+        <img src="/_blob/5d7d126a8ecac5aaced3f4840e25bed2" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">975</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Saint-Pierre-et-Miquelon</span></div>
+      </div>
+      <div style="min-width: 0; background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; opacity: 0.4">
+        <img src="/_blob/e126aea198c0163b7b91d51cd9177086" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">977</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Saint-Barthélemy</span></div>
+      </div>
+      <div style="min-width: 0; background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; opacity: 0.4">
+        <img src="/_blob/7ed1d4553221e4058192da2d2fd3c4a9" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">978</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Saint-Martin</span></div>
+      </div>
+      <div style="min-width: 0; background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; opacity: 0.4">
+        <img src="/_blob/167d41b1759169628d54b2f35fa95085" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">986</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Wallis-et-Futuna</span></div>
+      </div>
+      <div style="min-width: 0; background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; opacity: 0.4">
+        <img src="/_blob/a6e0d9e5c2c12614aadfe96f450499c1" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">987</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Polynésie française</span></div>
+      </div>
+      <div style="min-width: 0; background: var(--surface); border: 0; border-radius: var(--r-sm); overflow: hidden; display: flex; flex-direction: column; opacity: 0.4">
+        <img src="/_blob/b3c8eaf17a4ba26a510958bad7491ea7" alt="" style="display: block; width: 100%; height: 44px; object-fit: contain; padding: 5px 4px 3px; box-sizing: border-box">
+        <div style="flex: 1; background: var(--ocean); color: var(--white); text-align: center; padding: 3px 4px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: var(--fs-sm); font-weight: 900">988</span><span style="font-size: var(--fs-xs); font-weight: 700; line-height: 1.15">Nouvelle-Calédonie</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="sheet" aria-label="Progression" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px 22px; display: flex; flex-direction: column; gap: 8px">
+    <div style="text-align: center">
+      <div style="font-size: var(--fs-hero); font-weight: 900; line-height: 1; color: var(--accent)">13</div>
+      <h2 style="margin: 2px 0 0; font-size: var(--fs-md); font-weight: 800; color: var(--muted)">départements débloqués</h2>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: var(--fs-sm); font-weight: 800">
+      <span style="padding: 5px 10px; border-radius: var(--r-pill); background: var(--accent-tint)">Bretagne 4/4</span>
+      <span style="padding: 5px 10px; border-radius: var(--r-pill); background: var(--accent-tint)">Pays de la Loire 5/5</span>
+      <span style="padding: 5px 10px; border-radius: var(--r-pill); background: var(--yellow-tint)">Normandie 2/5 · en cours</span>
+      <span style="padding: 5px 10px; border-radius: var(--r-pill); background: var(--accent-tint)">Outre-mer 2/11</span>
+    </div>
+    <a class="btn btn-primary" href="QuestionQCM.dc.html">Démarrer</a>
+  </section>
+  <div style="position: absolute; inset: 0; background: rgba(29,20,66,0.5)"></div>
+  <div role="dialog" style="position: absolute; left: 18px; right: 18px; top: 170px; background: var(--surface); border-radius: var(--r-xl); padding: 20px; box-shadow: var(--shadow-modal); display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 8px"><h2 style="flex: 1; margin: 0; font-size: var(--fs-xl); font-weight: 900">Les modes d'entraînement</h2><a href="SelectionRegion.dc.html" aria-label="Fermer" style="width: 40px; height: 40px; border-radius: 50%; background: var(--field); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D1442" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a></div>
+    <div style="display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-md); line-height: 1.4">
+      <h3 style="margin: 0; font-size: var(--fs-md); font-weight: 900; color: var(--accent)">Mode histoire</h3>
+      <div style="display: flex; gap: 8px"><span style="width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--accent); color: var(--white); font-weight: 900; font-size: var(--fs-sm); display: flex; align-items: center; justify-content: center">1</span><span>Vous choisissez une région de départ.</span></div>
+      <div style="display: flex; gap: 8px"><span style="width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--yellow); color: var(--ink); font-weight: 900; font-size: var(--fs-sm); display: flex; align-items: center; justify-content: center">2</span><span>Les départements arrivent par 5. Dès que les précédents sont bien connus, les suivants sont débloqués.</span></div>
+      <div style="display: flex; gap: 8px"><span style="width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--ok); color: var(--ink); font-weight: 900; font-size: var(--fs-sm); display: flex; align-items: center; justify-content: center">3</span><span>Une région complète ? Vous choisissez la suivante.</span></div>
+      <h3 style="margin: 6px 0 0; font-size: var(--fs-md); font-weight: 900; color: var(--info-strong)">Mode custom</h3>
+      <div style="display: flex; gap: 8px"><span style="width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--info); color: var(--ink); font-weight: 900; font-size: var(--fs-sm); display: flex; align-items: center; justify-content: center">✓</span><span>Vous choisissez librement vos régions et territoires.</span></div>
+      <div style="display: flex; gap: 8px"><span style="width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--info); color: var(--ink); font-weight: 900; font-size: var(--fs-sm); display: flex; align-items: center; justify-content: center">★</span><span>Vos réponses comptent dans votre apprentissage, et les départements débloqués ici rejoignent votre histoire.</span></div>
+    </div>
+    <a class="btn btn-dark" href="SelectionRegion.dc.html">Compris</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

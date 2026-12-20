@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Quizz partagé : lien invalide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="./theme.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--ink)}
+</style>
+</helmet>
+<div class="screen theme-quizz" style="width: 390px; height: 844px">
+  <div style="padding: 120px var(--page-x) 24px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; text-align: center">
+    <span style="width: 84px; height: 84px; margin: 0 auto; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center; color: var(--accent-text)"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path><path d="M4 4l16 16"></path></svg></span>
+    <h1 style="margin: 8px 0 0; font-size: var(--fs-xxl); font-weight: 900">Ce lien ne fonctionne pas</h1>
+    <div style="font-size: var(--fs-md); color: var(--muted); font-weight: 700; line-height: 1.45">Il est incomplet ou a été mal copié. Demandez à la personne qui vous l'a envoyé de le partager à nouveau.</div>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+      <a class="btn btn-primary" href="QuizzSelection.dc.html">Créer mon propre quizz</a>
+      <a class="btn btn-link" href="Main.dc.html">Découvrir l'application</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

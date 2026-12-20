@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fin de quizz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="./theme.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D1442}a:hover{color:#FFC23D}
+button{font-family:inherit}
+@keyframes fillring{from{stroke-dasharray:0 465}to{stroke-dasharray:372 465}}
+.score-ring{animation:fillring 1.4s ease-out 0.2s both}
+</style>
+</helmet>
+<div class="screen theme-quizz" style="width: 390px; height: 844px">
+  <div class="decor" aria-hidden="true"><i class="blob-a"></i><i class="blob-b"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i></div>
+  <div style="position: relative; padding: 14px 16px 6px; text-align: center">
+    <a class="btn-icon" href="Main.dc.html" aria-label="Fermer et revenir à l'accueil" style="position: absolute; left: 16px; top: 14px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D1442" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+    <div style="position: relative; width: 160px; height: 160px; margin: 52px auto 10px; border-radius: 50%; background: var(--surface); box-shadow: 0 6px 20px rgba(255,194,61,0.25); display: flex; align-items: center; justify-content: center">
+      <svg width="160" height="160" viewBox="0 0 160 160" aria-hidden="true" style="position: absolute; inset: 0; transform: rotate(-90deg)"><circle cx="80" cy="80" r="74" fill="none" stroke="#FFF1CC" stroke-width="12"></circle><circle class="score-ring" cx="80" cy="80" r="74" fill="none" stroke="#FFC23D" stroke-width="12" stroke-linecap="round" stroke-dasharray="395.3 465"></circle></svg>
+      <div style="position: relative; font-size: var(--fs-display); font-weight: 900; line-height: 1">8<span style="font-size: var(--fs-xl); color: var(--muted)">/10</span></div>
+    </div>
+    <h1 style="margin: 4px 0 20px; font-size: var(--fs-xxl); font-weight: 900">Bravo !</h1>
+  </div>
+
+  <div style="padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+    <section class="card" style="padding: 12px 14px; font-size: var(--fs-sm); line-height: 1.5">
+      <strong>Bretagne, Normandie, 971, 972</strong> · départ aléatoire · 10 questions
+      <div style="font-family: ui-monospace, Menlo, monospace; font-size: var(--fs-xs); color: var(--muted)">tirage 7F3K9A</div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin: 0 0 10px; font-size: var(--fs-md); font-weight: 900">À revoir</h2>
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-md)">
+        <div style="display: flex; gap: 8px; align-items: center"><span style="font-size: var(--fs-sm); font-weight: 900; background: var(--ko-soft); color: var(--ko-ink); border-radius: var(--r-xs); padding: 3px 8px; flex: none">Numéro</span><span>Rennes : vous avez dit <s>22</s>, c'est <strong>35</strong> (Ille-et-Vilaine)</span></div>
+        <div style="display: flex; gap: 8px; align-items: center"><span style="font-size: var(--fs-sm); font-weight: 900; background: var(--ko-soft); color: var(--ko-ink); border-radius: var(--r-xs); padding: 3px 8px; flex: none">Lieu</span><span>Caen : <strong>14 Calvados</strong>, pas le 50</span></div>
+      </div>
+    </section>
+
+    <button class="btn btn-primary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>
+      Partager ce quizz
+    </button>
+    <a class="btn btn-secondary" href="QuizzSelection.dc.html">Nouveau quizz</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
