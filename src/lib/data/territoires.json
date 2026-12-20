@@ -1,0 +1,2515 @@
+[
+	{
+		"code": "01",
+		"nom": "Ain",
+		"chefLieu": "Bourg-en-Bresse",
+		"libelleChefLieu": "Préfecture",
+		"region": "ARA",
+		"voisins": [
+			"38",
+			"39",
+			"69",
+			"71",
+			"73",
+			"74"
+		],
+		"population": 692455,
+		"gentile": "Aindinois",
+		"resume": "Le département de l'Ain est un département français de la région Auvergne-Rhône-Alpes, dont le nom vient de l'Ain, rivière qui le traverse du nord au sud. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 01. Sa préfecture est Bourg-en-Bresse.",
+		"photo": {
+			"fichier": "01.webp",
+			"auteur": "Chabe01",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Ville_-_Bourg-en-Bresse_(FR01)_-_2026-08-30_-_1.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Ain_(d%C3%A9partement)"
+	},
+	{
+		"code": "02",
+		"nom": "Aisne",
+		"chefLieu": "Laon",
+		"libelleChefLieu": "Préfecture",
+		"region": "HDF",
+		"voisins": [
+			"08",
+			"51",
+			"59",
+			"60",
+			"77",
+			"80"
+		],
+		"population": 518755,
+		"gentile": "Axonais",
+		"resume": "L'Aisne est un département français situé dans la région Hauts-de-France, qui tient son nom de la rivière éponyme qui le traverse. Son chef-lieu est Laon, et ses sous-préfectures sont Soissons, Saint-Quentin, Château-Thierry et Vervins. Il fait partie de l'ancienne région administrative de Picardie, culturelle et historique de Picardie au nord, et de Champagne au sud.",
+		"photo": {
+			"fichier": "02.webp",
+			"auteur": "Raimond Spekking",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre-Dame_de_Laon_at_night-5675.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Aisne_(d%C3%A9partement)"
+	},
+	{
+		"code": "03",
+		"nom": "Allier",
+		"chefLieu": "Moulins",
+		"libelleChefLieu": "Préfecture",
+		"region": "ARA",
+		"voisins": [
+			"18",
+			"23",
+			"42",
+			"58",
+			"63",
+			"71"
+		],
+		"population": 333181,
+		"gentile": "Bourbonnais",
+		"resume": "L'Allier est un département du centre de la France situé dans la région Auvergne-Rhône-Alpes, dont la préfecture est Moulins. Code Insee et de La Poste du département : 03.",
+		"photo": {
+			"fichier": "03.webp",
+			"auteur": "jean-louis Zimmermann",
+			"licence": "CC BY 2.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre_Dame_et_%C3%A9glise_du_Sacr%C3%A9_Coeur_de_Moulins_2006-07-24.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Allier_(d%C3%A9partement)"
+	},
+	{
+		"code": "04",
+		"nom": "Alpes-de-Haute-Provence",
+		"chefLieu": "Digne-les-Bains",
+		"libelleChefLieu": "Préfecture",
+		"region": "PAC",
+		"voisins": [
+			"05",
+			"06",
+			"26",
+			"83",
+			"84"
+		],
+		"population": 169036,
+		"gentile": "Bas-Alpins",
+		"resume": "Les Alpes-de-Haute-Provence, appelées Basses-Alpes jusqu'en 1970, en provençal respectivement Aups-d'Aut-Provenço et Bassas-Aups, sont un département français de la région Provence-Alpes-Côte d'Azur. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 04. Sa préfecture est Digne-les-Bains.",
+		"photo": {
+			"fichier": "04.webp",
+			"auteur": "Service Communication - Ville deDigne-les-Bains",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Digne-les-Bains_07.JPG"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Alpes-de-Haute-Provence",
+		"alias": [
+			"Digne"
+		]
+	},
+	{
+		"code": "05",
+		"nom": "Hautes-Alpes",
+		"chefLieu": "Gap",
+		"libelleChefLieu": "Préfecture",
+		"region": "PAC",
+		"voisins": [
+			"04",
+			"26",
+			"38",
+			"73"
+		],
+		"population": 145606,
+		"gentile": "Haut-Alpins",
+		"resume": "Les Hautes-Alpes sont un département français de la région Provence-Alpes-Côte d'Azur. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 05. Son chef-lieu est Gap.",
+		"photo": {
+			"fichier": "05.webp",
+			"auteur": "OT Gap Tallard Vallées",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Gap_vue_d%27en_haut_(cropped).jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Hautes-Alpes"
+	},
+	{
+		"code": "06",
+		"nom": "Alpes-Maritimes",
+		"chefLieu": "Nice",
+		"libelleChefLieu": "Préfecture",
+		"region": "PAC",
+		"voisins": [
+			"04",
+			"83"
+		],
+		"population": 1149539,
+		"gentile": "Maralpins",
+		"resume": "Les Alpes-Maritimes sont un département français de la région Provence-Alpes-Côte d'Azur.",
+		"photo": {
+			"fichier": "06.webp",
+			"auteur": "piet theisohn from Leverkusen, Germany",
+			"licence": "CC BY 2.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Promenade_des_Anglais_(22261311858).jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Alpes-Maritimes"
+	},
+	{
+		"code": "07",
+		"nom": "Ardèche",
+		"chefLieu": "Privas",
+		"libelleChefLieu": "Préfecture",
+		"region": "ARA",
+		"voisins": [
+			"26",
+			"30",
+			"38",
+			"42",
+			"43",
+			"48",
+			"84"
+		],
+		"population": 335541,
+		"gentile": "Ardéchois",
+		"resume": "Le département de l'Ardèche est un département français situé dans la région Auvergne-Rhône-Alpes. Sa préfecture est Privas. Il doit son nom à la rivière Ardèche qui le traverse d'ouest en est et ses habitants s'appellent les « Ardéchois ».",
+		"photo": {
+			"fichier": "07.webp",
+			"auteur": "Anotine",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Privas2.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Ard%C3%A8che_(d%C3%A9partement)"
+	},
+	{
+		"code": "08",
+		"nom": "Ardennes",
+		"chefLieu": "Charleville-Mézières",
+		"libelleChefLieu": "Préfecture",
+		"region": "GES",
+		"voisins": [
+			"02",
+			"51",
+			"55"
+		],
+		"population": 262033,
+		"gentile": "Ardennais",
+		"resume": "Les Ardennes sont un département français de la région Grand Est, auparavant rattaché à l'ancienne entité régionale de Champagne-Ardenne. Sa préfecture est Charleville-Mézières et sa plus grande agglomération est Ardenne Métropole qui regroupe depuis 2014 les communes de Charleville-Mézières et Sedan ainsi que 56 autres pour un total de 121 253 habitants.",
+		"photo": {
+			"fichier": "08.webp",
+			"auteur": "Dietmar Rabich",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Charleville-M%C3%A9zi%C3%A8res,_Place_Ducale_--_2017_--_4864.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Ardennes_(d%C3%A9partement)"
+	},
+	{
+		"code": "09",
+		"nom": "Ariège",
+		"chefLieu": "Foix",
+		"libelleChefLieu": "Préfecture",
+		"region": "OCC",
+		"voisins": [
+			"11",
+			"31",
+			"66"
+		],
+		"population": 156495,
+		"gentile": "Ariégeois",
+		"resume": "L'Ariège est un département français de la région Occitanie, nommé d'après la rivière homonyme, situé dans le sud de la France. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 09. Sa préfecture est Foix, qui se trouve à 772 kilomètres de Paris à vol d'oiseau.",
+		"photo": {
+			"fichier": "09.webp",
+			"auteur": "Jcb-caz-11",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Foix_4_jcb.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Ari%C3%A8ge_(d%C3%A9partement)"
+	},
+	{
+		"code": "10",
+		"nom": "Aube",
+		"chefLieu": "Troyes",
+		"libelleChefLieu": "Préfecture",
+		"region": "GES",
+		"voisins": [
+			"21",
+			"51",
+			"52",
+			"77",
+			"89"
+		],
+		"population": 309046,
+		"gentile": "Aubois",
+		"resume": "L'Aube est un département français de la région Grand Est dont le nom vient de l'Aube, premier affluent notable de la Seine. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 10. Les habitants de ce département sont appelés les Aubois.",
+		"photo": {
+			"fichier": "10.webp",
+			"auteur": "DXR",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Maison_Commune_-_H%C3%B4tel_de_Ville,_Troyes_20140509_1.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Aube_(d%C3%A9partement)"
+	},
+	{
+		"code": "11",
+		"nom": "Aude",
+		"chefLieu": "Carcassonne",
+		"libelleChefLieu": "Préfecture",
+		"region": "OCC",
+		"voisins": [
+			"09",
+			"31",
+			"34",
+			"66",
+			"81"
+		],
+		"population": 383882,
+		"gentile": "Audois",
+		"resume": "L'Aude est un département français de la région Occitanie, qui se situe dans le Sud de la France. Sa préfecture est Carcassonne, mais sa plus grande ville est Narbonne.",
+		"photo": {
+			"fichier": "11.webp",
+			"auteur": "Chensiyuan",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:1_carcassonne_aerial_2016.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Aude_(d%C3%A9partement)"
+	},
+	{
+		"code": "12",
+		"nom": "Aveyron",
+		"chefLieu": "Rodez",
+		"libelleChefLieu": "Préfecture",
+		"region": "OCC",
+		"voisins": [
+			"15",
+			"30",
+			"34",
+			"46",
+			"48",
+			"81",
+			"82"
+		],
+		"population": 279080,
+		"gentile": "Aveyronnais",
+		"resume": "L'Aveyron est un département français situé dans la région Occitanie, dans le Sud de la France. Il doit son nom à la rivière Aveyron qui le traverse. Ses habitants sont appelés les « Aveyronnais » et les « Aveyronnaises » ou parfois « Rouergats ».",
+		"photo": {
+			"fichier": "12.webp",
+			"auteur": "kallerna",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Rodez_view.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Aveyron_(d%C3%A9partement)"
+	},
+	{
+		"code": "13",
+		"nom": "Bouches-du-Rhône",
+		"chefLieu": "Marseille",
+		"libelleChefLieu": "Préfecture",
+		"region": "PAC",
+		"voisins": [
+			"30",
+			"83",
+			"84"
+		],
+		"population": 2106049,
+		"gentile": "Bucco-Rhodaniens",
+		"resume": "Les Bouches-du-Rhône sont un département français situé en région Provence-Alpes-Côte d'Azur, sur la côte méditerranéenne dans le Sud-Est de la France. Ses habitants sont appelés les Bucco-Rhodaniens. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 13.",
+		"photo": {
+			"fichier": "13.webp",
+			"auteur": "Benh LIEU SONG",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Notre_Dame_de_la_Garde.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Bouches-du-Rh%C3%B4ne"
+	},
+	{
+		"code": "14",
+		"nom": "Calvados",
+		"chefLieu": "Caen",
+		"libelleChefLieu": "Préfecture",
+		"region": "NOR",
+		"voisins": [
+			"27",
+			"50",
+			"61"
+		],
+		"population": 715125,
+		"gentile": "Calvadosiens",
+		"resume": "Le Calvados est un département français de la région Normandie. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 14. Son chef-lieu est Caen.",
+		"photo": {
+			"fichier": "14.webp",
+			"auteur": "Viault",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Eglise_St_Pierre_190.JPG"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Calvados_(d%C3%A9partement)"
+	},
+	{
+		"code": "15",
+		"nom": "Cantal",
+		"chefLieu": "Aurillac",
+		"libelleChefLieu": "Préfecture",
+		"region": "ARA",
+		"voisins": [
+			"12",
+			"19",
+			"43",
+			"46",
+			"48",
+			"63"
+		],
+		"population": 143165,
+		"gentile": "Cantaliens",
+		"resume": "Le Cantal est un département français faisant partie de la région Auvergne-Rhône-Alpes. Il doit son nom aux massifs volcaniques du Cantal qui occupent le centre de son territoire. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 15.",
+		"photo": {
+			"fichier": "15.webp",
+			"auteur": "Pline",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Aurillac-Hotel-de-ville-dpt-Cantal-DSC3-233.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Cantal_(d%C3%A9partement)"
+	},
+	{
+		"code": "16",
+		"nom": "Charente",
+		"chefLieu": "Angoulême",
+		"libelleChefLieu": "Préfecture",
+		"region": "NAQ",
+		"voisins": [
+			"17",
+			"24",
+			"79",
+			"86",
+			"87"
+		],
+		"population": 353198,
+		"gentile": "Charentais",
+		"resume": "La Charente est un département français situé dans le Sud-Ouest de la France, dans la moitié nord de la région Nouvelle-Aquitaine. Traversé d'est en ouest par le cours supérieur et moyen de la Charente, il doit son nom au fleuve. Le département de la Charente fait partie de l'académie de Poitiers et du ressort de la cour d'appel de Bordeaux.",
+		"photo": {
+			"fichier": "16.webp",
+			"auteur": "Jack ma",
+			"licence": "Public domain",
+			"source": "https://commons.wikimedia.org/wiki/File:Angouleme.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Charente_(d%C3%A9partement)"
+	},
+	{
+		"code": "17",
+		"nom": "Charente-Maritime",
+		"chefLieu": "La Rochelle",
+		"libelleChefLieu": "Préfecture",
+		"region": "NAQ",
+		"voisins": [
+			"16",
+			"24",
+			"33",
+			"79",
+			"85"
+		],
+		"population": 681230,
+		"gentile": "Charentais-Maritimes",
+		"resume": "La Charente-Maritime, appelée Charente-Inférieure jusqu'en 1941, est un département français situé dans le Sud-Ouest de la France et dans la moitié nord de la région Nouvelle-Aquitaine. Il appartient géographiquement au « Midi atlantique ». Ce département est divisé en cinq arrondissements et porte le numéro 17 dans la numérotation départementale française.",
+		"photo": {
+			"fichier": "17.webp",
+			"auteur": "No machine-readable author provided. CaptainHaddock assumed (based on copyright claims).",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Entree_vieux_port_La_Rochelle.JPG"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Charente-Maritime"
+	},
+	{
+		"code": "18",
+		"nom": "Cher",
+		"chefLieu": "Bourges",
+		"libelleChefLieu": "Préfecture",
+		"region": "CVL",
+		"voisins": [
+			"03",
+			"23",
+			"36",
+			"41",
+			"45",
+			"58",
+			"89"
+		],
+		"population": 296769,
+		"gentile": "",
+		"resume": "Le Cher est un département français de la région Centre-Val de Loire qui tient son nom de la rivière Cher. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 18. Sa préfecture est Bourges et les sous-préfectures sont Vierzon et Saint-Amand-Montrond.",
+		"photo": {
+			"fichier": "18.webp",
+			"auteur": "Benjamin Smith",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Bourges_-_Cath%C3%A9drale_Saint-%C3%89tienne_-_Ext%C3%A9rieur_-_05.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Cher_(d%C3%A9partement)"
+	},
+	{
+		"code": "19",
+		"nom": "Corrèze",
+		"chefLieu": "Tulle",
+		"libelleChefLieu": "Préfecture",
+		"region": "NAQ",
+		"voisins": [
+			"15",
+			"23",
+			"24",
+			"46",
+			"63",
+			"87"
+		],
+		"population": 240619,
+		"gentile": "Corréziens",
+		"resume": "La Corrèze est un département du Sud-ouest de la France dans la région Nouvelle-Aquitaine, qui tire son nom de la rivière qui le traverse. La préfecture est Tulle, bien que Brive-la-Gaillarde soit sa ville la plus peuplée.",
+		"photo": {
+			"fichier": "19.webp",
+			"auteur": "Cramos",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:BV_de_Tulle_(2)_par_Cramos.JPG"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Corr%C3%A8ze_(d%C3%A9partement)"
+	},
+	{
+		"code": "2A",
+		"nom": "Corse-du-Sud",
+		"chefLieu": "Ajaccio",
+		"libelleChefLieu": "Préfecture",
+		"region": "COR",
+		"voisins": [
+			"2B"
+		],
+		"population": 172170,
+		"gentile": "",
+		"resume": "La Corse-du-Sud est une circonscription départementale française, partie de la collectivité de Corse. Son code officiel attribué par l'Institut national de la statistique et des études économiques (Insee) est 2A. Sa préfecture est Ajaccio.",
+		"photo": {
+			"fichier": "2A.webp",
+			"auteur": "dmytrok",
+			"licence": "CC BY-SA 2.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Aiacciu.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Corse-du-Sud"
+	},
+	{
+		"code": "2B",
+		"nom": "Haute-Corse",
+		"chefLieu": "Bastia",
+		"libelleChefLieu": "Préfecture",
+		"region": "COR",
+		"voisins": [
+			"2A"
+		],
+		"population": 189485,
+		"gentile": "",
+		"resume": "La Haute-Corse est une circonscription départementale française formée de la partie nord-est de l'île de Corse. Elle fait partie de la collectivité de Corse. Son code officiel, attribué par l'Institut national de la statistique et des études économiques (Insee), est 2B.",
+		"photo": {
+			"fichier": "2B.webp",
+			"auteur": "dronepicr",
+			"licence": "CC BY 2.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Port_of_Bastia,_Corsica,_France_(52723300062).jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Haute-Corse"
+	},
+	{
+		"code": "21",
+		"nom": "Côte-d'Or",
+		"chefLieu": "Dijon",
+		"libelleChefLieu": "Préfecture",
+		"region": "BFC",
+		"voisins": [
+			"10",
+			"39",
+			"52",
+			"58",
+			"70",
+			"71",
+			"89"
+		],
+		"population": 540142,
+		"gentile": "Côte-d'Oriens",
+		"resume": "La Côte-d'Or est un département français parmi les huit que compte la région Bourgogne-Franche-Comté. Sa préfecture, Dijon, est aussi le chef-lieu de la Bourgogne-Franche-Comté.",
+		"photo": {
+			"fichier": "21.webp",
+			"auteur": "Benjamin Smith",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Dijon_-_Palais_des_Ducs_et_des_%C3%89tats_de_Bourgogne_-_01.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/C%C3%B4te-d'Or"
+	},
+	{
+		"code": "22",
+		"nom": "Côtes-d'Armor",
+		"chefLieu": "Saint-Brieuc",
+		"libelleChefLieu": "Préfecture",
+		"region": "BRE",
+		"voisins": [
+			"29",
+			"35",
+			"56"
+		],
+		"population": 617559,
+		"gentile": "Costarmoricains",
+		"resume": "Les Côtes-d'Armor (/kot d‿aʁmɔʁ/ ; en gallo : Côtes d'Ahaot, en breton : Aodoù-an-Arvor, appelées Côtes-du-Nord de sa création en 1790 jusqu'en 1990, sont un département français situé en région Bretagne.",
+		"photo": {
+			"fichier": "22.webp",
+			"auteur": "Presko",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Saint-Brieuc-mairie.JPG"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/C%C3%B4tes-d'Armor"
+	},
+	{
+		"code": "23",
+		"nom": "Creuse",
+		"chefLieu": "Guéret",
+		"libelleChefLieu": "Préfecture",
+		"region": "NAQ",
+		"voisins": [
+			"03",
+			"18",
+			"19",
+			"36",
+			"63",
+			"87"
+		],
+		"population": 114876,
+		"gentile": "Creusois",
+		"resume": "La Creuse est un département français situé dans la région Nouvelle-Aquitaine et ayant appartenu, avant 2016, à la région Limousin avant la disparition de cette dernière.",
+		"photo": {
+			"fichier": "23.webp",
+			"auteur": "Fab5669",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Gu%C3%A9ret_-_office_de_tourisme_(01).jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Creuse_(d%C3%A9partement)"
+	},
+	{
+		"code": "24",
+		"nom": "Dordogne",
+		"chefLieu": "Périgueux",
+		"libelleChefLieu": "Préfecture",
+		"region": "NAQ",
+		"voisins": [
+			"16",
+			"17",
+			"19",
+			"33",
+			"46",
+			"47",
+			"87"
+		],
+		"population": 421714,
+		"gentile": "",
+		"resume": "La Dordogne est un département français de la région Nouvelle-Aquitaine correspondant en grande partie au Périgord, situé dans le Sud-Ouest de la France. Il doit son nom au fleuve éponyme qui le traverse. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 24.",
+		"photo": {
+			"fichier": "24.webp",
+			"auteur": "Père Igor (photos), Etiennekd (montage)",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Perigueux_Infobox_Montage_(1).png"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Dordogne_(d%C3%A9partement)"
+	},
+	{
+		"code": "25",
+		"nom": "Doubs",
+		"chefLieu": "Besançon",
+		"libelleChefLieu": "Préfecture",
+		"region": "BFC",
+		"voisins": [
+			"39",
+			"70",
+			"90"
+		],
+		"population": 547802,
+		"gentile": "Doubiens",
+		"resume": "Le Doubs est un département français de la région Bourgogne-Franche-Comté qui tient son nom de la rivière Doubs. Il fait partie de la région historique et culturelle de la Franche-Comté. Son chef-lieu (préfecture) est la ville de Besançon et il compte deux sous-préfectures situées dans les villes de Montbéliard et de Pontarlier.",
+		"photo": {
+			"fichier": "25.webp",
+			"auteur": "Wikipedro",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Besan%C3%A7on,_la_rue_de_la_Convention.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Doubs_(d%C3%A9partement)"
+	},
+	{
+		"code": "26",
+		"nom": "Drôme",
+		"chefLieu": "Valence",
+		"libelleChefLieu": "Préfecture",
+		"region": "ARA",
+		"voisins": [
+			"04",
+			"05",
+			"07",
+			"38",
+			"84"
+		],
+		"population": 527026,
+		"gentile": "Drômois",
+		"resume": "La Drôme est un département français situé dans le sud-est du pays et dont le nom vient de la rivière Drôme. Il fait partie de la région Auvergne-Rhône-Alpes. Sa préfecture est Valence.",
+		"photo": {
+			"fichier": "26.webp",
+			"auteur": "Txllxt TxllxT",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Valence_-_Esplanade_Champ_de_Mars_-_View_WNW_on_Parc_Jouvet.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Dr%C3%B4me_(d%C3%A9partement)"
+	},
+	{
+		"code": "27",
+		"nom": "Eure",
+		"chefLieu": "Évreux",
+		"libelleChefLieu": "Préfecture",
+		"region": "NOR",
+		"voisins": [
+			"14",
+			"28",
+			"60",
+			"61",
+			"76",
+			"78",
+			"95"
+		],
+		"population": 604512,
+		"gentile": "Eurois",
+		"resume": "L'Eure est un département français de la région Normandie. Il tire son nom de l'Eure, rivière qui le traverse avant de rejoindre la Seine. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 27.",
+		"photo": {
+			"fichier": "27.webp",
+			"auteur": "Poudou99",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Evreux_-_2016-06-15_-_IMG_1262.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Eure_(d%C3%A9partement)"
+	},
+	{
+		"code": "28",
+		"nom": "Eure-et-Loir",
+		"chefLieu": "Chartres",
+		"libelleChefLieu": "Préfecture",
+		"region": "CVL",
+		"voisins": [
+			"27",
+			"41",
+			"45",
+			"61",
+			"72",
+			"78",
+			"91"
+		],
+		"population": 433360,
+		"gentile": "Euréliens",
+		"resume": "L'Eure-et-Loir est un département français dont la préfecture, Chartres, est située à 90 km à l'ouest-sud-ouest de Paris. Les villes de Dreux, Châteaudun et Nogent-le-Rotrou en sont les sous-préfectures. Il fait partie de la région Centre-Val de Loire.",
+		"photo": {
+			"fichier": "28.webp",
+			"auteur": "Jean-Christophe BENOIST",
+			"licence": "CC BY 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Chartres_-_Vue_ville_et_cath%C3%A9trale.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Eure-et-Loir"
+	},
+	{
+		"code": "29",
+		"nom": "Finistère",
+		"chefLieu": "Quimper",
+		"libelleChefLieu": "Préfecture",
+		"region": "BRE",
+		"voisins": [
+			"22",
+			"56"
+		],
+		"population": 943736,
+		"gentile": "Finistériens",
+		"resume": "Le Finistère est un département français situé en région Bretagne. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 29.",
+		"photo": {
+			"fichier": "29.webp",
+			"auteur": "Romain Cormier",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Quimper2011.png"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Finist%C3%A8re"
+	},
+	{
+		"code": "30",
+		"nom": "Gard",
+		"chefLieu": "Nîmes",
+		"libelleChefLieu": "Préfecture",
+		"region": "OCC",
+		"voisins": [
+			"07",
+			"12",
+			"13",
+			"34",
+			"48",
+			"84"
+		],
+		"population": 777278,
+		"gentile": "Gardois",
+		"resume": "Le Gard est un département français situé dans la région Occitanie. Il tient son nom de la rivière le Gardon, localement appelée le Gardon, qui le traverse. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 30.",
+		"photo": {
+			"fichier": "30.webp",
+			"auteur": "Krzysztof Golik",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Maison_Carree_in_Nimes_(12).jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Gard"
+	},
+	{
+		"code": "31",
+		"nom": "Haute-Garonne",
+		"chefLieu": "Toulouse",
+		"libelleChefLieu": "Préfecture",
+		"region": "OCC",
+		"voisins": [
+			"09",
+			"11",
+			"32",
+			"65",
+			"81",
+			"82"
+		],
+		"population": 1499933,
+		"gentile": "Haut-Garonnais",
+		"resume": "La Haute-Garonne est un département situé dans le Languedoc et en Gascogne dans la région Occitanie. Sa préfecture est la ville de Toulouse, qui est aussi le chef-lieu de la région Occitanie. Ses habitants sont appelés les « Haut-Garonnais » et les « Haut-Garonnaises ».",
+		"photo": {
+			"fichier": "31.webp",
+			"auteur": "See above. Compilation by Milou34",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Montage_Toulouse_3.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Haute-Garonne"
+	},
+	{
+		"code": "32",
+		"nom": "Gers",
+		"chefLieu": "Auch",
+		"libelleChefLieu": "Préfecture",
+		"region": "OCC",
+		"voisins": [
+			"31",
+			"40",
+			"47",
+			"64",
+			"65",
+			"82"
+		],
+		"population": 192688,
+		"gentile": "Gersois",
+		"resume": "Le Gers est un département français de Gascogne en région Occitanie. Sa préfecture est la ville d'Auch. Il tire son nom de la rivière Gers, affluent de la Garonne.",
+		"photo": {
+			"fichier": "32.webp",
+			"auteur": "en:User:Hardouin",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Auch1.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Gers_(d%C3%A9partement)"
+	},
+	{
+		"code": "33",
+		"nom": "Gironde",
+		"chefLieu": "Bordeaux",
+		"libelleChefLieu": "Préfecture",
+		"region": "NAQ",
+		"voisins": [
+			"17",
+			"24",
+			"40",
+			"47"
+		],
+		"population": 1714852,
+		"gentile": "Girondins",
+		"resume": "La Gironde est un département français situé dans le Sud-Ouest de la France, en région Nouvelle-Aquitaine. Son chef-lieu est Bordeaux, qui est aussi chef-lieu de région. De 1793 à 1795, il a porté le nom de département du Bec-d'Ambès en raison des vicissitudes politiques du début de la Première République.",
+		"photo": {
+			"fichier": "33.webp",
+			"auteur": "Mariette",
+			"licence": "Public domain",
+			"source": "https://commons.wikimedia.org/wiki/File:Bordeaux_Place_de_la_Bourse_de_nuit.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Gironde_(d%C3%A9partement)"
+	},
+	{
+		"code": "34",
+		"nom": "Hérault",
+		"chefLieu": "Montpellier",
+		"libelleChefLieu": "Préfecture",
+		"region": "OCC",
+		"voisins": [
+			"11",
+			"12",
+			"30",
+			"81"
+		],
+		"population": 1254401,
+		"gentile": "Héraultais",
+		"resume": "L'Hérault est un département français de la région Occitanie qui tire son nom de l'Hérault, un fleuve côtier qui le traverse. Ses habitants et habitantes portent le gentilé d'« Héraultais » et « Héraultaises ». L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 34.",
+		"photo": {
+			"fichier": "34.webp",
+			"auteur": "Wolfgang Staudt from Saarbruecken, Germany",
+			"licence": "CC BY 2.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Place_de_la_Com%C3%A9die_(2377437375).jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/H%C3%A9rault_(d%C3%A9partement)"
+	},
+	{
+		"code": "35",
+		"nom": "Ille-et-Vilaine",
+		"chefLieu": "Rennes",
+		"libelleChefLieu": "Préfecture",
+		"region": "BRE",
+		"voisins": [
+			"22",
+			"44",
+			"49",
+			"50",
+			"53",
+			"56"
+		],
+		"population": 1140182,
+		"gentile": "Bretilliens",
+		"resume": "L'Ille-et-Vilaine est un département français situé en région Bretagne. Il porte le numéro 35 dans la numérotation départementale française. Il est situé dans l'est de la région Bretagne et fait partie de la Haute-Bretagne.",
+		"photo": {
+			"fichier": "35.webp",
+			"auteur": "Erwan Corre",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Rennes-Place-du-Champ-Jacquet-Statue-Leperdit-Mars-2020.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Ille-et-Vilaine"
+	},
+	{
+		"code": "36",
+		"nom": "Indre",
+		"chefLieu": "Châteauroux",
+		"libelleChefLieu": "Préfecture",
+		"region": "CVL",
+		"voisins": [
+			"18",
+			"23",
+			"37",
+			"41",
+			"86",
+			"87"
+		],
+		"population": 213850,
+		"gentile": "Indriens",
+		"resume": "L'Indre est un département français de la région Centre-Val de Loire qui tire son nom de l'Indre, une rivière qui le traverse. L'Institut national de la statistique et des études économiques (Insee) lui attribue le code 36.",
+		"photo": {
+			"fichier": "36.webp",
+			"auteur": "Monjoint",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Place_%2B_mairie.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Indre_(d%C3%A9partement)"
+	},
+	{
+		"code": "37",
+		"nom": "Indre-et-Loire",
+		"chefLieu": "Tours",
+		"libelleChefLieu": "Préfecture",
+		"region": "CVL",
+		"voisins": [
+			"36",
+			"41",
+			"49",
+			"72",
+			"86"
+		],
+		"population": 621399,
+		"gentile": "Tourangeaux",
+		"resume": "L'Indre-et-Loire est un département français situé en région Centre-Val de Loire. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 37. Peuplé de 621 399 habitants, le département a pour préfecture Tours et correspond approximativement à l'ancienne province de Touraine.",
+		"photo": {
+			"fichier": "37.webp",
+			"auteur": "Benjamin Smith",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Tours_-_H%C3%B4tel_de_Ville_-_17.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Indre-et-Loire"
+	},
+	{
+		"code": "38",
+		"nom": "Isère",
+		"chefLieu": "Grenoble",
+		"libelleChefLieu": "Préfecture",
+		"region": "ARA",
+		"voisins": [
+			"01",
+			"05",
+			"07",
+			"26",
+			"42",
+			"69",
+			"73"
+		],
+		"population": 1312721,
+		"gentile": "Isérois",
+		"resume": "L'Isère est un département français de la région Auvergne-Rhône-Alpes, tirant son nom de la rivière Isère. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 38. Sa préfecture est Grenoble.",
+		"photo": {
+			"fichier": "38.webp",
+			"auteur": "Jean-Paul Corlin",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Grenoble_et_les_tours_de_l%27%C3%8Ele_Verte_depuis_le_mus%C3%A9e_dauphinois.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Is%C3%A8re_(d%C3%A9partement)"
+	},
+	{
+		"code": "39",
+		"nom": "Jura",
+		"chefLieu": "Lons-le-Saunier",
+		"libelleChefLieu": "Préfecture",
+		"region": "BFC",
+		"voisins": [
+			"01",
+			"21",
+			"25",
+			"70",
+			"71"
+		],
+		"population": 257848,
+		"gentile": "Jurassiens",
+		"resume": "Le Jura est un département français nommé d'après le massif du Jura, du gaulois « juris » qui signifie « forêt de montagne ». Frontalier du canton de Vaud en Suisse, il constitue l'un des huit départements que comprend la région Bourgogne-Franche-Comté.",
+		"photo": {
+			"fichier": "39.webp",
+			"auteur": "photography taken by Christophe.Finot",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Lons-le-Saunier_-_Place_de_la_libert%C3%A9_5.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Jura_(d%C3%A9partement)"
+	},
+	{
+		"code": "40",
+		"nom": "Landes",
+		"chefLieu": "Mont-de-Marsan",
+		"libelleChefLieu": "Préfecture",
+		"region": "NAQ",
+		"voisins": [
+			"32",
+			"33",
+			"47",
+			"64"
+		],
+		"population": 444983,
+		"gentile": "Landais",
+		"resume": "Les Landes sont un département du Sud-Ouest de la France, relevant géographiquement du « Midi atlantique ». Il tient son nom de vastes landes dont il était à l'origine principalement constitué, largement remplacées aujourd'hui par une monoculture intensive du pin maritime.",
+		"photo": {
+			"fichier": "40.webp",
+			"auteur": "Jibi44",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Confluent_Mont_de_Marsan.JPG"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Landes_(d%C3%A9partement)"
+	},
+	{
+		"code": "41",
+		"nom": "Loir-et-Cher",
+		"chefLieu": "Blois",
+		"libelleChefLieu": "Préfecture",
+		"region": "CVL",
+		"voisins": [
+			"18",
+			"28",
+			"36",
+			"37",
+			"45",
+			"72"
+		],
+		"population": 326446,
+		"gentile": "Loir-et-Chériens",
+		"resume": "Le Loir-et-Cher est un département français situé dans la région Centre-Val de Loire. Son nom provient de deux rivières le traversant, le Loir au nord et le Cher au sud. Sa préfecture est Blois.",
+		"photo": {
+			"fichier": "41.webp",
+			"auteur": "Diliff",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Blois_Loire_Panorama_-_July_2011.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Loir-et-Cher"
+	},
+	{
+		"code": "42",
+		"nom": "Loire",
+		"chefLieu": "Saint-Étienne",
+		"libelleChefLieu": "Préfecture",
+		"region": "ARA",
+		"voisins": [
+			"03",
+			"07",
+			"38",
+			"43",
+			"63",
+			"69",
+			"71"
+		],
+		"population": 777253,
+		"gentile": "Ligériens",
+		"resume": "La Loire, est un département français de la région Auvergne-Rhône-Alpes. Il doit son nom au fleuve qui le traverse du sud au nord sur plus de 100 km. Les habitants sont appelés « Ligériens » et « Ligériennes », dérivés du nom latin du fleuve, « Liger ».",
+		"photo": {
+			"fichier": "42.webp",
+			"auteur": "Km42ify",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Saint_Etienne_views.png"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Loire_(d%C3%A9partement)"
+	},
+	{
+		"code": "43",
+		"nom": "Haute-Loire",
+		"chefLieu": "Le Puy-en-Velay",
+		"libelleChefLieu": "Préfecture",
+		"region": "ARA",
+		"voisins": [
+			"07",
+			"15",
+			"42",
+			"48",
+			"63"
+		],
+		"population": 229650,
+		"gentile": "Altiligériens",
+		"resume": "La Haute-Loire est un département français situé en région Auvergne-Rhône-Alpes, dans le sud-est du Massif central. Ses habitants sont appelés les « Altiligériens ». L'Institut national de la statistique et des études économiques (Insee) et La Poste attribuent au département le code 43.",
+		"photo": {
+			"fichier": "43.webp",
+			"auteur": "Torsade de Pointes",
+			"licence": "Public domain",
+			"source": "https://commons.wikimedia.org/wiki/File:Le_Puy-en-Velay_Cath%C3%A9drale11.JPG"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Haute-Loire"
+	},
+	{
+		"code": "44",
+		"nom": "Loire-Atlantique",
+		"chefLieu": "Nantes",
+		"libelleChefLieu": "Préfecture",
+		"region": "PDL",
+		"voisins": [
+			"35",
+			"49",
+			"56",
+			"85"
+		],
+		"population": 1506136,
+		"gentile": "",
+		"resume": "La Loire-Atlantique, dénommée Loire-Inférieure jusqu'en 1957, est un département français de la région Pays de la Loire. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 44. Sa préfecture est Nantes.",
+		"photo": {
+			"fichier": "44.webp",
+			"auteur": "Olga.Mach",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_des_Ducs_de_Bretagne_%C3%A0_Nantes_-_Anne.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Loire-Atlantique"
+	},
+	{
+		"code": "45",
+		"nom": "Loiret",
+		"chefLieu": "Orléans",
+		"libelleChefLieu": "Préfecture",
+		"region": "CVL",
+		"voisins": [
+			"18",
+			"28",
+			"41",
+			"58",
+			"77",
+			"89",
+			"91"
+		],
+		"population": 698258,
+		"gentile": "Loirétains",
+		"resume": "Le Loiret est un département français de la région Centre-Val de Loire. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 45. Sa préfecture est Orléans et c'est aussi le chef-lieu de la région.",
+		"photo": {
+			"fichier": "45.webp",
+			"auteur": "Anthony BOURGOUIN",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Orl%C3%A9ans_et_la_rue_jeanne_d%27arc_en_2021.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Loiret_(d%C3%A9partement)"
+	},
+	{
+		"code": "46",
+		"nom": "Lot",
+		"chefLieu": "Cahors",
+		"libelleChefLieu": "Préfecture",
+		"region": "OCC",
+		"voisins": [
+			"12",
+			"15",
+			"19",
+			"24",
+			"47",
+			"82"
+		],
+		"population": 177973,
+		"gentile": "Lotois",
+		"resume": "Le Lot est un département du Sud-Ouest de la France, situé dans la région Occitanie, qui tire son nom de la rivière Lot. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 46. La préfecture, la plus grande ville et le centre économique du département est Cahors.",
+		"photo": {
+			"fichier": "46.webp",
+			"auteur": "Krzysztof Golik",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Pont_Valentre_20.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Lot_(d%C3%A9partement)"
+	},
+	{
+		"code": "47",
+		"nom": "Lot-et-Garonne",
+		"chefLieu": "Agen",
+		"libelleChefLieu": "Préfecture",
+		"region": "NAQ",
+		"voisins": [
+			"24",
+			"32",
+			"33",
+			"40",
+			"46",
+			"82"
+		],
+		"population": 335162,
+		"gentile": "Lot-et-Garonnais",
+		"resume": "Le Lot-et-Garonne est un département français. Il se trouve en région Nouvelle-Aquitaine, en Guyenne, pour la rive droite de la Garonne et en Gascogne pour la rive gauche. Son nom vient de deux cours d'eau : le Lot et la Garonne.",
+		"photo": {
+			"fichier": "47.webp",
+			"auteur": "Manchu47",
+			"licence": "CC0",
+			"source": "https://commons.wikimedia.org/wiki/File:Panorama_ville_d%27AGEN.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Lot-et-Garonne"
+	},
+	{
+		"code": "48",
+		"nom": "Lozère",
+		"chefLieu": "Mende",
+		"libelleChefLieu": "Préfecture",
+		"region": "OCC",
+		"voisins": [
+			"07",
+			"12",
+			"15",
+			"30",
+			"43"
+		],
+		"population": 76114,
+		"gentile": "Lozériens",
+		"resume": "La Lozère est un département français situé dans le nord-est de la région Occitanie. Il correspond approximativement à l'ancien Gévaudan. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 48.",
+		"photo": {
+			"fichier": "48.webp",
+			"auteur": "User:civodule",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Mende-cathedrale-1.JPG"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Loz%C3%A8re_(d%C3%A9partement)"
+	},
+	{
+		"code": "49",
+		"nom": "Maine-et-Loire",
+		"chefLieu": "Angers",
+		"libelleChefLieu": "Préfecture",
+		"region": "PDL",
+		"voisins": [
+			"35",
+			"37",
+			"44",
+			"53",
+			"72",
+			"79",
+			"85",
+			"86"
+		],
+		"population": 842845,
+		"gentile": "Angevins",
+		"resume": "Le Maine-et-Loire est un département français du Val de Loire dans la région des Pays de la Loire. Créé en 1790, son territoire reprend en grande partie celui de l'ancienne province d'Anjou.",
+		"photo": {
+			"fichier": "49.webp",
+			"auteur": "DXR",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_d%27Angers,_South_view_20170611_1.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Maine-et-Loire"
+	},
+	{
+		"code": "50",
+		"nom": "Manche",
+		"chefLieu": "Saint-Lô",
+		"libelleChefLieu": "Préfecture",
+		"region": "NOR",
+		"voisins": [
+			"14",
+			"35",
+			"53",
+			"61"
+		],
+		"population": 499054,
+		"gentile": "Manchois",
+		"resume": "La Manche est un département français de la région Normandie. Son nom provient de la mer qui le borde sur tout son pourtour nord et ouest, et le quart nord-est. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 50.",
+		"photo": {
+			"fichier": "50.webp",
+			"auteur": "N. Lenoir",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Vue-Est-depuis-Notre-Dame-Saint-Lo.JPG"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Manche_(d%C3%A9partement)"
+	},
+	{
+		"code": "51",
+		"nom": "Marne",
+		"chefLieu": "Châlons-en-Champagne",
+		"libelleChefLieu": "Préfecture",
+		"region": "GES",
+		"voisins": [
+			"02",
+			"08",
+			"10",
+			"52",
+			"55",
+			"77"
+		],
+		"population": 563959,
+		"gentile": "Marnais",
+		"resume": "La Marne est un département français, qui doit son nom à la Marne, rivière qui l'arrose. Il fait partie de la région Grand Est ; avant 2016, il appartenait à l'ancienne entité régionale de Champagne-Ardenne et relève de la Champagne historique. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 51.",
+		"photo": {
+			"fichier": "51.webp",
+			"auteur": "Matgrt",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2lons-HDV(2025).jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Marne_(d%C3%A9partement)"
+	},
+	{
+		"code": "52",
+		"nom": "Haute-Marne",
+		"chefLieu": "Chaumont",
+		"libelleChefLieu": "Préfecture",
+		"region": "GES",
+		"voisins": [
+			"10",
+			"21",
+			"51",
+			"55",
+			"70",
+			"88"
+		],
+		"population": 165864,
+		"gentile": "Haut-Marnais",
+		"resume": "La Haute-Marne est un département français de la région Grand Est, situé dans la partie sud-ouest de celle-ci. Elle faisait auparavant partie de l'ancienne entité régionale de Champagne-Ardenne. L’Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 52.",
+		"photo": {
+			"fichier": "52.webp",
+			"auteur": "Chaumont52",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Chaumont_(Haute-Marne)_vieille_ville.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Haute-Marne"
+	},
+	{
+		"code": "53",
+		"nom": "Mayenne",
+		"chefLieu": "Laval",
+		"libelleChefLieu": "Préfecture",
+		"region": "PDL",
+		"voisins": [
+			"35",
+			"49",
+			"50",
+			"61",
+			"72"
+		],
+		"population": 306714,
+		"gentile": "Mayennais",
+		"resume": "La Mayenne est un département français de la région Pays de la Loire. Ses habitants sont les « Mayennais » et les « Mayennaises ». L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 53.",
+		"photo": {
+			"fichier": "53.webp",
+			"auteur": "Celeste (permission given to User:Oie blanche)",
+			"licence": "CC BY 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Vieux_Laval_2.JPG"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Mayenne_(d%C3%A9partement)"
+	},
+	{
+		"code": "54",
+		"nom": "Meurthe-et-Moselle",
+		"chefLieu": "Nancy",
+		"libelleChefLieu": "Préfecture",
+		"region": "GES",
+		"voisins": [
+			"55",
+			"57",
+			"67",
+			"88"
+		],
+		"population": 731963,
+		"gentile": "Meurthe-et-Mosellans",
+		"resume": "La Meurthe-et-Moselle est un département français. Il fait partie de la région historique et culturelle de la Lorraine et appartient à la région administrative du Grand Est. La préfecture du département est Nancy.",
+		"photo": {
+			"fichier": "54.webp",
+			"auteur": "Nicolas Cornet",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Place_Stanislas_et_ses_grilles_%C3%A0_Nancy.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Meurthe-et-Moselle"
+	},
+	{
+		"code": "55",
+		"nom": "Meuse",
+		"chefLieu": "Bar-le-Duc",
+		"libelleChefLieu": "Préfecture",
+		"region": "GES",
+		"voisins": [
+			"08",
+			"51",
+			"52",
+			"54",
+			"88"
+		],
+		"population": 178547,
+		"gentile": "Meusiens",
+		"resume": "La Meuse est un département français. Il fait partie de la région historique et culturelle de Lorraine et fait aujourd'hui partie de la région administrative du Grand Est. Le département doit son nom au fleuve qui le traverse du sud au nord, la Meuse.",
+		"photo": {
+			"fichier": "55.webp",
+			"auteur": "Ketounette",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Bar-le-DucX.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Meuse_(d%C3%A9partement)"
+	},
+	{
+		"code": "56",
+		"nom": "Morbihan",
+		"chefLieu": "Vannes",
+		"libelleChefLieu": "Préfecture",
+		"region": "BRE",
+		"voisins": [
+			"22",
+			"29",
+			"35",
+			"44"
+		],
+		"population": 797025,
+		"gentile": "Morbihannais",
+		"resume": "Le Morbihan est un département français situé en région Bretagne, qui doit son nom au golfe du Morbihan. Il correspond pour l'essentiel au royaume, devenu comté puis baillie, de Broërec et plus anciennement à la cité des Vénètes.",
+		"photo": {
+			"fichier": "56.webp",
+			"auteur": "Foxpry",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Vannes_montage.png"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Morbihan"
+	},
+	{
+		"code": "57",
+		"nom": "Moselle",
+		"chefLieu": "Metz",
+		"libelleChefLieu": "Préfecture",
+		"region": "GES",
+		"voisins": [
+			"54",
+			"67"
+		],
+		"population": 1053693,
+		"gentile": "Mosellans",
+		"resume": "La Moselle est un département français de la région Grand Est. Il fait historiquement et culturellement partie de la Lorraine. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 57.",
+		"photo": {
+			"fichier": "57.webp",
+			"auteur": "Philippe Gisselbrecht/ Ville de Metz",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Metz_centre_ville.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Moselle_(d%C3%A9partement)"
+	},
+	{
+		"code": "58",
+		"nom": "Nièvre",
+		"chefLieu": "Nevers",
+		"libelleChefLieu": "Préfecture",
+		"region": "BFC",
+		"voisins": [
+			"03",
+			"18",
+			"21",
+			"45",
+			"71",
+			"89"
+		],
+		"population": 199554,
+		"gentile": "Nivernais",
+		"resume": "La Nièvre est un département français situé dans le sud-ouest de la région Bourgogne-Franche-Comté, dans le centre du pays, et doit son nom à la rivière qui le traverse.",
+		"photo": {
+			"fichier": "58.webp",
+			"auteur": "Original: Jochen Jahnke at German Wikipedia Modifications: Cornischong at Luxembourgish Wikipedia",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Nevers-Loirebr%C3%A9ck--w.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Ni%C3%A8vre_(d%C3%A9partement)"
+	},
+	{
+		"code": "59",
+		"nom": "Nord",
+		"chefLieu": "Lille",
+		"libelleChefLieu": "Préfecture",
+		"region": "HDF",
+		"voisins": [
+			"02",
+			"62",
+			"80"
+		],
+		"population": 2615137,
+		"gentile": "Nordistes",
+		"resume": "Le Nord est le département français comprenant les territoires les plus septentrionaux de la France. Lille en est la préfecture et la plus grande ville. L'Institut de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 59.",
+		"photo": {
+			"fichier": "59.webp",
+			"auteur": "Cereol89, Velvet",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Lille_Collage.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Nord_(d%C3%A9partement_fran%C3%A7ais)"
+	},
+	{
+		"code": "60",
+		"nom": "Oise",
+		"chefLieu": "Beauvais",
+		"libelleChefLieu": "Préfecture",
+		"region": "HDF",
+		"voisins": [
+			"02",
+			"27",
+			"76",
+			"77",
+			"80",
+			"95"
+		],
+		"population": 831662,
+		"gentile": "Oisiens",
+		"resume": "L'Oise est un département français de la région culturelle et historique de Picardie, dans l'actuelle région administrative Hauts-de-France, dont le nom provient de la rivière qui le traverse. Ses habitants étaient appelés les Oisiens et officiellement les Isariens depuis 2004. Sa préfecture est Beauvais, qui est la plus grande ville du département.",
+		"photo": {
+			"fichier": "60.webp",
+			"auteur": "Diliff",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Beauvais_Cathedral_Exterior_1,_Picardy,_France_-_Diliff.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Oise_(d%C3%A9partement)"
+	},
+	{
+		"code": "61",
+		"nom": "Orne",
+		"chefLieu": "Alençon",
+		"libelleChefLieu": "Préfecture",
+		"region": "NOR",
+		"voisins": [
+			"14",
+			"27",
+			"28",
+			"50",
+			"53",
+			"72"
+		],
+		"population": 273279,
+		"gentile": "Ornais",
+		"resume": "L'Orne est un département français de la région Normandie, ainsi nommé d'après le fleuve qui y prend sa source. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 61. Sa préfecture est Alençon.",
+		"photo": {
+			"fichier": "61.webp",
+			"auteur": "Patrick2crj",
+			"licence": "CC BY 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Alen%C3%A7on,_compilation_d%27images,_mai_2025.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Orne_(d%C3%A9partement)"
+	},
+	{
+		"code": "62",
+		"nom": "Pas-de-Calais",
+		"chefLieu": "Arras",
+		"libelleChefLieu": "Préfecture",
+		"region": "HDF",
+		"voisins": [
+			"59",
+			"80"
+		],
+		"population": 1457868,
+		"gentile": "Pas-de-Calaisiens",
+		"resume": "Le Pas-de-Calais est un département français, situé dans la région Hauts-de-France, qui doit son nom au détroit qui le sépare de l'Angleterre, le pas de Calais. La préfecture de ce département est Arras. L'Insee et La Poste lui attribuent le code 62.",
+		"photo": {
+			"fichier": "62.webp",
+			"auteur": "mjh134 and Lawei",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Photo_montage_of_Arras.png"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Pas-de-Calais"
+	},
+	{
+		"code": "63",
+		"nom": "Puy-de-Dôme",
+		"chefLieu": "Clermont-Ferrand",
+		"libelleChefLieu": "Préfecture",
+		"region": "ARA",
+		"voisins": [
+			"03",
+			"15",
+			"19",
+			"23",
+			"42",
+			"43"
+		],
+		"population": 664888,
+		"gentile": "Puydomois",
+		"resume": "Le Puy-de-Dôme est un département de la région Auvergne-Rhône-Alpes, situé au centre de la France. Son nom lui vient du puy de Dôme, un volcan éteint.",
+		"photo": {
+			"fichier": "63.webp",
+			"auteur": "Fabien1309",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Ville_de_Clermont-Ferrand.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Puy-de-D%C3%B4me"
+	},
+	{
+		"code": "64",
+		"nom": "Pyrénées-Atlantiques",
+		"chefLieu": "Pau",
+		"libelleChefLieu": "Préfecture",
+		"region": "NAQ",
+		"voisins": [
+			"32",
+			"40",
+			"65"
+		],
+		"population": 717086,
+		"gentile": "",
+		"resume": "Les Pyrénées-Atlantiques, appelées Basses-Pyrénées jusqu'en 1969, sont un département français situé à l'extrême sud-ouest du territoire de la France métropolitaine, dans la région Nouvelle-Aquitaine. Il tire son nom de la chaîne montagneuse qui le traverse au sud et de l'océan Atlantique qui le borde à l'ouest.",
+		"photo": {
+			"fichier": "64.webp",
+			"auteur": "Flo641",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Montage_Pau_4.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Pyr%C3%A9n%C3%A9es-Atlantiques"
+	},
+	{
+		"code": "65",
+		"nom": "Hautes-Pyrénées",
+		"chefLieu": "Tarbes",
+		"libelleChefLieu": "Préfecture",
+		"region": "OCC",
+		"voisins": [
+			"31",
+			"32",
+			"64"
+		],
+		"population": 232491,
+		"gentile": "Haut-Pyrénéens",
+		"resume": "Les Hautes-Pyrénées sont un département français de la région Occitanie. Sa préfecture est la ville de Tarbes. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 65.",
+		"photo": {
+			"fichier": "65.webp",
+			"auteur": "Florent Pécassou",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Place_de_Verdun,_Tarbes,_Hautes-Pyr%C3%A9n%C3%A9es,_France.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Hautes-Pyr%C3%A9n%C3%A9es"
+	},
+	{
+		"code": "66",
+		"nom": "Pyrénées-Orientales",
+		"chefLieu": "Perpignan",
+		"libelleChefLieu": "Préfecture",
+		"region": "OCC",
+		"voisins": [
+			"09",
+			"11"
+		],
+		"population": 503765,
+		"gentile": "Catalans",
+		"resume": "Les Pyrénées-Orientales sont un département français situé au sud de la région Occitanie. Sa limite méridionale correspond à la frontière avec l'Espagne. Son territoire correspond à l'ancienne province du Roussillon, qui faisait partie de la principauté de Catalogne jusqu'en 1659, agrandie du pays du Fenouillèdes.",
+		"photo": {
+			"fichier": "66.webp",
+			"auteur": "©service Photo – Ville de Perpignan",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Cour_du_Campo_Santo.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Pyr%C3%A9n%C3%A9es-Orientales"
+	},
+	{
+		"code": "67",
+		"nom": "Bas-Rhin",
+		"chefLieu": "Strasbourg",
+		"libelleChefLieu": "Préfecture",
+		"region": "GES",
+		"voisins": [
+			"54",
+			"57",
+			"68",
+			"88"
+		],
+		"population": 1177849,
+		"gentile": "Bas-Rhinois",
+		"resume": "Le Bas-Rhin est un département français situé dans la région Grand Est. C'est une circonscription administrative, territoire de compétence des services de l'État, dont la préfecture est située à Strasbourg. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 67.",
+		"photo": {
+			"fichier": "67.webp",
+			"auteur": "Photo Claude TRUONG-NGOC",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Strasbourg_vue_a%C3%A9rienne_vers_la_cath%C3%A9drale_septembre_2015.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Bas-Rhin"
+	},
+	{
+		"code": "68",
+		"nom": "Haut-Rhin",
+		"chefLieu": "Colmar",
+		"libelleChefLieu": "Préfecture",
+		"region": "GES",
+		"voisins": [
+			"67",
+			"88",
+			"90"
+		],
+		"population": 777106,
+		"gentile": "Haut-Rhinois",
+		"resume": "Le Haut-Rhin est un département français. C'est une circonscription administrative, territoire de compétence des services de l'État, dont la préfecture est située à Colmar.",
+		"photo": {
+			"fichier": "68.webp",
+			"auteur": "Svein-Magne Tunli - tunliweb.no",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:La_Petite_Venise_Colmar_Alsace_tunliweb_04.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Haut-Rhin"
+	},
+	{
+		"code": "69",
+		"nom": "Rhône",
+		"chefLieu": "Lyon",
+		"libelleChefLieu": "Préfecture",
+		"region": "ARA",
+		"voisins": [
+			"01",
+			"38",
+			"42",
+			"71"
+		],
+		"population": 464176,
+		"gentile": "Rhodaniens",
+		"resume": "Le Rhône ou le département du Rhône est un département français de la région Auvergne-Rhône-Alpes. Ses habitants sont appelés les « Rhodaniens et Rhodaniennes ». L'Institut national de la statistique et des études économiques (Insee) lui attribue le code officiel géographique 69D.",
+		"photo": {
+			"fichier": "69.webp",
+			"auteur": "Aldg692VX",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Montage-Lyon-2023.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Rh%C3%B4ne_(d%C3%A9partement)"
+	},
+	{
+		"code": "70",
+		"nom": "Haute-Saône",
+		"chefLieu": "Vesoul",
+		"libelleChefLieu": "Préfecture",
+		"region": "BFC",
+		"voisins": [
+			"21",
+			"25",
+			"39",
+			"52",
+			"88",
+			"90"
+		],
+		"population": 232380,
+		"gentile": "Haut-Saônois",
+		"resume": "La Haute-Saône est un département français appartenant à la région de Bourgogne-Franche-Comté. Il fait partie de la région historique et culturelle de la Franche-Comté. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 70.",
+		"photo": {
+			"fichier": "70.webp",
+			"auteur": "Bhuoc9",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Vieux-Vesoul.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Haute-Sa%C3%B4ne"
+	},
+	{
+		"code": "71",
+		"nom": "Saône-et-Loire",
+		"chefLieu": "Mâcon",
+		"libelleChefLieu": "Préfecture",
+		"region": "BFC",
+		"voisins": [
+			"01",
+			"03",
+			"21",
+			"39",
+			"42",
+			"58",
+			"69"
+		],
+		"population": 550023,
+		"gentile": "Saône-et-Loiriens",
+		"resume": "La Saône-et-Loire est un département français de la région Bourgogne-Franche-Comté dont la préfecture est Mâcon. Par ses quelque 550 000 habitants en 2022, elle est le département le plus peuplé de la région.",
+		"photo": {
+			"fichier": "71.webp",
+			"auteur": "Chabe01",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Quais_M%C3%A2con_16.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Sa%C3%B4ne-et-Loire"
+	},
+	{
+		"code": "72",
+		"nom": "Sarthe",
+		"chefLieu": "Le Mans",
+		"libelleChefLieu": "Préfecture",
+		"region": "PDL",
+		"voisins": [
+			"28",
+			"37",
+			"41",
+			"49",
+			"53",
+			"61"
+		],
+		"population": 565646,
+		"gentile": "Sarthois",
+		"resume": "La Sarthe est un département français de la région Pays de la Loire. Ses habitants sont appelés les « Sarthois ». L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 72.",
+		"photo": {
+			"fichier": "72.webp",
+			"auteur": "Le Mans",
+			"licence": "CC BY 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Montage_du_Mans.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Sarthe_(d%C3%A9partement)"
+	},
+	{
+		"code": "73",
+		"nom": "Savoie",
+		"chefLieu": "Chambéry",
+		"libelleChefLieu": "Préfecture",
+		"region": "ARA",
+		"voisins": [
+			"01",
+			"05",
+			"38",
+			"74"
+		],
+		"population": 451423,
+		"gentile": "Savoyards",
+		"resume": "La Savoie est un département français de la région Auvergne-Rhône-Alpes, dont le chef-lieu est la ville de Chambéry. Ses habitants sont connus sous le nom de « Savoyards ». L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 73.",
+		"photo": {
+			"fichier": "73.webp",
+			"auteur": "Florian Pépellin",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Chamb%C3%A9ry_depuis_les_Monts.JPG"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Savoie_(d%C3%A9partement)"
+	},
+	{
+		"code": "74",
+		"nom": "Haute-Savoie",
+		"chefLieu": "Annecy",
+		"libelleChefLieu": "Préfecture",
+		"region": "ARA",
+		"voisins": [
+			"01",
+			"73"
+		],
+		"population": 885791,
+		"gentile": "Haut-Savoyards",
+		"resume": "La Haute-Savoie est un département français faisant partie de la région Auvergne-Rhône-Alpes. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 74. Le département comprend le nord de la région historique de la Savoie.",
+		"photo": {
+			"fichier": "74.webp",
+			"auteur": "Roman Boed from The Netherlands",
+			"licence": "CC BY 2.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Annecy,_France_(37635411615).jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Haute-Savoie"
+	},
+	{
+		"code": "75",
+		"nom": "Paris",
+		"chefLieu": "Paris",
+		"libelleChefLieu": "Préfecture",
+		"region": "IDF",
+		"voisins": [
+			"92",
+			"93",
+			"94"
+		],
+		"population": 2089752,
+		"gentile": "Parisiens",
+		"resume": "Paris est la capitale de la France et le chef-lieu de la région Île-de-France. Elle est située au centre du bassin qui porte son nom, sur une boucle de la Seine, entre les confluents avec la Marne et l'Oise. Ville mondiale, elle compte parmi les métropoles les plus importantes d'Europe.",
+		"photo": {
+			"fichier": "75.webp",
+			"auteur": "Yann Caradec from Paris, France",
+			"licence": "CC BY-SA 2.0",
+			"source": "https://commons.wikimedia.org/wiki/File:La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao%C3%BBt_2014_(2).jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Paris"
+	},
+	{
+		"code": "76",
+		"nom": "Seine-Maritime",
+		"chefLieu": "Rouen",
+		"libelleChefLieu": "Préfecture",
+		"region": "NOR",
+		"voisins": [
+			"27",
+			"60",
+			"80"
+		],
+		"population": 1266749,
+		"gentile": "Seinomarins",
+		"resume": "La Seine-Maritime, dénommée Seine-Inférieure jusqu'au 17 janvier 1955, est un département français de la région Normandie, dont il héberge plus du tiers de la population. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 76.",
+		"photo": {
+			"fichier": "76.webp",
+			"auteur": "Foulques1996",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Rouen_mosaique.png"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Seine-Maritime"
+	},
+	{
+		"code": "77",
+		"nom": "Seine-et-Marne",
+		"chefLieu": "Melun",
+		"libelleChefLieu": "Préfecture",
+		"region": "IDF",
+		"voisins": [
+			"02",
+			"10",
+			"45",
+			"51",
+			"60",
+			"89",
+			"91",
+			"93",
+			"94",
+			"95"
+		],
+		"population": 1502077,
+		"gentile": "Seine-et-Marnais",
+		"resume": "La Seine-et-Marne est un département français de la région Île-de-France. Il tire son nom du fleuve Seine et de la rivière Marne. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 77.",
+		"photo": {
+			"fichier": "77.webp",
+			"auteur": "Matgrt",
+			"licence": "CC BY 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Melun_-_coll%C3%A9giale_(2023).jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Seine-et-Marne"
+	},
+	{
+		"code": "78",
+		"nom": "Yvelines",
+		"chefLieu": "Versailles",
+		"libelleChefLieu": "Préfecture",
+		"region": "IDF",
+		"voisins": [
+			"27",
+			"28",
+			"91",
+			"92",
+			"95"
+		],
+		"population": 1506285,
+		"gentile": "Yvelinois",
+		"resume": "Les Yvelines sont un département français situé à l'ouest de Paris, dans sa grande couronne, en région Île-de-France. Il s'étend sur 2 284 km2 et compte 259 communes. Avec 1 485 086 habitants en 2023, le département est le plus peuplé de la grande couronne et le troisième le plus riche de France.",
+		"photo": {
+			"fichier": "78.webp",
+			"auteur": "ToucanWings",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Vue_a%C3%A9rienne_du_domaine_de_Versailles_par_ToucanWings_-_Creative_Commons_By_Sa_3.0_-_073.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Yvelines"
+	},
+	{
+		"code": "79",
+		"nom": "Deux-Sèvres",
+		"chefLieu": "Niort",
+		"libelleChefLieu": "Préfecture",
+		"region": "NAQ",
+		"voisins": [
+			"16",
+			"17",
+			"49",
+			"85",
+			"86"
+		],
+		"population": 375506,
+		"gentile": "Deux-Sévriens",
+		"resume": "Les Deux-Sèvres sont un département du Centre-Ouest de la France, situé en région Nouvelle-Aquitaine.",
+		"photo": {
+			"fichier": "79.webp",
+			"auteur": "Dominic Nelson",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:View_of_%C3%89glise_Saint-Andr%C3%A9_and_Les_Vieux_Ponts,_Niort.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Deux-S%C3%A8vres"
+	},
+	{
+		"code": "80",
+		"nom": "Somme",
+		"chefLieu": "Amiens",
+		"libelleChefLieu": "Préfecture",
+		"region": "HDF",
+		"voisins": [
+			"02",
+			"59",
+			"60",
+			"62",
+			"76"
+		],
+		"population": 563386,
+		"gentile": "Samariens",
+		"resume": "La Somme est un département français situé dans la région Hauts-de-France. Son nom provient de la Somme, le fleuve traversant son territoire. Formant auparavant, avec l'Aisne et l'Oise, l'ancienne région Picardie, il constitue donc depuis 2016, avec les deux départements du Nord-Pas-de-Calais, la région Hauts-de-France.",
+		"photo": {
+			"fichier": "80.webp",
+			"auteur": "CEphoto, Uwe Aranas",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Amiens_France_Quai-Belu-03.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Somme_(d%C3%A9partement)"
+	},
+	{
+		"code": "81",
+		"nom": "Tarn",
+		"chefLieu": "Albi",
+		"libelleChefLieu": "Préfecture",
+		"region": "OCC",
+		"voisins": [
+			"11",
+			"12",
+			"31",
+			"34",
+			"82"
+		],
+		"population": 401395,
+		"gentile": "Tarnais",
+		"resume": "Le Tarn est un département français de la région Occitanie, traversé par la rivière Tarn qui lui a donné son nom. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 81. Ses habitants sont nommés les « Tarnais » et « Tarnaises », sa préfecture est Albi, et Castres en est l'unique sous-préfecture.",
+		"photo": {
+			"fichier": "81.webp",
+			"auteur": "Didier Descouens",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:(Albi)_La_chauss%C3%A9e_des_moulins_%C3%A0_Albi.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Tarn_(d%C3%A9partement)"
+	},
+	{
+		"code": "82",
+		"nom": "Tarn-et-Garonne",
+		"chefLieu": "Montauban",
+		"libelleChefLieu": "Préfecture",
+		"region": "OCC",
+		"voisins": [
+			"12",
+			"31",
+			"32",
+			"46",
+			"47",
+			"81"
+		],
+		"population": 269268,
+		"gentile": "Tarn-et-Garonnais",
+		"resume": "Le Tarn-et-Garonne est un département français faisant partie de la région Occitanie. Il tire son nom du fleuve Garonne et de son affluent le Tarn. Sa préfecture est Montauban, et son unique sous-préfecture est Castelsarrasin.",
+		"photo": {
+			"fichier": "82.webp",
+			"auteur": "FL2014",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Montage_Montauban_ville.png"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Tarn-et-Garonne"
+	},
+	{
+		"code": "83",
+		"nom": "Var",
+		"chefLieu": "Toulon",
+		"libelleChefLieu": "Préfecture",
+		"region": "PAC",
+		"voisins": [
+			"04",
+			"06",
+			"13",
+			"84"
+		],
+		"population": 1135585,
+		"gentile": "Varois",
+		"resume": "Le Var est un département français situé en région Provence-Alpes-Côte d'Azur ; il doit son nom au fleuve côtier qui constituait jadis sa limite orientale mais qui ne l'arrose plus aujourd'hui.",
+		"photo": {
+			"fichier": "83.webp",
+			"auteur": "Pierre Sénard",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Petite_rade_de_Toulon_(vue_du_Mont_Faron).jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Var_(d%C3%A9partement)"
+	},
+	{
+		"code": "84",
+		"nom": "Vaucluse",
+		"chefLieu": "Avignon",
+		"libelleChefLieu": "Préfecture",
+		"region": "PAC",
+		"voisins": [
+			"04",
+			"07",
+			"13",
+			"26",
+			"30",
+			"83"
+		],
+		"population": 579921,
+		"gentile": "Vauclusiens",
+		"resume": "Le Vaucluse est un département français situé dans la région Provence-Alpes-Côte d'Azur. Lors de sa création en 1793, il se voit attribuer le numéro 89 dans la liste des 130 départements français de 1811. Depuis 1946, l'Institut national de la statistique et des études économiques (Insee) et la Poste lui attribuent le code 84.",
+		"photo": {
+			"fichier": "84.webp",
+			"auteur": "OT Avignon",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Vue_a%C3%A9rienne_2_JP_Campomar.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Vaucluse_(d%C3%A9partement)"
+	},
+	{
+		"code": "85",
+		"nom": "Vendée",
+		"chefLieu": "La Roche-sur-Yon",
+		"libelleChefLieu": "Préfecture",
+		"region": "PDL",
+		"voisins": [
+			"17",
+			"44",
+			"49",
+			"79"
+		],
+		"population": 727290,
+		"gentile": "Vendéens",
+		"resume": "La Vendée est un département français traversé par la rivière éponyme, affluent de la Sèvre Niortaise. Il est situé dans la région des Pays de la Loire et dans la province historique du Poitou, le département correspondant à l'ancien Bas-Poitou. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 85.",
+		"photo": {
+			"fichier": "85.webp",
+			"auteur": "William Chevillon",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Place_Napol%C3%A9on_de_La_Roche-sur-Yon_depuis_l%27%C3%A9glise.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Vend%C3%A9e_(d%C3%A9partement)"
+	},
+	{
+		"code": "86",
+		"nom": "Vienne",
+		"chefLieu": "Poitiers",
+		"libelleChefLieu": "Préfecture",
+		"region": "NAQ",
+		"voisins": [
+			"16",
+			"36",
+			"37",
+			"49",
+			"79",
+			"87"
+		],
+		"population": 437951,
+		"gentile": "Poitevins",
+		"resume": "La Vienne est un département français traversé par la rivière éponyme, la Vienne. Il est le cinquième département le plus étendu de la région Nouvelle-Aquitaine et le 17e plus grand département de France métropolitaine.",
+		"photo": {
+			"fichier": "86.webp",
+			"auteur": "Luca Aless",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Poitiers_panorama_01.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Vienne_(d%C3%A9partement)"
+	},
+	{
+		"code": "87",
+		"nom": "Haute-Vienne",
+		"chefLieu": "Limoges",
+		"libelleChefLieu": "Préfecture",
+		"region": "NAQ",
+		"voisins": [
+			"16",
+			"19",
+			"23",
+			"24",
+			"36",
+			"86"
+		],
+		"population": 371438,
+		"gentile": "Haut-Viennois",
+		"resume": "La Haute-Vienne est un département français, situé dans la région Nouvelle-Aquitaine. Sa préfecture et sa principale ville sont Limoges. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 87.",
+		"photo": {
+			"fichier": "87.webp",
+			"auteur": "Benjamin Smith",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Limoges_-_H%C3%B4tel_de_Ville_-_01.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Haute-Vienne"
+	},
+	{
+		"code": "88",
+		"nom": "Vosges",
+		"chefLieu": "Épinal",
+		"libelleChefLieu": "Préfecture",
+		"region": "GES",
+		"voisins": [
+			"52",
+			"54",
+			"55",
+			"67",
+			"68",
+			"70",
+			"90"
+		],
+		"population": 356196,
+		"gentile": "Vosgiens",
+		"resume": "Les Vosges sont un département français de la région Grand Est, situé dans la région historique de Lorraine. Elles tirent leur nom du massif des Vosges, qui occupe une grande partie de leur territoire. Son chef-lieu est Épinal.",
+		"photo": {
+			"fichier": "88.webp",
+			"auteur": "ArKaNuM",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Epinal_Centre_Nuit.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Vosges_(d%C3%A9partement)"
+	},
+	{
+		"code": "89",
+		"nom": "Yonne",
+		"chefLieu": "Auxerre",
+		"libelleChefLieu": "Préfecture",
+		"region": "BFC",
+		"voisins": [
+			"10",
+			"18",
+			"21",
+			"45",
+			"58",
+			"77"
+		],
+		"population": 330351,
+		"gentile": "Icaunais",
+		"resume": "L'Yonne est un département français, situé dans la région Bourgogne-Franche-Comté. Il est traversé, du sud vers le nord, par la rivière qui lui a donné son nom, l'Yonne, affluent de la Seine, qui la rejoint à Montereau-Fault-Yonne (Seine-et-Marne). L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 89.",
+		"photo": {
+			"fichier": "89.webp",
+			"auteur": "Benjamin Smith",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Auxerre_-_Yonne_-_1.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Yonne_(d%C3%A9partement)"
+	},
+	{
+		"code": "90",
+		"nom": "Territoire de Belfort",
+		"chefLieu": "Belfort",
+		"libelleChefLieu": "Préfecture",
+		"region": "BFC",
+		"voisins": [
+			"25",
+			"68",
+			"70",
+			"88"
+		],
+		"population": 140392,
+		"gentile": "Terrifortains",
+		"resume": "Le Territoire de Belfort est un département français créé en 1922 à partir de l'arrondissement de Belfort, seule partie du Haut-Rhin et de l'Alsace restée à la France après la défaite de 1871. Il était à l'origine nommé « Arrondissement subsistant du Haut-Rhin ».",
+		"photo": {
+			"fichier": "90.webp",
+			"auteur": "Thomas Bresson",
+			"licence": "CC BY 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:2014-09-02_16-42-16_cat-st-christ-citadelle-belfort.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Territoire_de_Belfort"
+	},
+	{
+		"code": "91",
+		"nom": "Essonne",
+		"chefLieu": "Évry-Courcouronnes",
+		"libelleChefLieu": "Préfecture",
+		"region": "IDF",
+		"voisins": [
+			"28",
+			"45",
+			"77",
+			"78",
+			"92",
+			"94"
+		],
+		"population": 1366536,
+		"gentile": "Essonniens",
+		"resume": "Le département de l'Essonne est un département français situé au sud de Paris, dans la région Île-de-France. Il est pour partie intégré à la métropole du Grand Paris et tire son nom de la rivière Essonne dont le cours traverse le territoire du département selon un axe sud-nord jusqu'à sa confluence avec la Seine.",
+		"photo": {
+			"fichier": "91.webp",
+			"auteur": "Marjolaine Roland",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Courcouronnes,_l%27%C3%A9glise.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Essonne_(d%C3%A9partement)",
+		"alias": [
+			"Évry"
+		]
+	},
+	{
+		"code": "92",
+		"nom": "Hauts-de-Seine",
+		"chefLieu": "Nanterre",
+		"libelleChefLieu": "Préfecture",
+		"region": "IDF",
+		"voisins": [
+			"75",
+			"78",
+			"91",
+			"93",
+			"94",
+			"95"
+		],
+		"population": 1668675,
+		"gentile": "Altoséquanais",
+		"resume": "Les Hauts-de-Seine sont un département français constituant, depuis leur création en 1968, essentiellement la proche banlieue ouest de la métropole du Grand Paris, en région Île-de-France. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 92.",
+		"photo": {
+			"fichier": "92.webp",
+			"auteur": "Benjamin Smith",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Nanterre_-_Rue_de_l%27%C3%89glise.JPG"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Hauts-de-Seine"
+	},
+	{
+		"code": "93",
+		"nom": "Seine-Saint-Denis",
+		"chefLieu": "Bobigny",
+		"libelleChefLieu": "Préfecture",
+		"region": "IDF",
+		"voisins": [
+			"75",
+			"77",
+			"92",
+			"94",
+			"95"
+		],
+		"population": 1736907,
+		"gentile": "Séquano-Dionysiens",
+		"resume": "La Seine-Saint-Denis est un département français limitrophe de Paris (nord-est) et inclus dans la métropole du Grand Paris (MGP). Il appartient à la petite couronne de la région Île-de-France. L'Institut national de la statistique et des études économiques (Insee) et La Poste lui attribuent le code 93.",
+		"photo": {
+			"fichier": "93.webp",
+			"auteur": "ZeusUpsistos",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_ville_de_Bobigny_-_Septembre_2024_-_1.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Seine-Saint-Denis"
+	},
+	{
+		"code": "94",
+		"nom": "Val-de-Marne",
+		"chefLieu": "Créteil",
+		"libelleChefLieu": "Préfecture",
+		"region": "IDF",
+		"voisins": [
+			"75",
+			"77",
+			"91",
+			"92",
+			"93"
+		],
+		"population": 1445427,
+		"gentile": "Val-de-Marnais",
+		"resume": "Le Val-de-Marne est un département français inclus dans la métropole du Grand Paris et qui fait partie de la région Île-de-France. Il doit son nom à la Marne, rivière qui coule sur son territoire. Sa préfecture est Créteil, et ses deux sous-préfectures sont L'Haÿ-les-Roses et Nogent-sur-Marne.",
+		"photo": {
+			"fichier": "94.webp",
+			"auteur": "Suaudeau",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Vue_a%C3%A9rienne_du_lac_de_Cr%C3%A9teil.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Val-de-Marne"
+	},
+	{
+		"code": "95",
+		"nom": "Val-d'Oise",
+		"chefLieu": "Pontoise",
+		"libelleChefLieu": "Préfecture",
+		"region": "IDF",
+		"voisins": [
+			"27",
+			"60",
+			"77",
+			"78",
+			"92",
+			"93"
+		],
+		"population": 1301592,
+		"gentile": "Valdoisiens",
+		"resume": "Le Val-d'Oise est un département français appartenant à la région Île-de-France, créé en 1968 à la suite du démembrement du département de Seine-et-Oise. Il constitue la partie nord de l'agglomération parisienne. C'est un des départements de la grande couronne du Bassin parisien.",
+		"photo": {
+			"fichier": "95.webp",
+			"auteur": "L. Pages - Ville de Cergy",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Cergy_Grand_Centre_Parc_Fran%C3%A7ois_Mitterrand%C2%A9L_Pages.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Val-d'Oise",
+		"alias": [
+			"Cergy",
+			"Cergy-Pontoise"
+		]
+	},
+	{
+		"code": "971",
+		"nom": "Guadeloupe",
+		"chefLieu": "Basse-Terre",
+		"libelleChefLieu": "Préfecture",
+		"region": "OM",
+		"voisins": [],
+		"population": 386754,
+		"gentile": "Guadeloupéens",
+		"resume": "La Guadeloupe est un archipel des Caraïbes formant un département et région d'outre-mer français. La partie principale en forme de papillon est composée de deux îles : la Grande-Terre à l'est et la Basse-Terre à l'ouest, séparées par un bras de mer, appelé « la Rivière Salée ». Le chef-lieu est Basse-Terre et la capitale économique est Pointe-à-Pitre.",
+		"photo": {
+			"fichier": "971.webp",
+			"auteur": "Daniel Jolivet",
+			"licence": "CC BY 2.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Monts_Cara%C3%AFbes_depuis_le_Fort_Louis_Delgr%C3%A8s_%C3%A0_Basse-Terre.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Guadeloupe"
+	},
+	{
+		"code": "972",
+		"nom": "Martinique",
+		"chefLieu": "Fort-de-France",
+		"libelleChefLieu": "Préfecture",
+		"region": "OM",
+		"voisins": [],
+		"population": 359413,
+		"gentile": "Martiniquais",
+		"resume": "La Martinique est une collectivité territoriale unique française située en mer des Caraïbes et plus précisément dans l'archipel des Petites Antilles. Son chef-lieu est Fort-de-France.",
+		"photo": {
+			"fichier": "972.webp",
+			"auteur": "Scott S Bateman",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Fort-de-france-harbor.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Martinique"
+	},
+	{
+		"code": "973",
+		"nom": "Guyane",
+		"chefLieu": "Cayenne",
+		"libelleChefLieu": "Préfecture",
+		"region": "OM",
+		"voisins": [],
+		"population": 300343,
+		"gentile": "Guyanais",
+		"resume": "La Guyane est une collectivité territoriale unique française située en Amérique du Sud, bordée au nord par l'océan Atlantique, limitrophe du Brésil au sud-est et au sud et du Suriname à l'ouest. C'est le plus petit territoire sur le continent sud-américain autant en superficie qu'en nombre d'habitants.",
+		"photo": {
+			"fichier": "973.webp",
+			"auteur": "Cayambe",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Cayenne_av_G%C3%A9n%C3%A9ral-de-Gaulle.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Guyane"
+	},
+	{
+		"code": "974",
+		"nom": "La Réunion",
+		"chefLieu": "Saint-Denis",
+		"libelleChefLieu": "Préfecture",
+		"region": "OM",
+		"voisins": [],
+		"population": 901673,
+		"gentile": "Réunionnais",
+		"resume": "La Réunion est une île volcanique située dans l'ouest de l'océan Indien, à l'est de l'Afrique, dans l'hémisphère sud. Elle fait partie des 5 départements et régions d'outre-mer français.",
+		"photo": {
+			"fichier": "974.webp",
+			"auteur": "B.navez",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:SaintDenisReunion005.JPG"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/La_R%C3%A9union"
+	},
+	{
+		"code": "976",
+		"nom": "Mayotte",
+		"chefLieu": "Mamoudzou",
+		"libelleChefLieu": "Préfecture",
+		"region": "OM",
+		"voisins": [],
+		"population": 320901,
+		"gentile": "Mahorais",
+		"resume": "Mayotte est une collectivité territoriale unique française. Ses compétences, identiques aux autres régions et départements de France, sont regroupées depuis 2011 dans le cadre d'une collectivité territoriale unique — le Département-Région de Mayotte — dont l'organe délibérant est le conseil départemental de Mayotte. Son code Insee est le 976R.",
+		"photo": {
+			"fichier": "976.webp",
+			"auteur": "David Stanley from Nanaimo, Canada",
+			"licence": "CC BY 2.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Mamoudzou_(10029936275).jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Mayotte"
+	},
+	{
+		"code": "975",
+		"nom": "Saint-Pierre-et-Miquelon",
+		"chefLieu": "Saint-Pierre",
+		"libelleChefLieu": "Préfecture",
+		"region": "OM",
+		"voisins": [],
+		"population": 5974,
+		"gentile": "Saint-Pierrais",
+		"resume": "Saint-Pierre-et-Miquelon est un archipel français d'Amérique du Nord, situé dans le golfe du Saint-Laurent, non loin de sa limite avec l'océan Atlantique, au sud de l'île canadienne de Terre-Neuve.",
+		"photo": {
+			"fichier": "975.webp",
+			"auteur": "Quintin Soloviev",
+			"licence": "CC BY 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Saint-Pierre,_Saint_Pierre_and_Miquelon,_France_(cropped).jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Saint-Pierre-et-Miquelon"
+	},
+	{
+		"code": "977",
+		"nom": "Saint-Barthélemy",
+		"chefLieu": "Gustavia",
+		"libelleChefLieu": "Chef-lieu",
+		"region": "OM",
+		"voisins": [],
+		"population": 10124,
+		"gentile": "Barthéloméens",
+		"resume": "Saint-Barthélemy est une île française des Petites Antilles située en mer des Caraïbes. Avec les îlots qui en dépendent et sont situés à moins de 8 milles marins de ses côtes, elle constitue la collectivité de Saint-Barthélemy, une collectivité d'outre-mer (COM) au sens de l'article 74 de la Constitution depuis le 15 juillet 2007.",
+		"photo": {
+			"fichier": "977.webp",
+			"auteur": "Originally uploaded at en.wikipedia by en:User:Evaneggers as en:Image:Stb.jpg",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Gustavia_Harbor,_Saint-Barth%C3%A9lemy.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Saint-Barth%C3%A9lemy_(Antilles_fran%C3%A7aises)"
+	},
+	{
+		"code": "978",
+		"nom": "Saint-Martin",
+		"chefLieu": "Marigot",
+		"libelleChefLieu": "Chef-lieu",
+		"region": "OM",
+		"voisins": [],
+		"population": 32358,
+		"gentile": "Saint-Martinois",
+		"resume": "Saint-Martin est une collectivité d'outre-mer française des Petites Antilles. Elle regroupe la partie nord de l'île de Saint-Martin et les îlots qui en dépendent, dont l'île Tintamarre et l'îlet Pinel. Ancienne commune de la Guadeloupe, elle est devenue une collectivité d'outre-mer le 15 juillet 2007.",
+		"photo": {
+			"fichier": "978.webp",
+			"auteur": "Original uploader was Darwinek at en.wikipedia",
+			"licence": "CC BY-SA 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Marigot_2.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Saint-Martin_(Antilles_fran%C3%A7aises)"
+	},
+	{
+		"code": "986",
+		"nom": "Wallis-et-Futuna",
+		"chefLieu": "Mata-Utu",
+		"libelleChefLieu": "Chef-lieu",
+		"region": "OM",
+		"voisins": [],
+		"population": 11558,
+		"gentile": "Wallisiens et Futuniens",
+		"resume": "Wallis-et-Futuna ou les îles Wallis et Futuna, en forme longue le territoire des îles Wallis et Futuna, est une collectivité d'outre-mer française de l’hémisphère sud, formée de trois royaumes coutumiers polynésiens. Son chef-lieu est Mata-Utu. Ses codes postaux et Insee commencent par 986.",
+		"photo": {
+			"fichier": "986.webp",
+			"auteur": "LymLog",
+			"licence": "CC BY 3.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Mata-Utu_seen_from_a_drone_(Wallis_and_Futuna).png"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Wallis-et-Futuna",
+		"alias": [
+			"Mata Utu"
+		]
+	},
+	{
+		"code": "987",
+		"nom": "Polynésie française",
+		"chefLieu": "Papeete",
+		"libelleChefLieu": "Chef-lieu",
+		"region": "OM",
+		"voisins": [],
+		"population": 278786,
+		"gentile": "Polynésiens",
+		"resume": "La Polynésie française est une collectivité d'outre-mer au sein de la République française, composée de cinq archipels regroupant 118 îles dont 76 sont habitées : l'archipel de la Société avec les îles du Vent et les îles Sous-le-Vent, l'archipel des Tuamotu, l'archipel des Gambier, les îles Australes et l'archipel des Marquises.",
+		"photo": {
+			"fichier": "987.webp",
+			"auteur": "Balou46",
+			"licence": "CC BY-SA 4.0",
+			"source": "https://commons.wikimedia.org/wiki/File:FP-papeete-hafen-1.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Polyn%C3%A9sie_fran%C3%A7aise"
+	},
+	{
+		"code": "988",
+		"nom": "Nouvelle-Calédonie",
+		"chefLieu": "Nouméa",
+		"libelleChefLieu": "Chef-lieu",
+		"region": "OM",
+		"voisins": [],
+		"population": 278500,
+		"gentile": "Néo-Calédoniens",
+		"resume": "La Nouvelle-Calédonie est un ensemble d'îles et d'archipels français, faisant partie de la Mélanésie et de l'Océanie lointaine. Située en mer de Corail, une mer bordière de l'océan Pacifique sud, sa superficie terrestre totale est de 18 575,5 km2, et son île principale, la Grande Terre, est longue de 400 km et large de 64 km.",
+		"photo": {
+			"fichier": "988.webp",
+			"auteur": "Thomas@RUN",
+			"licence": "CC BY 2.0",
+			"source": "https://commons.wikimedia.org/wiki/File:Noumea_centre_1402561139_375c811796_o.jpg"
+		},
+		"wikipedia": "https://fr.wikipedia.org/wiki/Nouvelle-Cal%C3%A9donie"
+	}
+]

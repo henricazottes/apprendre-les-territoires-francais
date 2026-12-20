@@ -1,0 +1,279 @@
+[
+	{
+		"code": "ARA",
+		"nom": "Auvergne-Rhône-Alpes",
+		"couleur": "#FFD6A5",
+		"territoires": [
+			"01",
+			"03",
+			"07",
+			"15",
+			"26",
+			"38",
+			"42",
+			"43",
+			"63",
+			"69",
+			"73",
+			"74"
+		],
+		"voisines": [
+			"BFC",
+			"CVL",
+			"NAQ",
+			"OCC",
+			"PAC"
+		]
+	},
+	{
+		"code": "BFC",
+		"nom": "Bourgogne-Franche-Comté",
+		"couleur": "#FDFFB6",
+		"territoires": [
+			"21",
+			"25",
+			"39",
+			"58",
+			"70",
+			"71",
+			"89",
+			"90"
+		],
+		"voisines": [
+			"ARA",
+			"CVL",
+			"GES",
+			"IDF"
+		]
+	},
+	{
+		"code": "BRE",
+		"nom": "Bretagne",
+		"couleur": "#CAFFBF",
+		"territoires": [
+			"22",
+			"29",
+			"35",
+			"56"
+		],
+		"voisines": [
+			"NOR",
+			"PDL"
+		]
+	},
+	{
+		"code": "CVL",
+		"nom": "Centre-Val de Loire",
+		"couleur": "#9BF6FF",
+		"territoires": [
+			"18",
+			"28",
+			"36",
+			"37",
+			"41",
+			"45"
+		],
+		"voisines": [
+			"ARA",
+			"BFC",
+			"IDF",
+			"NAQ",
+			"NOR",
+			"PDL"
+		]
+	},
+	{
+		"code": "COR",
+		"nom": "Corse",
+		"couleur": "#A0C4FF",
+		"territoires": [
+			"2A",
+			"2B"
+		],
+		"voisines": []
+	},
+	{
+		"code": "GES",
+		"nom": "Grand Est",
+		"couleur": "#BDB2FF",
+		"territoires": [
+			"08",
+			"10",
+			"51",
+			"52",
+			"54",
+			"55",
+			"57",
+			"67",
+			"68",
+			"88"
+		],
+		"voisines": [
+			"BFC",
+			"HDF",
+			"IDF"
+		]
+	},
+	{
+		"code": "HDF",
+		"nom": "Hauts-de-France",
+		"couleur": "#FFC6FF",
+		"territoires": [
+			"02",
+			"59",
+			"60",
+			"62",
+			"80"
+		],
+		"voisines": [
+			"GES",
+			"IDF",
+			"NOR"
+		]
+	},
+	{
+		"code": "IDF",
+		"nom": "Île-de-France",
+		"couleur": "#FFADAD",
+		"territoires": [
+			"75",
+			"77",
+			"78",
+			"91",
+			"92",
+			"93",
+			"94",
+			"95"
+		],
+		"voisines": [
+			"BFC",
+			"CVL",
+			"GES",
+			"HDF",
+			"NOR"
+		]
+	},
+	{
+		"code": "NOR",
+		"nom": "Normandie",
+		"couleur": "#B9FBC0",
+		"territoires": [
+			"14",
+			"27",
+			"50",
+			"61",
+			"76"
+		],
+		"voisines": [
+			"BRE",
+			"CVL",
+			"HDF",
+			"IDF",
+			"PDL"
+		]
+	},
+	{
+		"code": "NAQ",
+		"nom": "Nouvelle-Aquitaine",
+		"couleur": "#FBE7C6",
+		"territoires": [
+			"16",
+			"17",
+			"19",
+			"23",
+			"24",
+			"33",
+			"40",
+			"47",
+			"64",
+			"79",
+			"86",
+			"87"
+		],
+		"voisines": [
+			"ARA",
+			"CVL",
+			"OCC",
+			"PDL"
+		]
+	},
+	{
+		"code": "OCC",
+		"nom": "Occitanie",
+		"couleur": "#FFCFD2",
+		"territoires": [
+			"09",
+			"11",
+			"12",
+			"30",
+			"31",
+			"32",
+			"34",
+			"46",
+			"48",
+			"65",
+			"66",
+			"81",
+			"82"
+		],
+		"voisines": [
+			"ARA",
+			"NAQ",
+			"PAC"
+		]
+	},
+	{
+		"code": "PDL",
+		"nom": "Pays de la Loire",
+		"couleur": "#CFBAF0",
+		"territoires": [
+			"44",
+			"49",
+			"53",
+			"72",
+			"85"
+		],
+		"voisines": [
+			"BRE",
+			"CVL",
+			"NAQ",
+			"NOR"
+		]
+	},
+	{
+		"code": "PAC",
+		"nom": "Provence-Alpes-Côte d'Azur",
+		"couleur": "#90DBF4",
+		"territoires": [
+			"04",
+			"05",
+			"06",
+			"13",
+			"83",
+			"84"
+		],
+		"voisines": [
+			"ARA",
+			"OCC"
+		]
+	},
+	{
+		"code": "OM",
+		"nom": "Outre-mer",
+		"couleur": "#A0C4FF",
+		"territoires": [
+			"971",
+			"972",
+			"973",
+			"974",
+			"976",
+			"975",
+			"977",
+			"978",
+			"986",
+			"987",
+			"988"
+		],
+		"voisines": []
+	}
+]
