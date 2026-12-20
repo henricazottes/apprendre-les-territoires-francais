@@ -1,0 +1,456 @@
+/* =========================================================
+   Apprendre les Territoires Français — thème commun (design system)
+   Toutes les vues importent ce fichier. Les valeurs ne se
+   saisissent plus à la main : on utilise ces variables et
+   ces classes.
+   ========================================================= */
+
+:root {
+  /* ---------- Couleurs : base ---------- */
+  --ink: #1D1442;            /* texte principal, cartes « indice » foncées */
+  --muted: #6B5F8F;          /* texte secondaire */
+  --white: #FFFFFF;
+  --bg: #F5F4FA;             /* fond de page (plus foncé pour faire ressortir les cartes) */
+  --surface: #FFFFFF;        /* cartes, boutons secondaires */
+  --field: #F5F4FA;          /* éléments de formulaire posés sur une carte blanche */
+  --line: #EFEAF8;           /* séparateurs */
+  --neutral: #E6E3EF;        /* pistes, « pas commencé », désactivé */
+  --neutral-strong: #D6D0E6; /* pointillés, clavier simulé */
+  --outline: #B9B2CF;        /* contour des cases à cocher, textes désactivés */
+
+  /* ---------- Couleur d'accent (Entraînement = rose par défaut) ---------- */
+  --accent: #FF5D8F;
+  --on-accent: #FFFFFF;
+  --accent-text: #FF5D8F;    /* texte coloré sur fond clair */
+  --accent-strong: #D6336C;  /* contour du département sélectionné, action sensible */
+  --accent-line: #FFD0DE;    /* bordure de la question active */
+  --accent-tint: #FFE1E9;    /* pistes d'anneau, pastilles douces */
+  --accent-soft: #FFF0F5;    /* fond d'une ligne cochée */
+  --decor-a: #FFE1E9;        /* grandes formes décoratives */
+  --decor-b: #FFEEF3;
+
+  --danger: var(--ko);        /* actions dangereuses : même rouge que les erreurs, textes et boutons */
+
+  /* ---------- Couleurs de marque des modes ---------- */
+  --training: #FF5D8F;
+  --quizz: #FFD166;
+
+  /* ---------- Jaune ---------- */
+  --yellow: #FFD166;
+  --yellow-strong: #FFC23D;
+  --yellow-ink: #B07D00;
+  --yellow-line: #FFE3A1;
+  --yellow-tint: #FFF1CC;
+  --yellow-soft: #FFF6DC;
+
+  /* ---------- Turquoise (appris) ---------- */
+  --teal: #2EC4B6;
+  --teal-ink: #13A89A;
+  --teal-soft: #E0F7F4;
+
+  /* ---------- Statuts d'apprentissage (légende des stats) ---------- */
+  --st-learned: var(--teal);
+  --st-progress: var(--yellow);
+  --st-forgot: #FF8FA3;
+  --st-new: var(--neutral);
+
+  /* ---------- Outre-mer / mer ---------- */
+  --ocean: #2F86C4;
+  --sea: #DDF3FF;
+
+  /* ---------- Cartes (contours et terres) ---------- */
+  --map-land: #E6E3EF;       /* territoires sélectionnables (même gris que la vue 4d) */
+  --map-land-out: #FFFFFF;   /* territoires non disponibles (comme les pays voisins de l'Explorer) */
+  --map-border: #9A94AE;     /* frontières des régions (1,4) */
+  --map-dept-border: #FFFFFF;/* limites des départements (trait fin 0,7) */
+  --map-selected: var(--accent-strong); /* contour du département sélectionné (1,4, comme la frontière de région) */
+
+  /* ---------- Info (indice déjà donné) ---------- */
+  --info: #4C9AFF;
+  --info-strong: #2F7FE6;
+  --info-ink: #1F5FBF;
+  --info-soft: #E6F2FF;
+
+  /* ---------- Correction ---------- */
+  --ok: #3DDC97;
+  --ok-soft: #E2FBEF;
+  --ok-ink: #11835A;
+  --ko: #FF5470;
+  --ko-soft: #FFE6EB;
+  --ko-ink: #B4232A;
+
+  /* ---------- Typographie ---------- */
+  --font: Nunito, system-ui, sans-serif;
+  --fs-xs: 11px;       /* mentions, libellés de tuiles */
+  --fs-sm: 13px;       /* petit texte, libellés de section */
+  --fs-md: 15px;       /* texte courant */
+  --fs-lg: 17px;       /* titres de carte, boutons */
+  --fs-xl: 22px;       /* titres de page */
+  --fs-xxl: 28px;      /* titres forts */
+  --fs-hero: 40px;     /* compteurs */
+  --fs-display: 56px;  /* score, numéro de la question */
+
+  /* ---------- Arrondis ---------- */
+  --r-xs: 6px;     /* cases à cocher, pastilles */
+  --r-sm: 12px;    /* petits éléments, boutons icône */
+  --r-md: 16px;    /* boutons, champs, tuiles */
+  --r-lg: 22px;    /* cartes */
+  --r-xl: 28px;    /* popups, tiroirs */
+  --r-pill: 999px;
+
+  /* ---------- Ombres (réservées aux boutons) ---------- */
+  --shadow-btn: 0 4px 10px rgba(29,20,66,0.22), 0 1px 2px rgba(29,20,66,0.12);
+  --shadow-btn-accent: 0 6px 14px rgba(29,20,66,0.30), 0 2px 3px rgba(29,20,66,0.18);
+  --shadow-modal: 0 12px 40px rgba(29,20,66,0.30);   /* popups, menus flottants */
+  --shadow-sheet: 0 -6px 24px rgba(29,20,66,0.18);   /* tiroirs qui montent du bas */
+  --shadow-knob: 0 1px 3px rgba(29,20,66,0.25);      /* pastille d'interrupteur */
+
+  /* ---------- Espacements ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --page-x: 16px;  /* marge latérale des pages */
+}
+
+/* Thème Quizz : même composants, accent jaune */
+.theme-quizz {
+  --accent: #FFD166;
+  --on-accent: #1D1442;
+  --accent-text: #B07D00;
+  --accent-strong: #B07D00;
+  --accent-line: #FFE3A1;
+  --accent-tint: #FFF1CC;
+  --accent-soft: #FFF6DC;
+  --decor-a: #FFE29A;
+  --decor-b: #FFEAB3;
+}
+
+/* ---------- Écran ---------- */
+.screen {
+  box-sizing: border-box;
+  background: var(--bg);
+  font-family: var(--font);
+  color: var(--ink);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---------- En-tête de page ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 14px var(--page-x) 10px;
+}
+.page-title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-xl);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+/* ---------- Titres ---------- */
+.section-label {   /* HEXAGONE, OUTRE-MER, PRÉFÉRENCES… */
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.card-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 900;
+}
+.hint {            /* aide destinée à l'utilisateur */
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: 56px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--r-md);
+  font-family: inherit;
+  font-size: var(--fs-lg);
+  font-weight: 900;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-btn-accent); }
+.btn-secondary { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-btn); }
+.btn-dark { background: var(--ink); color: var(--white); box-shadow: var(--shadow-btn-accent); }
+.btn-training { background: var(--training); color: var(--white); box-shadow: var(--shadow-btn-accent); }
+.btn-quizz { background: var(--quizz); color: var(--ink); box-shadow: var(--shadow-btn-accent); }
+.btn-danger { background: var(--danger); color: var(--white); box-shadow: var(--shadow-btn-accent); }
+.btn-link {        /* lien texte sous un bouton */
+  background: none;
+  box-shadow: none;
+  height: auto;
+  padding: var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.btn-icon {        /* boutons ronds-carrés des en-têtes et de la carte */
+  box-sizing: border-box;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--fs-xl);
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+}
+.btn-icon.is-sm { width: 36px; height: 36px; font-size: var(--fs-lg); }
+.btn-icon.is-xs { width: 32px; height: 32px; font-size: var(--fs-md); }
+
+.chip {            /* raccourcis : « France entière », « Tout l'outre-mer » */
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--fs-md);
+  font-weight: 800;
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+}
+
+/* ---------- Cartes (information : ni bordure ni ombre) ---------- */
+.card {
+  box-sizing: border-box;
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: var(--sp-4);
+}
+
+/* ---------- Éléments de formulaire (jamais d'ombre) ---------- */
+.option {          /* réponse de QCM */
+  box-sizing: border-box;
+  height: 56px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--fs-md);
+  font-weight: 800;
+}
+
+.choice-row {      /* ligne à cocher (case ou radio) */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 2px solid transparent;
+  border-radius: var(--r-sm);
+  background: var(--field);
+  font-size: var(--fs-md);
+  font-weight: 800;
+}
+.choice-row.is-checked { background: var(--accent-soft); border-color: var(--accent); }
+
+.checkbox {
+  box-sizing: border-box;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--outline);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+}
+.choice-row.is-checked .checkbox { border: 0; background: var(--accent); color: var(--on-accent); }
+
+.radio {
+  box-sizing: border-box;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.choice-row.is-checked .radio, .radio.is-on { border-color: var(--accent); background: var(--accent); }
+.choice-row.is-checked .radio::after, .radio.is-on::after { content: "✓"; color: var(--on-accent); font-size: 11px; font-weight: 900; line-height: 1; }
+
+.segmented {       /* 2 ou 3 options exclusives */
+  display: flex;
+  gap: var(--sp-1);
+  padding: var(--sp-1);
+  border-radius: var(--r-sm);
+  background: var(--field);
+}
+.segmented > * {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-md);
+  font-weight: 800;
+  color: var(--muted);
+  text-decoration: none;
+}
+.segmented > .is-active { background: var(--surface); color: var(--ink); }
+
+.input {
+  box-sizing: border-box;
+  height: 56px;
+  padding: 0 var(--sp-4);
+  border: 2px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: var(--fs-xl);
+  font-weight: 900;
+  color: var(--ink);
+}
+
+/* ---------- Pastilles ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+}
+.status-dot { width: 12px; height: 12px; border-radius: 50%; }
+/* Pastille de statut d'une question (entraînement) : rond coloré avec un « i », un appui affiche l'explication */
+.status-info {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+}
+.status-info.is-learned { background: var(--st-learned); }
+.status-info.is-progress { background: var(--st-progress); }
+.status-info.is-forgot { background: var(--st-forgot); }
+.status-popover {
+  position: absolute;
+  z-index: 5;
+  width: 260px;
+  box-sizing: border-box;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: var(--shadow-modal);
+}
+.status-dot.is-learned { background: var(--st-learned); }
+.status-dot.is-progress { background: var(--st-progress); }
+.status-dot.is-forgot { background: var(--st-forgot); }
+
+/* ---------- Popups ---------- */
+.modal {
+  box-sizing: border-box;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: var(--sp-6) var(--sp-4) var(--sp-4);
+  box-shadow: var(--shadow-modal);
+}
+.sheet {
+  box-sizing: border-box;
+  background: var(--surface);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  box-shadow: var(--shadow-sheet);
+}
+.scrim { position: absolute; inset: 0; background: rgba(29,20,66,0.45); }
+
+/* ---------- Décor (écrans de fin, défi) ---------- */
+.decor { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.decor > i { position: absolute; display: block; }
+.decor .blob-a { top: -90px; left: -70px; width: 260px; height: 260px; border-radius: 50%; background: var(--decor-a); }
+.decor .blob-b { top: -30px; right: -80px; width: 210px; height: 210px; border-radius: 50%; background: var(--decor-b); }
+.decor .c1 { top: 96px; left: 40px; width: 12px; height: 12px; border-radius: 50%; background: var(--st-forgot); }
+.decor .c2 { top: 190px; left: 26px; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+.decor .c3 { top: 236px; left: 70px; width: 12px; height: 12px; border-radius: 3px; background: var(--yellow-strong); transform: rotate(-18deg); }
+.decor .c4 { top: 84px; right: 56px; width: 14px; height: 14px; border-radius: 4px; background: var(--teal); transform: rotate(20deg); }
+.decor .c5 { top: 176px; right: 30px; width: 10px; height: 10px; border-radius: 50%; background: var(--yellow-strong); }
+.decor .c6 { top: 244px; right: 64px; width: 7px; height: 7px; border-radius: 50%; background: var(--st-forgot); }
+
+/* ---------- Toast (message temporaire en bas d'écran) ---------- */
+.toast {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--ink);
+  color: var(--white);
+  font-size: var(--fs-md);
+  font-weight: 800;
+  box-shadow: var(--shadow-modal);
+}
+.toast .btn { height: 40px; font-size: var(--fs-md); }
+
+/* ---------- Puces de saisie rapide (ex. 2A / 2B) ---------- */
+.suggest {
+  box-sizing: border-box;
+  height: 40px;
+  min-width: 64px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--fs-lg);
+  font-weight: 900;
+}
