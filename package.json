@@ -1,0 +1,57 @@
+{
+	"name": "apprendre-les-territoires-francais",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=22.17"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build && tsx scripts/apres-build.ts",
+		"preview": "tsx scripts/servir.ts",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "vitest run",
+		"test:e2e": "playwright test",
+		"data": "tsx scripts/build-data.ts",
+		"maps": "tsx scripts/build-maps.ts",
+		"icons": "tsx scripts/build-icons.ts"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.66.1",
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.5.3",
+		"@sveltejs/ts-content-mapper": "^0.2.1",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@svg-maps/france.departments": "^2.0.0",
+		"@types/d3-selection": "^3.0.14",
+		"@types/d3-transition": "^3.0.9",
+		"@types/d3-zoom": "^3.0.9",
+		"@types/node": "^26.6.12",
+		"@vite-pwa/sveltekit": "^2.0.6",
+		"fake-indexeddb": "^6.2.9",
+		"jsts": "^2.12.1",
+		"magicast": "^0.5.5",
+		"sharp": "^0.35.6",
+		"svelte": "^5.62.0",
+		"svelte-check": "^4.8.1",
+		"tsx": "^4.23.16",
+		"typescript": "^7.1.2",
+		"vite": "^8.4.4",
+		"vite-plugin-pwa": "^2.0.0",
+		"vitest": "^5.1.2",
+		"workbox-window": "^7.4.1"
+	},
+	"dependencies": {
+		"@fontsource/nunito": "^5.3.1",
+		"d3-selection": "^3.0.1",
+		"d3-transition": "^3.0.2",
+		"d3-zoom": "^3.0.1",
+		"dexie": "^4.4.7",
+		"ts-fsrs": "^6.0.1"
+	},
+	"imports": {
+		"#lib": "./src/lib",
+		"#lib/*": "./src/lib/*"
+	}
+}

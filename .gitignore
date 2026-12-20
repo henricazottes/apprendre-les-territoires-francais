@@ -1,0 +1,9 @@
+node_modules
+.svelte-kit
+build
+dev-dist
+test-results
+playwright-report
+docs/maquettes/cartes/node_modules
+.DS_Store
+scripts/.cache
