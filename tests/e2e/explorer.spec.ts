@@ -19,6 +19,19 @@ test('la recherche ouvre la fiche d’un territoire sur la carte', async ({ page
 	await cliche(page, '1d-fiche');
 });
 
+test('la carte se dessine et donne ses mesures avec ?perf', async ({ page }) => {
+	await onboarding(page);
+	await page.goto('/explorer?perf');
+	await expect(page.locator('canvas.maplibregl-canvas')).toBeVisible();
+	await expect(page.locator('.hud')).toBeVisible();
+	await page.getByRole('button', { name: 'Rechercher un territoire' }).click();
+	await page.getByRole('textbox', { name: /Rechercher/ }).fill('renn');
+	await page.getByRole('button', { name: 'Ille-et-Vilaine Rennes' }).click();
+	await expect(page.locator('.fiche').getByRole('heading', { name: 'Ille-et-Vilaine' })).toBeVisible();
+	// le recadrage animé est un geste comme un autre : l'encadré en donne les mesures
+	await expect(page.locator('.hud')).toContainText(/geste [1-9]\d* ms/);
+});
+
 test('l’accueil mène à la carte centrée sur le territoire touché', async ({ page }) => {
 	await onboarding(page);
 	await page.goto('/');
@@ -38,7 +51,12 @@ test('l’app installée fonctionne sans connexion', async ({ page, context }) =
 	await page.goto('/profil');
 	await expect(page.getByRole('heading', { name: 'Profil' })).toBeVisible();
 	await page.goto('/explorer?t=29');
-	await page.locator('path.territoire[data-code="29"]').dispatchEvent('click');
+	// la carte s'ouvre centrée sur le Finistère : un toucher au milieu de la partie visible ouvre sa fiche
+	await expect(page.locator('canvas.maplibregl-canvas')).toBeVisible();
+	await expect(async () => {
+		await page.mouse.click(205, 441);
+		await expect(page.locator('.fiche')).toBeVisible({ timeout: 1000 });
+	}).toPass();
 	await expect(page.locator('.fiche img')).toHaveJSProperty('naturalWidth', 560);
 	// une route dynamique passe par la page de repli
 	await page.goto('/q/pas-un-code');

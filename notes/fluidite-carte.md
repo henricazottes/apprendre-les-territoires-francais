@@ -58,6 +58,33 @@ net à tout zoom.
 **Première étape proposée :** un essai sur `/explorer?gl` avec les vraies données, à éprouver
 sur le S10e avant toute réécriture.
 
+**Adoptée le 21 décembre 2026.** L'essai sur le S10e a été concluant (carte fluide) : Explorer
+n'utilise plus que la carte MapLibre. `/explorer?perf` affiche l'encadré de mesures, `&dpr=2`
+dessine avec moins de pixels. `MapView` (SVG) reste pour toutes les autres cartes, dont celle des
+questions « Où est-il ? » ; ce qui ne servait qu'à Explorer en a été retiré (étiquettes, repères,
+mesures). `docs/specification.md` dit encore « pas de WebGL » : elle n'a pas été modifiée.
+
+- Code : `src/lib/components/MapGL.svelte` et `src/lib/data/geojson.ts` (tracés en GeoJSON).
+- Projection : le repère des tracés est posé tel quel dans le carré Mercator, la carte est donc
+  la même qu'en SVG, au pixel près.
+- Étiquettes : des images dessinées avec Nunito puis posées par MapLibre. Pas de glyphes PBF,
+  tout reste hors ligne (vérifié).
+- La carte GL fait le tour du globe : elle se répète d'est en ouest (pas du nord au sud). Les
+  tracés à cheval sur l'antiméridien (pointe est de la Russie, Fidji) dépassent du bord est du
+  monde dans `traces.json` ; MapLibre reporte ce qui dépasse à l'ouest.
+- Poids réel : 262 Ko (bibliothèque) + 144 Ko (fil de calcul) + 10 Ko (CSS), compressés.
+- Tracés fins : Explorer charge `traces-fines.json` (départements et régions de l'Hexagone à
+  30 % des points de l'IGN, 818 Ko, 218 Ko compressés), en plus de `traces.json` qui sert les
+  cartes SVG (6 %). MapLibre allège lui-même les tracés selon le zoom, tuile par tuile : la vue
+  d'ensemble ne dessine pas plus de points qu'avant. Si le téléphone peine, baisser la part
+  dans `scripts/build-maps.ts` (`alleger('30%')`) puis `npm run maps`.
+- Sur ordinateur, 60 images/s des deux côtés : comme prévu, seul le téléphone départagera.
+- Écarts connus avec l'ancienne carte SVG d'Explorer : le nom d'une préfecture disparaît s'il chevauche une
+  étiquette (en SVG il se déplace, et l'étiquette s'écarte du point) ; les seuils d'apparition
+  des étiquettes sont arrondis au quart de niveau de zoom ; en vue monde, les plus petites îles
+  ne sont pas dessinées dans leur cercle ; les territoires ne sont pas atteignables au clavier
+  ni par un lecteur d'écran (la recherche le reste).
+
 ### 2. Rendu maison sur canvas, dans un fil d'exécution à part
 
 `OffscreenCanvas` dans un Worker : le dessin ne peut plus figer le geste, l'image nette arrive

@@ -110,7 +110,7 @@ Règles particulières :
 - **Corse** : les codes sont `2A` et `2B`. Ils se trient entre 19 et 21.
 - **Crédits** : la page Crédits (6d) est générée à partir des champs `photo`. Les textes Wikipédia sont sous CC BY-SA 4.0, les données Wikidata sous CC0.
 
-Les tracés des cartes sont produits par `scripts/build-maps.ts` à partir de svg-maps (départements de l’Hexagone, CC BY 4.0) et de Natural Earth (outre-mer et monde, domaine public). Le script calcule aussi les contours de région par union des départements, et la position réelle de chaque préfecture.
+Les tracés des cartes sont produits par `scripts/build-maps.ts` à partir des contours de l’IGN (Admin Express, via le projet france-geojson, Licence Ouverte) pour les départements de l’Hexagone, et de Natural Earth (outre-mer et monde, domaine public). Le script calcule aussi les contours de région en fondant les départements, et la position réelle de chaque préfecture. Il produit deux niveaux de détail pour l’Hexagone : des tracés légers pour les cartes de l’app, et des tracés fins que seul Explorer charge.
 
 ## Stockage local
 
@@ -312,7 +312,7 @@ Après l’onboarding, l’utilisateur arrive sur le choix de sa première régi
 | 2b | Popup « i » | Explication du mode histoire |
 | 2c | Première région | Liste de régions en radios, une seule sélection |
 | 2d | Région suivante | Même liste après une région complète, régions voisines étiquetées |
-| 2e | Mode custom | Carte et tuiles à cocher, raccourcis « France entière » et « Tout l’outre-mer ». Les tuiles non cochées sont atténuées |
+| 2e | Mode custom | Carte et tuiles à cocher, raccourcis « Tous », « Hexagone » (Corse comprise) et « Outre-mer ». Les tuiles non cochées sont atténuées |
 | 2f | Départements d’une région | Popup à cases à cocher pour affiner une région |
 | 3 | Paramètres | Indice de départ (radios : Numéro, Nom, Préfecture, Lieu, Aléatoire) ; Réponses attendues (cases : Numéro, Nom, Préfecture, Lieu, Toutes les autres) ; Mode de réponse (Auto, QCM, Saisie libre) ; Questions par session ; Réglages avancés (taille des lots, seuil de déblocage) |
 | 4a à 4f | Session | Voir « Questions » |
@@ -406,7 +406,7 @@ Le fichier `theme.css` des maquettes est la source unique du style. Il se copie 
 | `btn` + `btn-primary`, `btn-secondary`, `btn-dark`, `btn-danger`, `btn-link` | `Button` | Boutons de 56 px de haut |
 | `btn-training`, `btn-quizz` | `Button` | Les deux boutons de mode de l’accueil |
 | `btn-icon` (+ `is-sm`, `is-xs`) | `IconButton` | Boutons carrés des en-têtes et des cartes |
-| `chip` | `Chip` | Raccourcis (« France entière ») |
+| `chip` | `Chip` | Raccourcis (« Tous ») |
 | `card`, `card-title`, `section-label`, `hint` | `Card` | Blocs d’information |
 | `option` | `Option` | Réponse de QCM |
 | `choice-row`, `checkbox`, `radio` | `ChoiceRow` | Ligne à cocher, case ou radio |

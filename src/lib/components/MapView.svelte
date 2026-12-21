@@ -11,8 +11,6 @@
 	import { detail, niveau, tracer, tracerTout } from '#lib/data/detail.ts';
 	import { HEXAGONE, PETITE_COURONNE, TRACES, estOutreMer, territoire, unionBBox, type BBox } from '#lib/data/index.ts';
 
-	type Calques = { numero: boolean; nom: boolean; chefLieu: boolean };
-
 	let {
 		codes = HEXAGONE,
 		couleur,
@@ -28,11 +26,9 @@
 		cercles = [],
 		etiquettes = 'aucune',
 		etiquetesPour = null,
-		calques = { numero: true, nom: true, chefLieu: true },
 		cliquables = null,
 		tailleMin = 0,
 		nommer = false,
-		mesure = false,
 		label = 'Carte',
 		onchoix,
 		auMin = $bindable(false),
@@ -40,7 +36,7 @@
 	}: {
 		codes?: string[];
 		couleur: (code: string) => string;
-		/** Mer, monde et pays voisins (Explorer) */
+		/** Mer, monde et pays voisins (position d'un territoire d'outre-mer sur le globe) */
 		fond?: boolean;
 		interactif?: boolean;
 		/** Zone à cadrer ; par défaut, l'ensemble des territoires dessinés */
@@ -57,16 +53,14 @@
 		surlignes?: { code: string; trait: string }[];
 		/** Territoires signalés par un cercle (position d'un territoire d'outre-mer sur le globe) */
 		cercles?: string[];
-		etiquettes?: 'aucune' | 'numeros' | 'explorer';
+		/** Numéros des territoires (accueil) */
+		etiquettes?: 'aucune' | 'numeros';
 		etiquetesPour?: string[] | null;
-		calques?: Calques;
 		cliquables?: Set<string> | 'tous' | null;
 		/** Taille à l'écran (px) sous laquelle un territoire n'est pas sélectionnable */
 		tailleMin?: number;
 		/** Donne le nom du territoire aux lecteurs d'écran (jamais dans une question) */
 		nommer?: boolean;
-		/** Affiche des mesures de fluidité (diagnostic) */
-		mesure?: boolean;
 		label?: string;
 		onchoix?: (code: string) => void;
 		auMin?: boolean;
@@ -92,64 +86,21 @@
 	const oy = $derived(interactif ? Math.round(h * 0.3) : 0);
 
 	function dessiner() {
-		const t0 = performance.now();
 		if (vif.k !== t.k || vif.x !== t.x || vif.y !== t.y) {
 			t = vif;
 			flushSync();
 		}
 		svg.style.transform = '';
 		dernierDessin = performance.now();
-		if (mesure) {
-			m.redessins++;
-			m.js = Math.max(m.js, dernierDessin - t0);
-		}
-		requestAnimationFrame(() => requestAnimationFrame(() => {
-			cout = performance.now() - t0;
-			if (mesure) {
-				m.image = Math.max(m.image, cout);
-				afficher();
-			}
-		}));
 	}
-	let cout = 60;
 	let attente: ReturnType<typeof setTimeout> | undefined;
-
-	// ---------- Diagnostic de fluidité (prop `mesure`) ----------
-	let hud: HTMLPreElement | undefined = $state();
-	const m = { debut: 0, duree: 0, images: 0, pire: 0, dernier: 0, actif: false, redessins: 0, js: 0, image: 0 };
-	function tic() {
-		if (!m.actif) return;
-		const n = performance.now();
-		m.images++;
-		m.pire = Math.max(m.pire, n - m.dernier);
-		m.dernier = n;
-		requestAnimationFrame(tic);
-	}
 	function debutGeste() {
 		clearTimeout(attente);
-		if (!mesure) return;
-		const n = performance.now();
-		Object.assign(m, { debut: n, duree: 0, images: 0, pire: 0, dernier: n, actif: true, redessins: 0, js: 0, image: 0 });
-		requestAnimationFrame(tic);
 	}
 	function finGeste() {
-		if (mesure && m.actif) {
-			m.actif = false;
-			m.duree = performance.now() - m.debut;
-		}
 		// le dessin net attend un court répit : un geste qui s'enchaîne n'est pas gêné
 		clearTimeout(attente);
 		attente = setTimeout(dessiner, 90);
-	}
-	function afficher() {
-		if (!hud) return;
-		const traces = [...svg.querySelectorAll('path')];
-		const car = traces.reduce((s, p) => s + (p.getAttribute('d')?.length ?? 0), 0);
-		const duree = m.duree || performance.now() - m.debut;
-		hud.textContent =
-			`geste ${duree.toFixed(0)} ms · ${((m.images * 1000) / Math.max(duree, 1)).toFixed(0)} img/s · pire ${m.pire.toFixed(0)} ms\n` +
-			`redessins ${m.redessins} · js ${m.js.toFixed(0)} ms · image ${m.image.toFixed(0)} ms\n` +
-			`niveau ${niv} · ${traces.length} tracés · ${(car / 1000).toFixed(0)} k car. · k ${t.k.toFixed(2)}`;
 	}
 
 	function suivre(e: D3ZoomEvent<HTMLDivElement, unknown>) {
@@ -173,7 +124,7 @@
 		if (fond) k = Math.max(k, kMin());
 		return { k, x: w / 2 - k * (bb[0] + bb[2]) / 2, y: retrait.haut + hh / 2 - k * (bb[1] + bb[3]) / 2 };
 	}
-	// Explorer : le dézoom s'arrête quand le monde tient en hauteur
+	// Avec le fond : le dézoom s'arrête quand le monde tient en hauteur
 	const kMin = () => (fond ? h / (TRACES.monde[3] - TRACES.monde[1]) : 0);
 
 	function bornes() {
@@ -272,10 +223,6 @@
 	const fondVoisins = $derived(fond ? tracer(detail('voisins', TRACES.fond.voisins), niv, coupe, 1.2 / t.k) : '');
 	const traceRegion = (code: string, d: string) => (interactif ? tracer(detail('r' + code, d), niv, coupe) : tracerTout('r' + code, d, niv));
 
-	const taille = (code: string) => {
-		const bb = T[code].bb;
-		return Math.sqrt((bb[2] - bb[0]) * (bb[3] - bb[1])) * t.k;
-	};
 	const peutChoisir = (code: string) =>
 		!!onchoix && cliquables !== null && (cliquables === 'tous' || cliquables.has(code)) && (!tailleMin || Math.max(T[code].bb[2] - T[code].bb[0], T[code].bb[3] - T[code].bb[1]) * t.k >= tailleMin);
 
@@ -286,81 +233,12 @@
 		}
 	}
 
-	type Etiquette = { code: string; x: number; y: number; dy: number; numero: boolean; nom: string | null };
-	type Boite = [number, number, number, number];
-	const croise = (a: Boite, b: Boite) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
-	const LARGEUR_LETTRE = 6.4; // largeur moyenne d'une lettre des étiquettes, en pixels écran
-	const montreChefLieu = (code: string) => etiquettes === 'explorer' && calques.chefLieu && taille(code) > 120;
-
-	/** Étiquettes des territoires et de leurs chefs-lieux, placées pour ne pas se chevaucher. */
-	const placement = $derived.by(() => {
-		const territoires: (Etiquette & { boite: Boite })[] = [];
-		const chefsLieux: { code: string; x: number; y: number; nom: string; dx: number; dy: number; ancre: string }[] = [];
-		if (etiquettes === 'aucune' || !w) return { territoires, chefsLieux };
-		for (const code of codes) {
-			const [x, y] = T[code].c;
-			if (etiquettes === 'numeros') {
-				const voulu = etiquetesPour ? etiquetesPour.includes(code) : !PETITE_COURONNE.includes(code) && !estOutreMer(code);
-				if (voulu) territoires.push({ code, x, y, dy: 0, numero: true, nom: null, boite: [0, 0, 0, 0] });
-				continue;
-			}
-			const s = taille(code);
-			if (s < 17) continue;
-			// hors de l'écran : inutile de le dessiner
-			const px = x * t.k + t.x, py = y * t.k + t.y;
-			if (px < -80 - ox || px > w + 80 + ox || py < -40 - oy || py > h + 40 + oy) continue;
-			const nom = calques.nom && s > 74 ? territoire(code).nom : null;
-			if (!calques.numero && !nom) continue;
-			const demi = Math.max(nom ? (nom.length * LARGEUR_LETTRE) / 2 : 0, 12) + 2;
-			const haut = calques.numero && nom ? -16 : -9, bas = calques.numero && nom ? 15 : 9;
-			// le point du chef-lieu ne doit pas se retrouver sous l'étiquette : elle s'écarte
-			let dy = 0;
-			if (montreChefLieu(code)) {
-				const qx = T[code].pref[0] * t.k + t.x, qy = T[code].pref[1] * t.k + t.y;
-				if (Math.abs(qx - px) < demi + 6 && qy > py + haut - 6 && qy < py + bas + 6) dy = qy >= py ? qy - 8 - bas - py : qy + 8 - haut - py;
-			}
-			territoires.push({ code, x, y, dy, numero: calques.numero, nom, boite: [px - demi, py + dy + haut, px + demi, py + dy + bas] });
-		}
-		if (etiquettes !== 'explorer') return { territoires, chefsLieux };
-		const prises: Boite[] = territoires.map((e) => e.boite);
-		for (const code of codes) {
-			if (!montreChefLieu(code)) continue;
-			const [x, y] = T[code].pref;
-			const px = x * t.k + t.x, py = y * t.k + t.y;
-			if (px < -60 - ox || px > w + 60 + ox || py < -30 - oy || py > h + 30 + oy) continue;
-			const nom = territoire(code).chefLieu;
-			const l = nom.length * LARGEUR_LETTRE;
-			const essais: { dx: number; dy: number; ancre: string; boite: Boite }[] = [
-				{ dx: 0, dy: 14, ancre: 'middle', boite: [px - l / 2, py + 4, px + l / 2, py + 17] },
-				{ dx: 0, dy: -7, ancre: 'middle', boite: [px - l / 2, py - 18, px + l / 2, py - 4] },
-				{ dx: 7, dy: 4, ancre: 'start', boite: [px + 5, py - 7, px + 7 + l, py + 7] },
-				{ dx: -7, dy: 4, ancre: 'end', boite: [px - 7 - l, py - 7, px - 5, py + 7] }
-			];
-			const choix = essais.find((e) => !prises.some((b) => croise(e.boite, b))) ?? essais[0];
-			prises.push(choix.boite, [px - 4, py - 4, px + 4, py + 4]);
-			chefsLieux.push({ code, x, y, nom, dx: choix.dx, dy: choix.dy, ancre: choix.ancre });
-		}
-		return { territoires, chefsLieux };
-	});
-	const etiquettesVisibles = $derived(placement.territoires);
-	const chefsLieuxVisibles = $derived(placement.chefsLieux);
-
-	// Vue monde : les territoires d'outre-mer, trop petits, sont entourés et numérotés
-	const reperes = $derived.by(() => {
-		if (!fond || etiquettes !== 'explorer') return [];
-		const petits = codes.filter((c) => estOutreMer(c) && taille(c) < 17);
-		const antilles = ['971', '972', '977', '978'].every((c) => petits.includes(c));
-		return petits.map((code) => {
-			let texte: string | null = code, dx = 11, dy = 4, ancre = 'start';
-			if (antilles) {
-				if (code === '971') { texte = '971 · 972'; dx = -11; dy = 6; ancre = 'end'; }
-				else if (code === '977') { texte = '977 · 978'; dx = -11; dy = -8; ancre = 'end'; }
-				else if (code === '972' || code === '978') texte = null;
-			}
-			if (code === '976') { dx = -11; ancre = 'end'; }
-			return { code, x: T[code].c[0], y: T[code].c[1], texte, dx, dy, ancre };
-		});
-	});
+	/** Numéros des territoires ; par défaut ceux de l'Hexagone, sans la petite couronne (trop serrée). */
+	const etiquettesVisibles = $derived(
+		etiquettes === 'aucune' || !w
+			? []
+			: codes.filter((code) => (etiquetesPour ? etiquetesPour.includes(code) : !PETITE_COURONNE.includes(code) && !estOutreMer(code))).map((code) => ({ code, x: T[code].c[0], y: T[code].c[1] }))
+	);
 
 	const u = $derived(1 / t.k); // un pixel écran, en unités de la carte
 </script>
@@ -419,37 +297,18 @@
 					<g transform="translate({T[c].c[0]},{T[c].c[1]}) scale({u})" class="cercle"><circle r="9" /></g>
 				{/each}
 
-				{#each reperes as r (r.code)}
-					<g transform="translate({r.x},{r.y}) scale({u})" class="repere">
-						<circle r="7" />
-						{#if r.texte}<text x={r.dx} y={r.dy} style:text-anchor={r.ancre}>{r.texte}</text>{/if}
-					</g>
-				{/each}
-
-				{#each chefsLieuxVisibles as p (p.code)}
-					<g transform="translate({p.x},{p.y}) scale({u})" class="chef-lieu">
-						<circle r="3" />
-						<text x={p.dx} y={p.dy} style:text-anchor={p.ancre}>{p.nom}</text>
-					</g>
-				{/each}
-
 				{#each etiquettesVisibles as e (e.code)}
-					<g transform="translate({e.x},{e.y}) scale({u}) translate(0,{e.dy})" class={['etiquette', { petite: etiquettes === 'numeros' }]}>
-						{#if e.numero}<text class="numero" y={e.nom ? -3 : 4}>{e.code}</text>{/if}
-						{#if e.nom}<text class="nom" y={e.numero ? 11 : 4}>{e.nom}</text>{/if}
-					</g>
+					<g transform="translate({e.x},{e.y}) scale({u})" class="etiquette"><text y="4">{e.code}</text></g>
 				{/each}
 			</g>
 		{/if}
 	</svg>
-	{#if mesure}<pre class="hud" bind:this={hud}>mesures : bougez la carte</pre>{/if}
 </div>
 
 <style>
 	.carte { position: relative; width: 100%; height: 100%; overflow: hidden; }
 	svg { display: block; position: relative; }
 	.carte.mer { background: var(--sea); }
-	.hud { position: absolute; left: 8px; bottom: 60px; margin: 0; padding: 6px 8px; border-radius: var(--r-sm); background: var(--ink); color: var(--white); font-size: var(--fs-xs); line-height: 1.4; pointer-events: none; opacity: 0.85; }
 	.interactif { touch-action: none; cursor: grab; }
 	/* le dessin est une couche à part : la déplacer pendant un geste ne coûte aucun redessin */
 	.interactif svg { position: absolute; transform-origin: 0 0; will-change: transform; }
@@ -476,12 +335,6 @@
 	.surligne { fill: none; stroke-width: calc(2.2px * var(--u)); stroke-linejoin: round; pointer-events: none; }
 
 	text { font-family: var(--font); text-anchor: middle; fill: var(--ink); pointer-events: none; user-select: none; }
-	.etiquette .numero { font-size: var(--fs-sm); font-weight: 900; }
-	.etiquette .nom { font-size: var(--fs-xs); font-weight: 800; paint-order: stroke; stroke: var(--white); stroke-width: 2.5px; stroke-opacity: 0.7; }
-	.etiquette.petite .numero { font-size: calc(var(--fs-xs) * 0.8); font-weight: 800; }
-	.chef-lieu circle { fill: var(--ink); stroke: var(--white); stroke-width: 1.2; }
-	.chef-lieu text { font-size: var(--fs-xs); font-weight: 700; fill: var(--muted); paint-order: stroke; stroke: var(--white); stroke-width: 2.5px; stroke-opacity: 0.7; }
+	.etiquette text { font-size: calc(var(--fs-xs) * 0.8); font-weight: 800; }
 	.cercle circle { fill: none; stroke: var(--accent); stroke-width: 3; }
-	.repere circle { fill: none; stroke: var(--ocean); stroke-width: 1.6; }
-	.repere text { font-size: var(--fs-xs); font-weight: 800; paint-order: stroke; stroke: var(--white); stroke-width: 3px; }
 </style>

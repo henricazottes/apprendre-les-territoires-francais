@@ -23,7 +23,6 @@
 		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/ts-content-mapper": "^0.2.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
-		"@svg-maps/france.departments": "^2.0.0",
 		"@types/d3-selection": "^3.0.14",
 		"@types/d3-transition": "^3.0.9",
 		"@types/d3-zoom": "^3.0.9",
@@ -32,6 +31,7 @@
 		"fake-indexeddb": "^6.2.9",
 		"jsts": "^2.12.1",
 		"magicast": "^0.5.5",
+		"mapshaper": "^0.8.25",
 		"sharp": "^0.35.6",
 		"svelte": "^5.62.0",
 		"svelte-check": "^4.8.1",
@@ -48,6 +48,7 @@
 		"d3-transition": "^3.0.2",
 		"d3-zoom": "^3.0.1",
 		"dexie": "^4.4.7",
+		"maplibre-gl": "^6.23.0",
 		"ts-fsrs": "^6.0.1"
 	},
 	"imports": {

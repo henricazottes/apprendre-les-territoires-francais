@@ -38,7 +38,7 @@ export default defineConfig({
 				},
 				generateSW: {
 					// tout est précaché : l'app ne fait aucun appel réseau à l'usage
-					globPatterns: ['client/**/*.{js,css,ico,png,svg,webp,woff2,webmanifest}', 'prerendered/**/*.html'],
+					globPatterns: ['client/**/*.{js,mjs,css,ico,png,svg,webp,woff2,webmanifest}', 'prerendered/**/*.html'],
 					cleanupOutdatedCaches: true
 				},
 				kit: { spa: true, adapterFallback: 'repli.html' }

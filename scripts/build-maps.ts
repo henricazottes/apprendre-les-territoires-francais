@@ -1,16 +1,22 @@
 /**
- * Génère les tracés des cartes : src/lib/data/traces.json et src/lib/data/regions.json.
+ * Génère les tracés des cartes : src/lib/data/traces.json, traces-fines.json et regions.json.
  *
  *   npm run maps
  *
- * Sources :
- *  - @svg-maps/france.departments (CC BY 4.0) : départements de l'Hexagone et Corse ;
- *  - Natural Earth (domaine public) : outre-mer, pays voisins, monde
- *    (fichiers de docs/maquettes/cartes/).
+ * Sources (fichiers de docs/maquettes/cartes/) :
+ *  - IGN Admin Express, via le projet france-geojson (Licence Ouverte) : départements de
+ *    l'Hexagone et Corse (departements.geojson) ;
+ *  - Natural Earth (domaine public) : outre-mer, pays voisins, monde.
  *
- * Tout est exprimé dans le repère de svg-maps (viewBox 0 0 613 585). Le monde y est
- * projeté en Mercator, calé sur l'emprise de l'Hexagone : une seule carte continue,
- * du monde entier jusqu'au département.
+ * Deux niveaux de détail pour l'Hexagone, tirés de la même source par mapshaper, qui allège en
+ * gardant les frontières communes identiques d'un département à l'autre :
+ *  - traces.json : tracés légers, pour les cartes SVG de toute l'app ;
+ *  - traces-fines.json : tracés fins (départements et régions), chargés par Explorer seulement,
+ *    où l'on zoome jusqu'à un département.
+ *
+ * Tout est exprimé dans un même repère : le monde en Mercator, à une échelle où l'Hexagone tient
+ * dans 613 × 585 environ (c'était le cadre du premier jeu de tracés, svg-maps). Une seule carte
+ * continue, du monde entier jusqu'au département.
  *
  * Si scripts/chefs-lieux.json existe (écrit par `npm run data`), la position réelle
  * de chaque préfecture est projetée ; sinon elle retombe sur le centre du territoire.
@@ -18,13 +24,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import france from '@svg-maps/france.departments';
+import mapshaper from 'mapshaper';
 import 'jsts/org/locationtech/jts/monkey.js';
 import GeometryFactory from 'jsts/org/locationtech/jts/geom/GeometryFactory.js';
 import Coordinate from 'jsts/org/locationtech/jts/geom/Coordinate.js';
 import BufferOp from 'jsts/org/locationtech/jts/operation/buffer/BufferOp.js';
 import UnaryUnionOp from 'jsts/org/locationtech/jts/operation/union/UnaryUnionOp.js';
-import DouglasPeuckerSimplifier from 'jsts/org/locationtech/jts/simplify/DouglasPeuckerSimplifier.js';
 
 const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(racine, 'docs/maquettes/cartes');
@@ -58,36 +63,6 @@ const DROM = new Set(['971', '972', '973', '974', '976']);
 
 // ---------- Outils géométriques ----------
 const gf = new GeometryFactory();
-
-function parseSvgPath(d: string): Ring[] {
-	const toks = d.match(/[mzMZ]|-?\d*\.?\d+(?:e-?\d+)?/g) ?? [];
-	const rings: Ring[] = [];
-	let cur: Ring = [];
-	let x = 0, y = 0, sx = 0, sy = 0, i = 0;
-	while (i < toks.length) {
-		const t = toks[i];
-		if (t === 'm' || t === 'M') {
-			if (cur.length) rings.push(cur);
-			cur = [];
-			i++;
-			let first = true;
-			while (i < toks.length && !/[mzMZ]/.test(toks[i])) {
-				const dx = parseFloat(toks[i]), dy = parseFloat(toks[i + 1]);
-				i += 2;
-				if (t === 'M' && first) { x = dx; y = dy; } else { x += dx; y += dy; }
-				if (first) { sx = x; sy = y; first = false; }
-				cur.push([x, y]);
-			}
-		} else if (t === 'z' || t === 'Z') {
-			if (cur.length) rings.push(cur);
-			cur = [];
-			x = sx; y = sy;
-			i++;
-		} else i++;
-	}
-	if (cur.length) rings.push(cur);
-	return rings.filter((r) => r.length >= 3);
-}
 
 function ringArea(r: Ring): number {
 	let a = 0;
@@ -181,17 +156,6 @@ function toJsts(rings: Ring[]): any {
 	return UnaryUnionOp.union(gf.createGeometryCollection(polys));
 }
 
-function jstsRings(g: any, minArea = 0): Ring[] {
-	const out: Ring[] = [];
-	for (let i = 0; i < g.getNumGeometries(); i++) {
-		const p = g.getGeometryN(i);
-		if (p.getGeometryType() !== 'Polygon' || p.getArea() <= minArea) continue;
-		const cs = p.getExteriorRing().getCoordinates();
-		out.push(cs.slice(0, -1).map((c: any) => [c.x, c.y] as Pt));
-	}
-	return out;
-}
-
 /** Point du libellé : centre de gravité du plus grand polygone, ou point intérieur. */
 function labelPoint(g: any): Pt {
 	let big = g.getGeometryN(0);
@@ -206,14 +170,54 @@ function labelPoint(g: any): Pt {
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
-// ---------- 1. Départements ----------
+// ---------- 1. Repère ----------
+// Degrés → repère de la carte : x = A·lon + B ; y = C·mercator(lat) + D. Ces valeurs fixent le
+// repère de toutes les données (tracés, centres, préfectures) : ne pas les changer.
+const A = 41.767518228463416, B = 214.54469349176347, C = -2370.3641850926915, D = 2466.740428191795;
+const merc = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+const proj = (lon: number, lat: number): Pt => [A * lon + B, C * merc(Math.max(-85, Math.min(85, lat))) + D];
+
+type Feature = { properties: { name: string; code?: string; region?: string }; geometry: { type: string; coordinates: any } };
+const polysOf = (f: Feature): number[][][][] =>
+	f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+
+// ---------- 2. Départements et régions de l'Hexagone ----------
+const D2R: Record<string, string> = {};
+for (const [r, v] of Object.entries(REGIONS)) for (const c of v.departements.split(' ')) D2R[c] = r;
+
+const source: { features: Feature[] } = JSON.parse(fs.readFileSync(path.join(SRC, 'departements.geojson'), 'utf8'));
+if (source.features.length !== 96) throw new Error(`96 départements attendus, ${source.features.length} trouvés`);
+for (const f of source.features) {
+	const region = D2R[f.properties.code!];
+	if (!region) throw new Error(`Département sans région : ${f.properties.code}`);
+	f.properties.region = region;
+}
+
+/**
+ * Départements allégés (part des points gardée), et régions obtenues en fondant leurs
+ * départements : les frontières communes restent identiques de part et d'autre.
+ */
+async function alleger(part: string): Promise<{ departements: Feature[]; regions: Feature[] }> {
+	const sorties = await mapshaper.applyCommands(
+		`-i source.json -simplify ${part} weighted keep-shapes -o departements.json format=geojson precision=0.00001 -dissolve region -o regions.json format=geojson precision=0.00001`,
+		{ 'source.json': JSON.stringify(source) }
+	);
+	const lire = (nom: string) => JSON.parse(String(sorties[nom])).features as Feature[];
+	return { departements: lire('departements.json'), regions: lire('regions.json') };
+}
+// 6 % : autant de points que l'ancien jeu de tracés ; 30 % : Paris passe de 12 à 52 points
+const [leger, fin] = await Promise.all([alleger('6%'), alleger('30%')]);
+
+/** Tous les anneaux d'une entité, projetés. Un trou (enclave) tourne à l'envers de son contour. */
+const anneaux = (f: Feature): Ring[] =>
+	polysOf(f).flatMap((poly) => poly.map((ring) => ring.slice(0, -1).map(([lon, lat]) => proj(lon, lat)))).filter((r) => r.length >= 3);
+
 type Trace = { d: string; bb: BBox; c: Pt; pref: Pt };
 const territoires: Record<string, Trace> = {};
 const geoms: Record<string, any> = {};
-
-for (const loc of (france as any).locations as { id: string; name: string; path: string }[]) {
-	const code = loc.id.toUpperCase();
-	const rings = parseSvgPath(loc.path);
+for (const f of leger.departements) {
+	const code = f.properties.code!;
+	const rings = anneaux(f);
 	const g = toJsts(rings);
 	geoms[code] = g;
 	const c = labelPoint(g);
@@ -224,24 +228,20 @@ for (const loc of (france as any).locations as { id: string; name: string; path:
 		pref: [r1(c[0]), r1(c[1])]
 	};
 }
-const codesHexagone = Object.keys(territoires);
-if (codesHexagone.length !== 96) throw new Error(`96 départements attendus, ${codesHexagone.length} trouvés`);
-
-// ---------- 2. Régions : contours par union, voisinages ----------
-const D2R: Record<string, string> = {};
-for (const [r, v] of Object.entries(REGIONS)) for (const c of v.departements.split(' ')) D2R[c] = r;
-for (const c of codesHexagone) if (!D2R[c]) throw new Error(`Département sans région : ${c}`);
+const codesHexagone = Object.keys(territoires).sort();
 
 const regionsTrace: Record<string, { d: string; bb: BBox; c: Pt }> = {};
-for (const [r, v] of Object.entries(REGIONS)) {
-	const parts = v.departements.split(' ').map((c) => BufferOp.bufferOp(geoms[c], 0.3));
-	let u = UnaryUnionOp.union(gf.createGeometryCollection(parts));
-	u = BufferOp.bufferOp(u, -0.3);
-	u = DouglasPeuckerSimplifier.simplify(u, 0.4);
-	const rings = jstsRings(u, 2);
-	const c = labelPoint(u);
-	regionsTrace[r] = { d: toPath(rings, 1), bb: bboxOf(rings).map(r1) as BBox, c: [r1(c[0]), r1(c[1])] };
+for (const f of leger.regions) {
+	const rings = anneaux(f);
+	const c = labelPoint(toJsts(rings));
+	regionsTrace[f.properties.region!] = { d: toPath(rings, 1), bb: bboxOf(rings).map(r1) as BBox, c: [r1(c[0]), r1(c[1])] };
 }
+
+// Tracés fins : au centième d'unité (27 m environ)
+const fins = {
+	territoires: Object.fromEntries(fin.departements.map((f) => [f.properties.code!, toPath(anneaux(f), 2)])),
+	regions: Object.fromEntries(fin.regions.map((f) => [f.properties.region!, toPath(anneaux(f), 2)]))
+};
 
 // Voisinage géométrique des départements (sert à dire quelles régions se touchent)
 const gros: Record<string, any> = {};
@@ -266,35 +266,10 @@ const regions = [
 	{ code: 'OM', nom: 'Outre-mer', couleur: COULEUR_DROM, territoires: OUTRE_MER, voisines: [] as string[] }
 ];
 
-// ---------- 3. Projection du monde dans le repère svg-maps ----------
-const merc = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
-type Feature = { properties: { name: string }; geometry: { type: string; coordinates: any } };
-const polysOf = (f: Feature): number[][][][] =>
-	f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
-
+// ---------- 3. Monde ----------
 const eu: Feature[] = JSON.parse(fs.readFileSync(path.join(SRC, 'eu.json'), 'utf8'));
 const om: Feature[] = JSON.parse(fs.readFileSync(path.join(SRC, 'om.json'), 'utf8'));
 const world: { features: Feature[] } = JSON.parse(fs.readFileSync(path.join(SRC, 'world50.json'), 'utf8'));
-
-// Emprise de l'Hexagone (sans la Corse) en degrés et dans svg-maps
-const frGeo = eu.find((f) => f.properties.name === 'France')!;
-let lx0 = Infinity, ly0 = Infinity, lx1 = -Infinity, ly1 = -Infinity;
-for (const poly of polysOf(frGeo)) {
-	const ring = poly[0];
-	const lons = ring.map((p) => p[0]), lats = ring.map((p) => p[1]);
-	const mnx = Math.min(...lons), mxx = Math.max(...lons), mny = Math.min(...lats), mxy = Math.max(...lats);
-	if (mnx < -6 || mxx > 8.3 || mny < 41.2 || mxy > 52) continue; // outre-mer, Corse
-	lx0 = Math.min(lx0, mnx); lx1 = Math.max(lx1, mxx); ly0 = Math.min(ly0, mny); ly1 = Math.max(ly1, mxy);
-}
-let sx0 = Infinity, sy0 = Infinity, sx1 = -Infinity, sy1 = -Infinity;
-for (const c of codesHexagone) {
-	if (c === '2A' || c === '2B') continue;
-	const [a, b, c2, d] = territoires[c].bb;
-	sx0 = Math.min(sx0, a); sy0 = Math.min(sy0, b); sx1 = Math.max(sx1, c2); sy1 = Math.max(sy1, d);
-}
-const A = (sx1 - sx0) / (lx1 - lx0), B = sx0 - A * lx0;
-const C = (sy1 - sy0) / (merc(ly0) - merc(ly1)), D = sy0 - C * merc(ly1);
-const proj = (lon: number, lat: number): Pt => [A * lon + B, C * merc(Math.max(-85, Math.min(85, lat))) + D];
 
 const LAT_HAUT = 84, LAT_BAS = -80;
 const monde: BBox = [proj(-180, 0)[0], proj(0, LAT_HAUT)[1], proj(180, 0)[0], proj(0, LAT_BAS)[1]];
@@ -302,9 +277,11 @@ const monde: BBox = [proj(-180, 0)[0], proj(0, LAT_HAUT)[1], proj(180, 0)[0], pr
 function projRing(ring: number[][]): Ring {
 	const lons = ring.map((p) => p[0]);
 	const span = Math.max(...lons) - Math.min(...lons);
-	// anneau à cheval sur l'antiméridien : on le ramène d'un seul côté, borné au bord du monde
+	// anneau à cheval sur l'antiméridien (pointe est de la Russie, Fidji) : on le ramène d'un seul
+	// côté, en le laissant dépasser du bord est du monde. La carte qui fait le tour du globe
+	// (MapGL) reporte ce qui dépasse à l'ouest ; le borner au bord coupait la côte en ligne droite.
 	const shift = span > 180;
-	const out = ring.map(([lon, lat]) => proj(shift && lon < 0 ? Math.min(lon + 360, 180) : lon, lat));
+	const out = ring.map(([lon, lat]) => proj(shift && lon < 0 ? lon + 360 : lon, lat));
 	const [fx, fy] = out[0], [lx, ly] = out[out.length - 1];
 	if (fx === lx && fy === ly) out.pop();
 	return out;
@@ -345,11 +322,14 @@ for (const code of OUTRE_MER) {
 	if (!bruts.length) throw new Error(`Aucun tracé pour ${code}`);
 	const [x0, y0, x1, y1] = bboxOf(bruts);
 	const taille = Math.max(x1 - x0, y1 - y0);
-	const tol = taille / 500;
+	// Presque tout le détail de la source est gardé (0,03 unité ≈ 80 m) : Explorer zoome jusqu'à une
+	// île, et les cartes allègent elles-mêmes le tracé selon l'échelle. Une tolérance tirée de
+	// l'emprise réduisait les îles d'un archipel étendu (Polynésie) à quelques points.
+	const tol = Math.min(taille / 500, 0.03);
 	const rings = bruts.map((r) => simplifyRing(r, tol)).filter((r) => r.length >= 3);
 	const g = toJsts(rings);
 	const c = labelPoint(g);
-	const dec = taille < 20 ? 3 : 2;
+	const dec = 3;
 	territoires[code] = {
 		d: toPath(rings, dec),
 		bb: bboxOf(rings).map((v) => Math.round(v * 1000) / 1000) as BBox,
@@ -446,9 +426,11 @@ const traces = {
 };
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'traces.json'), JSON.stringify(traces));
+fs.writeFileSync(path.join(OUT, 'traces-fines.json'), JSON.stringify(fins));
 fs.writeFileSync(path.join(OUT, 'regions.json'), JSON.stringify(regions, null, '\t') + '\n');
 
 const ko = (s: string) => `${(Buffer.byteLength(s) / 1024).toFixed(0)} Ko`;
 console.log(`traces.json : ${ko(JSON.stringify(traces))} (voisins ${ko(traces.fond.voisins)}, monde ${ko(traces.fond.monde)})`);
+console.log(`traces-fines.json : ${ko(JSON.stringify(fins))}`);
 console.log(`Territoires : ${Object.keys(territoires).length} · régions : ${regions.length}`);
 console.log(`Couleurs outre-mer : DROM ${COULEUR_DROM}, COM ${COULEUR_COM} (${[...DROM].join(', ')} sont des DROM)`);

@@ -20,7 +20,7 @@
 		<section>
 			<div class="section-label">Cartes</div>
 			<div class="groupe">
-				{@render ligne('svg-maps', "Contours des départements de l'Hexagone · CC BY 4.0")}
+				{@render ligne('IGN, Admin Express', "Contours des départements de l'Hexagone, via le projet france-geojson · Licence Ouverte")}
 				{@render ligne('Natural Earth', 'Outre-mer et carte du monde · domaine public')}
 			</div>
 		</section>

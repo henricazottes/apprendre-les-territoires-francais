@@ -4,16 +4,20 @@
 	import ChoiceRow from '#lib/components/ChoiceRow.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import IconButton from '#lib/components/IconButton.svelte';
-	import MapView from '#lib/components/MapView.svelte';
+	import MapGL from '#lib/components/MapGL.svelte';
 	import TerritoryTile from '#lib/components/TerritoryTile.svelte';
-	import { CODES, HEXAGONE, OUTRE_MER, PETITE_COURONNE, TERRITOIRES, couleurRegion, estOutreMer, existe, libelleType, region, territoire, unionBBox, type BBox } from '#lib/data/index.ts';
+	import { HEXAGONE, OUTRE_MER, PETITE_COURONNE, TERRITOIRES, couleurRegion, estOutreMer, existe, libelleType, region, territoire, unionBBox, type BBox } from '#lib/data/index.ts';
 	import { lireCaracs } from '#lib/db/partie.ts';
 	import { cle, rappel, type Caracs } from '#lib/domain/learning.ts';
 	import { chercher } from '#lib/domain/search.ts';
 	import type { TypeCarac } from '#lib/domain/types.ts';
 	import { etat, majReglages } from '#lib/etat.svelte.ts';
 
-	let carte = $state<MapView>();
+	// `?perf` affiche l'encadré de mesures de fluidité, `?dpr=2` fixe la densité de pixels du dessin
+	const params = page.url.searchParams;
+	const mesure = params.has('perf');
+	const dpr = Number(params.get('dpr')) || undefined;
+	let carte = $state<MapGL>();
 	let auMin = $state(false);
 	let auMax = $state(false);
 	let selection = $state<string | null>(null);
@@ -34,7 +38,7 @@
 	}
 
 	// Arrivée depuis l'accueil : la carte s'ouvre centrée sur le territoire touché
-	const depart = page.url.searchParams.get('t');
+	const depart = params.get('t');
 	const initial = depart && existe(depart) ? depart : null;
 	const cadreInitial = initial ? autour(initial === '75' ? PETITE_COURONNE : [initial], estOutreMer(initial) ? 2.4 : 3) : unionBBox(HEXAGONE);
 	vise = initial;
@@ -64,7 +68,8 @@
 		tiroir = false;
 		selection = null;
 		vise = vers;
-		carte?.cadrer(codes.length > 1 ? unionBBox(codes) : autour(codes, 1.7));
+		// depuis le tiroir, la carte s'élève puis redescend sur le territoire choisi
+		carte?.voler(codes.length > 1 ? unionBBox(codes) : autour(codes, 1.7));
 	}
 	async function chercherTerritoire() {
 		recherche = true;
@@ -94,24 +99,18 @@
 </script>
 
 <div class="explorer">
-	<MapView
+	<MapGL
 		bind:this={carte}
 		bind:auMin
 		bind:auMax
-		codes={CODES}
-		fond
-		mesure={page.url.searchParams.has('perf')}
-		interactif
+		{mesure}
+		{dpr}
 		cadre={cadreInitial}
 		marge={0.04}
 		retrait={{ haut: 70, bas: 32 }}
 		couleur={couleurRegion}
-		contoursRegions
-		etiquettes="explorer"
 		{calques}
 		surlignes={selection ? [{ code: selection, trait: 'var(--map-selected)' }] : []}
-		cliquables="tous"
-		nommer
 		label="Carte de France et du monde : touchez un territoire pour ouvrir sa fiche"
 		onchoix={ouvrir}
 	/>
