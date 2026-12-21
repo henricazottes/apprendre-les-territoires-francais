@@ -229,7 +229,7 @@
 .btn-icon.is-sm { width: 36px; height: 36px; font-size: var(--fs-lg); }
 .btn-icon.is-xs { width: 32px; height: 32px; font-size: var(--fs-md); }
 
-.chip {            /* raccourcis : « France entière », « Tout l'outre-mer » */
+.chip {            /* raccourcis : « Tous », « Hexagone », « Outre-mer » */
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;

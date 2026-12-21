@@ -7,7 +7,7 @@ test('un quizz créé se joue, se partage par lien et donne les mêmes questions
 	await reglerParametres(page);
 	await page.getByRole('link', { name: 'Retour' }).click();
 
-	await page.getByRole('button', { name: "Tout l'outre-mer" }).click();
+	await page.getByRole('button', { name: 'Outre-mer', exact: true }).click();
 	await expect(page.locator('.sheet .nombre')).toHaveText('11');
 	await cliche(page, '6-quizz');
 	await page.getByRole('button', { name: 'Créer' }).click();

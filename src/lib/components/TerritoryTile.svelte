@@ -11,6 +11,8 @@
 		nom,
 		bandeau = 'ocean',
 		couleur = couleurRegion,
+		contour,
+		numero = true,
 		anonyme = false,
 		etiquette,
 		ombre = false,
@@ -27,6 +29,10 @@
 		nom?: string;
 		bandeau?: 'ocean' | 'accent' | 'neutre' | 'appris' | 'enCours' | 'oublie' | 'ok' | 'ko';
 		couleur?: (code: string) => string;
+		/** Couleur du contour ; par défaut, celle du territoire */
+		contour?: string;
+		/** Affiche le numéro au-dessus du nom */
+		numero?: boolean;
 		/** Question : ni numéro ni nom, pour ne pas donner la réponse */
 		anonyme?: boolean;
 		/** Nom lu par les lecteurs d'écran quand la tuile est anonyme */
@@ -52,7 +58,7 @@
 {#snippet contenu()}
 	<svg viewBox={vb} aria-hidden="true">
 		{#each liste as c (c)}
-			<path d={TRACES.territoires[c].d} style:fill={couleur(c)} style:stroke={couleur(c)} />
+			<path d={TRACES.territoires[c].d} style:fill={couleur(c)} style:stroke={contour ?? couleur(c)} />
 		{/each}
 	</svg>
 	{#if coche}<span class="coche">✓</span>{/if}
@@ -60,7 +66,7 @@
 		<span class="bandeau fin {bandeau}"></span>
 	{:else}
 		<span class="bandeau {bandeau}">
-			{#if code}<span class="numero">{code}</span>{/if}
+			{#if code && numero}<span class="numero">{code}</span>{/if}
 			<span class="nom">{libelle}</span>
 		</span>
 	{/if}

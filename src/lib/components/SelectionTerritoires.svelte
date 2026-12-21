@@ -2,7 +2,6 @@
 	/** Choix libre des territoires : mode custom (2e, 2f) et quizz (7, 7b). */
 	import type { Snippet } from 'svelte';
 	import { CODES, HEXAGONE, OUTRE_MER, REGIONS, cleDeTri, region, territoire, unionBBox } from '#lib/data/index.ts';
-	import Button from './Button.svelte';
 	import ChoiceRow from './ChoiceRow.svelte';
 	import IconButton from './IconButton.svelte';
 	import MapView from './MapView.svelte';
@@ -11,33 +10,41 @@
 
 	let { selection, onchange, pied }: { selection: string[]; onchange: (codes: string[]) => void; pied: Snippet } = $props();
 
-	const choisis = $derived(new Set(selection));
+	/*
+	 * Chaque toucher est retenu aussitôt, mais `selection` ne revient qu'une fois le choix enregistré :
+	 * entre-temps, c'est le dernier choix fait ici qui fait foi, pour que deux touchers rapprochés
+	 * ne s'écrasent pas.
+	 */
+	let enAttente = $state<string[] | null>(null);
+	const actuelle = $derived(enAttente ?? selection);
+	function changer(codes: string[]) {
+		enAttente = codes;
+		onchange(codes);
+	}
+	$effect(() => {
+		if (enAttente && selection.length === enAttente.length && selection.every((c, i) => c === enAttente![i])) enAttente = null;
+	});
+
+	const choisis = $derived(new Set(actuelle));
 	const trier = (codes: Iterable<string>) => [...new Set(codes)].sort((a, b) => cleDeTri(a) - cleDeTri(b));
 	const toutHexagone = $derived(HEXAGONE.every((c) => choisis.has(c)));
 	const toutOM = $derived(OUTRE_MER.every((c) => choisis.has(c)));
 
 	function basculerGroupe(codes: string[], tout: boolean) {
-		onchange(tout ? selection.filter((c) => !codes.includes(c)) : trier([...selection, ...codes]));
+		changer(tout ? actuelle.filter((c) => !codes.includes(c)) : trier([...actuelle, ...codes]));
 	}
 	function basculer(code: string) {
-		onchange(choisis.has(code) ? selection.filter((c) => c !== code) : trier([...selection, code]));
+		changer(choisis.has(code) ? actuelle.filter((c) => c !== code) : trier([...actuelle, code]));
 	}
 
-	// Popup d'une région : ses départements à cocher
+	// Popup d'une région : ses départements à cocher. Chaque choix est retenu aussitôt, sans validation.
 	let ouverte = $state<string | null>(null);
-	let brouillon = $state<string[]>([]);
 	function ouvrir(code: string) {
-		const r = territoire(code).region;
-		ouverte = r;
-		brouillon = region(r).territoires.filter((c) => choisis.has(c));
+		ouverte = territoire(code).region;
 	}
 	const regionOuverte = $derived(ouverte ? region(ouverte) : null);
 	const liste = $derived(regionOuverte ? trier(regionOuverte.territoires) : []);
-	function validerRegion() {
-		if (!regionOuverte) return;
-		onchange(trier([...selection.filter((c) => !regionOuverte.territoires.includes(c)), ...brouillon]));
-		ouverte = null;
-	}
+	const touteLaRegion = $derived(liste.every((c) => choisis.has(c)));
 
 	// Résumé : une pastille par région entamée, une par territoire d'outre-mer
 	const pastilles = $derived([
@@ -51,8 +58,9 @@
 </script>
 
 <div class="raccourcis">
-	<button type="button" class={['chip', { actif: toutHexagone && toutOM }]} aria-pressed={toutHexagone && toutOM} onclick={() => basculerGroupe(CODES, toutHexagone && toutOM)}>France entière</button>
-	<button type="button" class={['chip', { actif: toutOM }]} aria-pressed={toutOM} onclick={() => basculerGroupe(OUTRE_MER, toutOM)}>Tout l'outre-mer</button>
+	<button type="button" class={['chip', { actif: toutHexagone && toutOM }]} aria-pressed={toutHexagone && toutOM} onclick={() => basculerGroupe(CODES, toutHexagone && toutOM)}>Tous</button>
+	<button type="button" class={['chip', { actif: toutHexagone }]} aria-pressed={toutHexagone} onclick={() => basculerGroupe(HEXAGONE, toutHexagone)}>Hexagone</button>
+	<button type="button" class={['chip', { actif: toutOM }]} aria-pressed={toutOM} onclick={() => basculerGroupe(OUTRE_MER, toutOM)}>Outre-mer</button>
 </div>
 
 <div class="section-label titre">Hexagone</div>
@@ -71,8 +79,8 @@
 
 <section class="sheet" aria-label="Sélection">
 	<div class="total">
-		<div class="nombre">{selection.length}</div>
-		<h2>{selection.length > 1 ? 'départements sélectionnés' : 'département sélectionné'}</h2>
+		<div class="nombre">{actuelle.length}</div>
+		<h2>{actuelle.length > 1 ? 'départements sélectionnés' : 'département sélectionné'}</h2>
 	</div>
 	{#if pastilles.length}
 		<div class="pastilles">
@@ -86,19 +94,21 @@
 
 {#if regionOuverte}
 	<Modal label={regionOuverte.nom} onfermer={() => (ouverte = null)}>
-		<div class="tete"><h2>{regionOuverte.nom}</h2><IconButton icone="croix" taille="sm" label="Fermer" class="plat" onclick={() => (ouverte = null)} /></div>
-		<div class="mini">
-			<MapView codes={regionOuverte.territoires} cadre={unionBBox(regionOuverte.territoires)} couleur={(c) => (brouillon.includes(c) ? 'var(--accent)' : 'var(--neutral)')} cliquables="tous" nommer label="Carte de la région {regionOuverte.nom}" onchoix={(c) => (brouillon = brouillon.includes(c) ? brouillon.filter((x) => x !== c) : [...brouillon, c])} />
+		<!-- seule la liste défile : la carte de la région reste à l'écran -->
+		<div class="region">
+			<div class="tete"><h2>{regionOuverte.nom}</h2><IconButton icone="croix" taille="sm" label="Fermer" class="plat" onclick={() => (ouverte = null)} /></div>
+			<div class="mini">
+				<MapView codes={regionOuverte.territoires} cadre={unionBBox(regionOuverte.territoires)} {couleur} cliquables="tous" nommer label="Carte de la région {regionOuverte.nom}" onchoix={basculer} />
+			</div>
+			<div class="cases">
+				{#each liste as code (code)}
+					<ChoiceRow coche={choisis.has(code)} onchange={() => basculer(code)}>
+						<span class="num">{code}</span><span class="nom">{territoire(code).nom}</span>
+					</ChoiceRow>
+				{/each}
+			</div>
+			<button type="button" class="chip tout" onclick={() => basculerGroupe(liste, touteLaRegion)}>{touteLaRegion ? 'Tout désélectionner' : 'Tout sélectionner'}</button>
 		</div>
-		<button type="button" class="chip" onclick={() => (brouillon = brouillon.length === liste.length ? [] : [...liste])}>{brouillon.length === liste.length ? 'Tout désélectionner' : 'Tout sélectionner'}</button>
-		<div class="cases">
-			{#each liste as code (code)}
-				<ChoiceRow coche={brouillon.includes(code)} onchange={() => (brouillon = brouillon.includes(code) ? brouillon.filter((x) => x !== code) : [...brouillon, code])}>
-					<span class="num">{code}</span><span class="nom">{territoire(code).nom}</span>
-				</ChoiceRow>
-			{/each}
-		</div>
-		<Button onclick={validerRegion}>Valider ({brouillon.length})</Button>
 	</Modal>
 {/if}
 
@@ -119,8 +129,12 @@
 	.tete { display: flex; align-items: center; gap: var(--sp-2); }
 	.tete h2 { flex: 1; font-size: var(--fs-xl); font-weight: 900; }
 	.tete :global(.plat) { box-shadow: none; background: var(--field); }
-	.mini { height: 210px; margin: var(--sp-3) 0; border-radius: var(--r-md); background: var(--field); overflow: hidden; }
-	.cases { display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-3) 0; }
+	/* hauteur de la fenêtre, moins les marges autour du popup et ses marges intérieures */
+	.region { display: flex; flex-direction: column; max-height: calc(100dvh - 48px - var(--sp-6) - var(--sp-4)); }
+	.mini { flex: none; height: 210px; margin: var(--sp-3) 0; border-radius: var(--r-md); background: var(--field); overflow: hidden; }
+	.cases { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--sp-2); }
+	.cases :global(.choice-row) { flex: none; }
+	.chip.tout { flex: none; align-self: center; margin-top: var(--sp-3); background: var(--field); box-shadow: none; }
 	.num { width: 30px; font-weight: 900; }
 	.nom { flex: 1; }
 </style>
