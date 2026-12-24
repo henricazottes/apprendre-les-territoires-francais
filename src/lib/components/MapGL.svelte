@@ -29,6 +29,8 @@
 		dpr,
 		label = 'Carte',
 		onchoix,
+		defile = false,
+		ongeste,
 		auMin = $bindable(false),
 		auMax = $bindable(false)
 	}: {
@@ -47,6 +49,10 @@
 		dpr?: number;
 		label?: string;
 		onchoix?: (code: string) => void;
+		/** Fond d'écran : la carte prend de la hauteur et défile seule autour du globe */
+		defile?: boolean;
+		/** Pendant le défilé, l'utilisateur a pris la carte en main (glisser, zoomer) */
+		ongeste?: () => void;
 		auMin?: boolean;
 		auMax?: boolean;
 	} = $props();
@@ -325,6 +331,15 @@
 		c.on('resize', bornes);
 		c.on('zoom', limites);
 		c.on('click', (e) => toucher(e.point.x, e.point.y));
+		// un geste de l'utilisateur (et non le défilé, qui n'a pas d'événement d'origine) rend la main
+		const geste = () => {
+			if (defile) ongeste?.();
+		};
+		c.on('dragstart', geste);
+		c.on('zoomstart', (e) => {
+			if (e.originalEvent) geste();
+		});
+		conteneur.addEventListener('wheel', geste, { passive: true });
 		if (mesure) brancherMesures(c);
 		c.on('load', async () => {
 			dessiner();
@@ -352,6 +367,31 @@
 	$effect(() => {
 		void [calques.numero, calques.nom, calques.chefLieu];
 		if (pret) reglerCalques();
+	});
+
+	// ---------- Défilé (prop `defile`) ----------
+	/** Degrés de longitude par seconde : un tour du globe en deux minutes. */
+	const VITESSE_DEFILE = 3;
+	$effect(() => {
+		const c = carte;
+		if (!pret || !c || !defile) return;
+		clearTimeout(attente);
+		c.stop();
+		// déjà à la bonne hauteur (retour d'une autre page) : le défilé reprend sans attendre
+		if (c.getZoom() - zoomDe(kMin()) > 0.01) c.easeTo({ zoom: zoomDe(kMin()), duration: 700 });
+		// mouvement réduit demandé au système : la vue d'ensemble, immobile
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		let image = 0, avant = 0;
+		const pas = (t: number) => {
+			image = requestAnimationFrame(pas);
+			const dt = Math.min(t - avant, 50);
+			avant = t;
+			if (c.isMoving()) return; // la prise de hauteur d'abord
+			const centre = c.getCenter();
+			c.jumpTo({ center: [((centre.lng + (VITESSE_DEFILE * dt) / 1000 + 540) % 360) - 180, centre.lat] });
+		};
+		image = requestAnimationFrame(pas);
+		return () => cancelAnimationFrame(image);
 	});
 
 	// ---------- Diagnostic de fluidité (prop `mesure`) ----------

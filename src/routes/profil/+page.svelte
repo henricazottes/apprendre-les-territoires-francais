@@ -122,7 +122,7 @@
 		<div class="sous om">Outre-mer{#if omComplet}<span class="complet" aria-label="Outre-mer complet"><Icon nom="coche" taille={11} epaisseur={4} /></span>{/if}</div>
 		<div class="tuiles">
 			{#each OUTRE_MER as code (code)}
-				<TerritoryTile {code} bandeau={BANDEAUX[statutTerritoire(code, caracs)]} {couleur} contour="var(--map-border)" numero={false} href="/explorer?t={code}" />
+				<TerritoryTile {code} bandeau={BANDEAUX[statutTerritoire(code, caracs)]} {couleur} contour="var(--map-border)" numero={false} />
 			{/each}
 		</div>
 		<div class="legende">

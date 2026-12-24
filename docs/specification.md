@@ -34,7 +34,7 @@ L’app est un site statique : tout le code tourne dans le navigateur, et le seu
 | Hors ligne | `vite-plugin-pwa` (Workbox) | Précache de tous les fichiers, manifeste, mise à jour |
 | Données utilisateur | IndexedDB via Dexie | Plus `navigator.storage.persist()` au premier lancement |
 | Répétition espacée | `ts-fsrs` | Une carte FSRS par caractéristique apprise |
-| Cartes | SVG générés au build + zoom et déplacement (d3-zoom ou panzoom) | Pas de tuiles, pas de WebGL |
+| Cartes | SVG générés au build pour les cartes de l’app ; MapLibre GL JS (WebGL) pour la carte de l’accueil et de l’Explorer | Le SVG ne tenait pas la fluidité sur téléphone pour une carte du monde (voir `notes/fluidite-carte.md`). Pas de tuiles à télécharger : tout reste hors ligne |
 | Recherche et saisie | Fonction maison | Normalisation + distance de Levenshtein |
 | Partage | Paramètres du quizz dans l’URL + Web Share API | Repli : copie du lien dans le presse-papiers |
 | Tests | Vitest (logique) + Playwright (parcours) |  |
@@ -57,10 +57,10 @@ src/
                        Toast, StatusInfo, MapView, TerritoryTile, QuestionCard…
     theme.css          Design system (repris des maquettes)
   routes/
-    +layout.svelte     Thème, splash, redirection vers l'onboarding
-    +page.svelte       Accueil (1)
+    +layout.svelte     Thème, splash, redirection vers l'onboarding ; garde l'écran de la carte d'une page à l'autre
+    +page.svelte       Accueil (1) : rendu par la mise en page (lib/components/Explorateur.svelte)
     bienvenue/         Onboarding (0c, 0d, 0e)
-    explorer/          Carte, recherche, fiche (1b à 1e)
+    explorer/          Carte, recherche, fiche (1b à 1e) : même écran que l'accueil
     profil/            Profil (6) et réglages (6c à 6g)
     entrainement/      Sélection, paramètres, session, résultats (2 à 5)
     quizz/             Sélection, paramètres, session, fin (7 à 9)
@@ -281,8 +281,8 @@ Après l’onboarding, l’utilisateur arrive sur le choix de sa première régi
 
 | Code | Écran | Contenu et règles |
 | --- | --- | --- |
-| 1 | Accueil | Titre, avatar (vers le Profil), carte de l’Hexagone avec numéros et encart Paris (75, 92, 93, 94), 11 tuiles d’outre-mer, boutons « Entraînement » et « Quizz ». Toucher la carte ouvre l’Explorer centré sur le département touché ; toucher une tuile ouvre ce territoire |
-| 1b | Explorer zoomé | Carte zoomable de l’Hexagone : numéro au-dessus du nom, couleurs par région, pays voisins en blanc, mer en bleu. En-tête : accueil, titre, recherche, sélecteur de territoire |
+| 1 | Accueil | La carte du monde défile lentement en fond, d’ouest en est, un tour en deux minutes (immobile si le système demande moins de mouvement). Par-dessus : le titre centré et l’avatar (vers le Profil) dans une carte, puis les boutons « Explorer » (bleu), « Entraînement » et « Quizz ». « Explorer », ou un geste sur la carte (zoomer, glisser, toucher un territoire), retire le titre et les boutons : on est dans l’Explorer, sur la même carte, sans rechargement. Le bouton d’accueil ou le retour du téléphone les ramène et relance le défilé |
+| 1b | Explorer zoomé | Carte zoomable de l’Hexagone : numéro au-dessus du nom, couleurs par région, pays voisins en blanc, mer en bleu. En-tête : accueil, recherche, paramètres d’affichage ; pas de titre. Sélecteur de territoire dans le tiroir du bas |
 | 1b bis | Explorer dézoomé | Numéros seuls quand le zoom est faible |
 | 1b ter | Monde | Dézoom maximal : le monde entier tient en hauteur, bouton − grisé. La carte se déplace au doigt, centrée sur la France ; les territoires d’outre-mer sont entourés et numérotés |
 | 1c | Outre-mer | Carte zoomée d’un territoire d’outre-mer |
@@ -365,7 +365,7 @@ Toutes les cartes sont dessinées par un seul composant `MapView`, à partir des
 
 | Carte | Remplissage des territoires | Contours | Étiquettes |
 | --- | --- | --- | --- |
-| Accueil | Couleur de la région | Départements en blanc, régions en gris | Numéros |
+| Accueil | Celle de l’Explorer (même carte) | Comme l’Explorer | Comme l’Explorer |
 | Explorer | Couleur de la région ; pays voisins blancs ; mer `--sea` | Départements en blanc, régions en gris ; territoire sélectionné en `--map-selected` | Numéro au-dessus du nom en zoom fort, numéro seul en zoom faible |
 | Profil | Couleur du statut (appris, en cours, oublié, pas commencé) | Régions en gris ; région complète en turquoise avec une coche | Aucune |
 | Sélection (entraînement, quizz) | Couleur d’accent si coché, gris sinon | Départements en blanc, régions en gris | Aucune |
@@ -374,12 +374,12 @@ Toutes les cartes sont dessinées par un seul composant `MapView`, à partir des
 
 Comportements :
 
-- **Zoom et déplacement** : pincement, glissement, boutons + et −. Dans l’Explorer, le dézoom s’arrête quand le monde tient en hauteur, pour que la carte ne se répète jamais.
+- **Zoom et déplacement** : pincement, glissement, boutons + et −. Dans l’Explorer, le dézoom s’arrête quand le monde tient en hauteur ; d’est en ouest la carte fait le tour du globe, sans fin. Choisir un territoire dans le tiroir fait sauter la carte à la vue du globe, puis zoomer sur lui, toujours en 2,5 s.
 - **Outre-mer** : chaque territoire a sa propre vue à son échelle et une tuile (silhouette, numéro, nom sur bandeau bleu océan). Sur la carte du monde, ils sont entourés et numérotés.
 - **Paris et petite couronne** : l’accueil et le profil affichent un encart agrandi (75, 92, 93, 94). Dans une question « lieu » qui les concerne, la carte s’ouvre zoomée sur la zone en jeu.
 - **Cadrage d’une question** : la carte s’ouvre cadrée sur l’ensemble des territoires en jeu, avec une marge. Si cet ensemble mêle Hexagone et outre-mer, les tuiles d’outre-mer en jeu s’affichent sous la carte.
 - **Cibles tactiles** : un territoire trop petit à l’écran (moins de 24 px) n’est sélectionnable qu’après zoom ; le bouton plein écran reste toujours disponible.
-- **Accessibilité** : chaque `<path>` cliquable porte le nom du territoire dans l’Explorer. Dans une question, il porte seulement « territoire », pour ne pas donner la réponse.
+- **Accessibilité** : sur les cartes SVG, chaque `<path>` cliquable porte le nom du territoire. La carte de l’Explorer est un canvas : ses territoires ne sont pas atteignables au clavier, la recherche les donne tous. Dans une question, il porte seulement « territoire », pour ne pas donner la réponse.
 
 ## Design system
 
@@ -390,7 +390,7 @@ Le fichier `theme.css` des maquettes est la source unique du style. Il se copie 
 - Aucune couleur, taille de texte, arrondi ou ombre écrit à la main dans un composant : uniquement les variables et les classes du thème.
 - **Accent** : rose (`--accent` #FF5D8F) pour l’Entraînement et le reste de l’app, jaune (#FFD166) pour le Quizz via la classe `theme-quizz`. Les composants sont les mêmes dans les deux cas.
 - **Fond et cartes** : fond de page `--bg` (#F5F4FA), cartes blanches sans bordure ni ombre. Les éléments de formulaire posés sur une carte prennent la teinte `--field`.
-- **Ombres** : réservées aux boutons (principaux, secondaires, icônes, raccourcis). Jamais sur un élément de formulaire. Exceptions : la carte et les tuiles de l’accueil, les tuiles du sélecteur de l’Explorer, et l’ombre de profondeur des popups, tiroirs et messages.
+- **Ombres** : réservées aux boutons (principaux, secondaires, icônes, raccourcis). Jamais sur un élément de formulaire. Exceptions : la carte du titre de l’accueil, les tuiles du sélecteur de l’Explorer, et l’ombre de profondeur des popups, tiroirs et messages.
 - **Danger** : `--danger` est le rouge des erreurs (#FF5470), identique sur les textes et les boutons. L’icône d’une popup de confirmation garde le rose habituel.
 - **Couleurs fonctionnelles** : bleu info pour une réponse déjà donnée ; vert et rouge réservés à la correction ; turquoise, jaune, rose et gris pour les statuts ; bleu océan pour l’outre-mer.
 - **Choix exclusif** : sélecteur segmenté jusqu’à 3 options (option active en blanc), liste de radios au-delà. Cases et radios non cochées : fond blanc, contour gris ; cochées : couleur d’accent avec ✓.

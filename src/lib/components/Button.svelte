@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
-	type Variante = 'primary' | 'secondary' | 'dark' | 'danger' | 'link' | 'training' | 'quizz';
+	type Variante = 'primary' | 'secondary' | 'dark' | 'danger' | 'link' | 'training' | 'quizz' | 'explorer';
 	let {
 		variante = 'primary',
 		href,

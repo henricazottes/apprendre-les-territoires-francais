@@ -6,7 +6,7 @@
 	import '@fontsource/nunito/latin-900.css';
 	import '#lib/theme.css';
 	import '#lib/app.css';
-	import { onMount } from 'svelte';
+	import { onMount, type Component } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { pwaInfo } from 'virtual:pwa-info';
@@ -42,6 +42,20 @@
 	});
 
 	const pret = $derived(etat.pret && (etat.profil.onboardingTermine || libre(page.url.pathname)));
+
+	/*
+	 * L'accueil et l'Explorer partagent une carte, longue à préparer. Elle est créée à la première
+	 * visite puis gardée ici, masquée sur les autres pages : au retour, elle est déjà là.
+	 * Chargée à part, pour ne pas alourdir les pages qui n'en ont pas besoin (lien de quizz).
+	 */
+	const surCarte = $derived(page.route.id === '/' || page.route.id === '/explorer');
+	let Explorateur = $state<Component<{ accueil?: boolean; visible?: boolean }>>();
+	// masqué, l'écran garde son dernier état (accueil ou Explorer) : rien ne se remonte au retour
+	let derniere = '/';
+	const routeCarte = $derived(surCarte ? (derniere = page.route.id ?? '/') : derniere);
+	$effect(() => {
+		if (pret && surCarte && !Explorateur) void import('#lib/components/Explorateur.svelte').then((m) => (Explorateur = m.default));
+	});
 </script>
 
 <svelte:head>
@@ -50,6 +64,7 @@
 
 <div class={['racine', { 'theme-quizz': quizz }]}>
 	{#if pret}
+		{#if Explorateur}<Explorateur accueil={routeCarte === '/'} visible={surCarte} />{/if}
 		{@render children()}
 	{:else}
 		<Splash />

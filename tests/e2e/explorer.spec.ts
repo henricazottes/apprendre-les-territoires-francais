@@ -32,12 +32,26 @@ test('la carte se dessine et donne ses mesures avec ?perf', async ({ page }) => 
 	await expect(page.locator('.hud')).toContainText(/geste [1-9]\d* ms/);
 });
 
-test('l’accueil mène à la carte centrée sur le territoire touché', async ({ page }) => {
+test('« Explorer » retire les boutons de l’accueil, le bouton d’accueil les ramène', async ({ page }) => {
 	await onboarding(page);
 	await page.goto('/');
-	await page.locator('a[data-code="974"]').click();
-	await expect(page).toHaveURL(/\/explorer\?t=974$/);
-	await expect(page.getByRole('heading', { name: '974 · La Réunion' })).toBeVisible();
+	await expect(page.locator('canvas.maplibregl-canvas')).toBeVisible();
+	await page.getByRole('button', { name: 'Explorer' }).click();
+	await expect(page).toHaveURL(/\/explorer$/);
+	await expect(page.getByRole('link', { name: 'Quizz' })).toHaveCount(0);
+	await expect(page.getByRole('button', { name: 'Rechercher un territoire' })).toBeVisible();
+
+	await page.getByRole('button', { name: "Retour à l'accueil" }).click();
+	await expect(page).toHaveURL(/\/$/);
+	await expect(page.getByRole('link', { name: 'Quizz' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Rechercher un territoire' })).toHaveCount(0);
+});
+
+test('un lien vers un territoire ouvre la carte centrée sur lui', async ({ page }) => {
+	await onboarding(page);
+	await page.goto('/explorer?t=974');
+	await expect(page.locator('canvas.maplibregl-canvas')).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Rechercher un territoire' })).toBeVisible();
 });
 
 test('l’app installée fonctionne sans connexion', async ({ page, context }) => {

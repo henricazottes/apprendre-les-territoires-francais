@@ -195,6 +195,7 @@
 .btn-dark { background: var(--ink); color: var(--white); box-shadow: var(--shadow-btn-accent); }
 .btn-training { background: var(--training); color: var(--white); box-shadow: var(--shadow-btn-accent); }
 .btn-quizz { background: var(--quizz); color: var(--ink); box-shadow: var(--shadow-btn-accent); }
+.btn-explorer { background: var(--ocean); color: var(--white); box-shadow: var(--shadow-btn-accent); }
 .btn-danger { background: var(--danger); color: var(--white); box-shadow: var(--shadow-btn-accent); }
 .btn-link {        /* lien texte sous un bouton */
   background: none;

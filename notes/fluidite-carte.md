@@ -62,7 +62,8 @@ sur le S10e avant toute réécriture.
 n'utilise plus que la carte MapLibre. `/explorer?perf` affiche l'encadré de mesures, `&dpr=2`
 dessine avec moins de pixels. `MapView` (SVG) reste pour toutes les autres cartes, dont celle des
 questions « Où est-il ? » ; ce qui ne servait qu'à Explorer en a été retiré (étiquettes, repères,
-mesures). `docs/specification.md` dit encore « pas de WebGL » : elle n'a pas été modifiée.
+mesures). L'accueil utilise la même carte, en fond : elle y défile seule (`defile`), et l'écran est
+gardé en mémoire par `+layout.svelte` (42 Mo environ sur ordinateur) pour réapparaître aussitôt.
 
 - Code : `src/lib/components/MapGL.svelte` et `src/lib/data/geojson.ts` (tracés en GeoJSON).
 - Projection : le repère des tracés est posé tel quel dans le carré Mercator, la carte est donc
