@@ -85,3 +85,30 @@ test('une question sans réponse demande confirmation, une erreur s’affiche en
 	await expect(page.getByText('Vous avez choisi').first()).toBeVisible();
 	await cliche(page, '4b-ter-correction-fausse');
 });
+
+test('en passant à la question suivante, sa correction ne s’affiche à aucun moment', async ({ page }) => {
+	await onboarding(page);
+	await page.goto('/entrainement/parametres');
+	await reglerParametres(page);
+	await page.goto('/entrainement');
+	await page.getByRole('radio', { name: /Bretagne/ }).click();
+	await page.getByRole('button', { name: 'Commencer' }).click();
+	await repondre(page);
+	const suivant = page.getByRole('button', { name: 'Suivant' });
+	await expect(suivant).toBeEnabled({ timeout: 10_000 });
+	const avant = (await page.locator('.indice .valeur').innerText()).trim();
+
+	// chaque état du DOM est relevé : l'indice de la question suivante ne doit jamais côtoyer une correction
+	await page.evaluate((indiceAvant) => {
+		const releve = { fuite: false };
+		(window as unknown as { releve: typeof releve }).releve = releve;
+		new MutationObserver(() => {
+			const indice = document.querySelector('.indice .valeur')?.textContent?.trim();
+			if (indice && indice !== indiceAvant && document.querySelector('.carte-reponse.juste, .carte-reponse.faux')) releve.fuite = true;
+		}).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true });
+	}, avant);
+	await suivant.click();
+	await expect(page.locator('.carte-reponse.active').first()).toBeVisible();
+	await expect(page.locator('.indice .valeur')).not.toHaveText(avant);
+	expect(await page.evaluate(() => (window as unknown as { releve: { fuite: boolean } }).releve.fuite)).toBe(false);
+});

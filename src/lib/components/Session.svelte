@@ -152,9 +152,12 @@
 		occupe = true;
 		try {
 			if (!dernier) {
-				await ecranSuivant(session);
+				// la position change tout de suite, l'enregistrement suit : l'écran est remis à zéro dans le
+				// même instant, sinon la correction s'afficherait un court moment sur la question suivante
+				const enregistree = ecranSuivant(session);
 				preparer();
 				window.scrollTo({ top: 0 });
+				await enregistree;
 				return;
 			}
 			chargement = true;
