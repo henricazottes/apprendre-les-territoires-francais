@@ -50,6 +50,11 @@ export const OUTRE_MER: string[] = region('OM').territoires;
 export const HEXAGONE: string[] = CODES.filter((c) => !OUTRE_MER.includes(c));
 export const estOutreMer = (code: string) => territoire(code).region === 'OM';
 export const PETITE_COURONNE = ['75', '92', '93', '94'];
+/**
+ * Les 13 régions puis l'outre-mer, avec leurs territoires. Cet ordre fixe le masque des régions
+ * dans les liens de quizz : ne jamais le changer.
+ */
+export const REGIONS_LIEN: string[][] = REGIONS.map((r) => r.territoires);
 
 /** Couleur d'un territoire sur les cartes par région (les collectivités d'outre-mer ont la leur). */
 const DROM = new Set(['971', '972', '973', '974', '976']);

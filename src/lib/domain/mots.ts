@@ -1,9 +1,8 @@
 /**
- * Mots des liens de quizz : la graine du tirage s'écrit « nom-adjectif » (renard-malicieux).
+ * Mots des liens de quizz de la version 2 : la graine s'y écrivait « nom-adjectif »
+ * (renard-malicieux). Les liens d'aujourd'hui n'en ont plus, mais ceux-là se lisent toujours.
  *
- * Les listes sont figées : un mot retiré ou déplacé changerait les questions des liens déjà
- * partagés. On peut seulement en ajouter une nouvelle version (voir quiz.ts).
- * Minuscules sans accent ni trait d'union ; noms et adjectifs au masculin, pour qu'ils s'accordent.
+ * Les listes sont figées : un mot retiré ou déplacé changerait les questions des liens déjà partagés.
  */
 export const NOMS = [
 	'renard', 'castor', 'heron', 'hibou', 'lynx', 'loup', 'ours', 'cerf',

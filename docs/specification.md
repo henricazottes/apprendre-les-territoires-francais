@@ -347,8 +347,21 @@ Il n’y a pas de serveur : le lien contient tout ce qu’il faut pour rejouer e
 https://apprendre-les-territoires-francais.hcaz.fr/q/<code>?de=<prénom>
 ```
 
-- `<code>` s’écrit `<nom>-<adjectif>-<reste>`, par exemple `renard-malicieux-AgAAA…`. Les deux mots sont la graine du tirage (64 noms × 64 adjectifs, listes figées de `src/lib/domain/mots.ts`). `<reste>` encode en base64url, sur 24 caractères : une version de format (1 octet), les territoires choisis (masque de 107 bits), l’indice de départ, les réponses attendues, le mode de réponse et le nombre de questions.
-- Les liens de la version 1 (tout en base64url, graine de 32 bits comprise) se lisent toujours.
+- `<code>` est une chaîne de chiffres hexadécimaux (0-9, a-f), par exemple `39f2c41d71c00a`. De gauche à droite :
+
+  | Chiffres | Contenu | Valeurs |
+  | --- | --- | --- |
+  | 1 | Version du format | `3` |
+  | 8 | Graine du tirage | 32 bits, au hasard |
+  | 1 | Forme de la sélection | 0 tous les territoires, 1 tout l’Hexagone (Corse comprise), 2 tout l’outre-mer, 3 des régions entières, 4 à la carte |
+  | 0, 4 ou 27 | Territoires | Rien pour les formes 0 à 2. Forme 3 : 4 chiffres, un bit par région, la première à gauche, dans l’ordre ARA, BFC, BRE, CVL, COR, GES, HDF, IDF, NOR, NAQ, OCC, PDL, PAC, puis l’outre-mer (les deux derniers bits à 0). Forme 4 : 27 chiffres, un bit par territoire dans l’ordre canonique des 107 codes (01, 02… 95, puis l’outre-mer), le premier à gauche (le dernier bit à 0) |
+  | 1 | Indice de départ et mode de réponse | indice × 3 + mode, de `0` à `e`. Indice : 0 numéro, 1 nom, 2 préfecture, 3 lieu, 4 aléatoire. Mode : 0 auto, 1 QCM, 2 saisie libre. `1` = numéro en QCM, `c` = aléatoire en auto |
+  | 1 | Réponses attendues | 0 pour « toutes les autres » ; sinon la somme de 1 (numéro), 2 (nom), 4 (préfecture), 8 (lieu) |
+  | 2 | Nombre de questions | `01` à `ff` |
+
+- Le lien écrit toujours la forme la plus courte qui dit exactement la sélection : 14 chiffres (tous, Hexagone, outre-mer), 18 (régions entières) ou 41 (à la carte). Exemples : `39f2c41d7` `1` `c00a` (tout l’Hexagone, indice aléatoire, auto, toutes les réponses, 10 questions) ; `39f2c41d7` `3` `2004` `100a` (Bretagne et outre-mer, indice numéro, QCM).
+
+- Les anciens liens se lisent toujours : version 1 (tout en base64url) et version 2 (la graine en deux mots, `renard-malicieux`, puis le reste en base64url ; listes figées de `src/lib/domain/mots.ts`).
 - `de` porte le prénom de la personne qui partage. Il est facultatif : sans lui, l’écran 9b affiche « On vous défie ! ».
 - Le tirage des questions est déterministe : un générateur pseudo-aléatoire initialisé avec la graine (mulberry32) choisit territoires, indices et leurres. Toute évolution de l’algorithme incrémente la version de format, et l’app garde le code des anciennes versions.
 - Un code illisible, d’une version inconnue ou sans territoire mène à l’écran 9d.
@@ -492,7 +505,7 @@ Hors périmètre de cette version :
 
 Choix faits dans ce document et validés par Henri le 19 décembre 2026 :
 
-- **Longueur du lien de quizz.** Le code des maquettes (`7F3K9A`) est illustratif : sans serveur, le lien doit contenir la sélection et la graine, soit environ 28 caractères.
+- **Longueur du lien de quizz.** Le code des maquettes (`7F3K9A`) est illustratif : sans serveur, le lien doit contenir la sélection, les paramètres et la graine, soit 14 à 41 chiffres hexadécimaux selon la sélection.
 - **Liste « Chef-lieu ».** Cinq territoires ici. La note des maquettes y ajoute Saint-Pierre-et-Miquelon, qui a pourtant une préfecture à Saint-Pierre.
 - **Mode Auto.** Passage du QCM à la saisie libre après 2 bonnes réponses d’affilée.
 - **Erreur en cours d’apprentissage.** Elle remet la série à zéro.

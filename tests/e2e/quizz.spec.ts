@@ -16,7 +16,8 @@ test('un quizz créé se joue, se partage par lien et donne les mêmes questions
 	// le lien n'est plus affiché : « Partager » le confie au téléphone (ou le copie, sur ordinateur)
 	await expect(page.getByRole('button', { name: 'Partager' })).toBeVisible();
 	const lien = (await page.locator('.modal .boutons').getAttribute('data-lien'))!;
-	expect(lien).toMatch(/\/q\/[a-z]+-[a-z]+-[\w-]+\?de=H%C3%A9lo%C3%AFse$/);
+	// tout l'outre-mer : forme 2, puis indice numéro en QCM (1), toutes les réponses (0)
+	expect(lien).toMatch(/\/q\/3[0-9a-f]{8}210[0-9a-f]{2}\?de=H%C3%A9lo%C3%AFse$/);
 
 	await page.getByRole('button', { name: 'Démarrer' }).click();
 	await cliche(page, '7a-quizz-question');

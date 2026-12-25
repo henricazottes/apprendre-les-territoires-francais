@@ -8,7 +8,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import IconButton from '#lib/components/IconButton.svelte';
 	import ScoreRing from '#lib/components/ScoreRing.svelte';
-	import { CODES } from '#lib/data/index.ts';
+	import { CODES, REGIONS_LIEN } from '#lib/data/index.ts';
 	import { db } from '#lib/db/schema.ts';
 	import { decoder, lienDePartage } from '#lib/domain/quiz.ts';
 	import type { SessionTerminee } from '#lib/domain/types.ts';
@@ -24,7 +24,7 @@
 		else s = trouvee;
 	});
 
-	const q = $derived(s?.quizz ? decoder(s.quizz.code, CODES) : null);
+	const q = $derived(s?.quizz ? decoder(s.quizz.code, CODES, REGIONS_LIEN) : null);
 	const part = $derived(s && s.total ? s.score / s.total : 0);
 	const titre = $derived(part >= 0.8 ? 'Bravo !' : part >= 0.5 ? 'Bien joué !' : 'On continue !');
 	const connu = $derived(etat.profil.onboardingTermine);

@@ -5,13 +5,13 @@
 	import Decor from '#lib/components/Decor.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import MapView from '#lib/components/MapView.svelte';
-	import { CODES, TRACES, estOutreMer, territoire, unionBBox } from '#lib/data/index.ts';
+	import { CODES, REGIONS_LIEN, TRACES, estOutreMer, territoire, unionBBox } from '#lib/data/index.ts';
 	import { demarrerQuizz } from '#lib/db/partie.ts';
 	import { decoder, dureeEstimee } from '#lib/domain/quiz.ts';
 	import { pastilleIndice, pluriel, resumeTerritoires } from '#lib/resume.ts';
 
 	const code = $derived(page.params.code ?? '');
-	const q = $derived(decoder(code, CODES));
+	const q = $derived(decoder(code, CODES, REGIONS_LIEN));
 	const de = $derived((page.url.searchParams.get('de') ?? '').trim().slice(0, 30) || null);
 	const hexagone = $derived(q ? q.territoires.filter((c) => !estOutreMer(c)) : []);
 	const outreMer = $derived(q ? q.territoires.filter(estOutreMer) : []);

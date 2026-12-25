@@ -7,7 +7,7 @@
 	import IconButton from '#lib/components/IconButton.svelte';
 	import Modal from '#lib/components/Modal.svelte';
 	import SelectionTerritoires from '#lib/components/SelectionTerritoires.svelte';
-	import { CODES } from '#lib/data/index.ts';
+	import { CODES, REGIONS_LIEN } from '#lib/data/index.ts';
 	import { demarrerQuizz } from '#lib/db/partie.ts';
 	import { maxQuestions, parametresValides } from '#lib/domain/questions.ts';
 	import { decoder, encoder, lienDePartage, nouvelleGraine } from '#lib/domain/quiz.ts';
@@ -25,7 +25,7 @@
 		const p = $state.snapshot(etat.reglages.quizz) as Parametres;
 		// pas plus de questions que ce que la sélection permet
 		const params = { ...p, nbQuestions: Math.max(1, Math.min(p.nbQuestions, maxQuestions(selection.length, p))) };
-		const code = encoder({ territoires: [...selection], params, graine: nouvelleGraine() }, CODES);
+		const code = encoder({ territoires: [...selection], params, graine: nouvelleGraine() }, CODES, REGIONS_LIEN);
 		cree = { code, params, nb: selection.length };
 	}
 	onMount(() => {
@@ -40,7 +40,7 @@
 
 	async function demarrer() {
 		if (!cree || occupe) return;
-		const q = decoder(cree.code, CODES);
+		const q = decoder(cree.code, CODES, REGIONS_LIEN);
 		if (!q) return;
 		occupe = true;
 		await demarrerQuizz(q, cree.code, null, false);
