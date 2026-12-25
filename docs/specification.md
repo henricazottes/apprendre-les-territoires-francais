@@ -34,7 +34,7 @@ L’app est un site statique : tout le code tourne dans le navigateur, et le seu
 | Hors ligne | `vite-plugin-pwa` (Workbox) | Précache de tous les fichiers, manifeste, mise à jour |
 | Données utilisateur | IndexedDB via Dexie | Plus `navigator.storage.persist()` au premier lancement |
 | Répétition espacée | `ts-fsrs` | Une carte FSRS par caractéristique apprise |
-| Cartes | SVG générés au build pour les cartes de l’app ; MapLibre GL JS (WebGL) pour la carte de l’accueil et de l’Explorer | Le SVG ne tenait pas la fluidité sur téléphone pour une carte du monde (voir `notes/fluidite-carte.md`). Pas de tuiles à télécharger : tout reste hors ligne |
+| Cartes | SVG générés au build pour les cartes de l’app ; MapLibre GL JS (WebGL) pour la carte de l’accueil et de l’Explorer | Le SVG ne tenait pas la fluidité sur téléphone pour une carte du monde (voir `notes/closed/fluidite-carte.md`). Pas de tuiles à télécharger : tout reste hors ligne |
 | Recherche et saisie | Fonction maison | Normalisation + distance de Levenshtein |
 | Partage | Paramètres du quizz dans l’URL + Web Share API | Repli : copie du lien dans le presse-papiers |
 | Tests | Vitest (logique) + Playwright (parcours) |  |

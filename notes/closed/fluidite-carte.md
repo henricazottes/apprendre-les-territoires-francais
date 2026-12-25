@@ -1,6 +1,38 @@
-# Fluidité de la carte interactive : état et pistes
+# Fluidité de la carte interactive
 
-Note de reprise, écrite le 20 décembre 2026. Sujet ouvert : la carte d'Explorer (et la carte
+**Sujet clos le 25 décembre 2026.** La carte d'Explorer saccadait sur téléphone (Samsung S10e,
+Chrome). Elle est maintenant dessinée par MapLibre GL JS et reste fluide sur cet appareil.
+
+## Solution retenue
+
+- **Le diagnostic.** Le blocage venait du passage du SVG en pixels par le navigateur, à chaque
+  redessin et quelle que soit la quantité de détail : alléger les tracés ne suffisait pas.
+- **Le remède.** La carte de l'accueil et d'Explorer est dessinée en WebGL par MapLibre GL JS
+  (`src/lib/components/MapGL.svelte`). La carte graphique redessine les tracés à chaque image :
+  plus d'étape « redessin net », donc plus de blocage. Les autres cartes de l'app, petites ou peu
+  manipulées, restent en SVG (`MapView.svelte`).
+- **Sans serveur ni téléchargement.** Les contours sont donnés à MapLibre en GeoJSON
+  (`src/lib/data/geojson.ts`), dans le repère des tracés posé tel quel dans le carré Mercator.
+  Les étiquettes sont des images dessinées avec la police de l'app. Tout marche hors ligne.
+- **Deux niveaux de détail.** Explorer charge des tracés fins de l'Hexagone
+  (`traces-fines.json`, contours de l'IGN) ; les cartes SVG gardent des tracés légers.
+- **Une seule carte pour l'accueil et Explorer**, gardée en mémoire par `+layout.svelte`
+  (42 Mo environ) : elle réapparaît aussitôt au retour d'une autre page.
+- **Ce qui n'a pas changé.** La carte des questions « Où est-il ? » est toujours en SVG. Elle
+  faisait partie du sujet au départ et n'a pas été remesurée sur le téléphone (voir `notes/todo.md`).
+- **Le prix.** 416 Ko de plus à télécharger (compressés), et les territoires de cette carte ne
+  sont plus atteignables au clavier ni par un lecteur d'écran (la recherche les donne tous).
+
+Réglages utiles si le sujet revient : la part de détail des tracés fins (`alleger('30%')` dans
+`scripts/build-maps.ts`, puis `npm run maps`), `/explorer?perf` pour les mesures à l'écran et
+`&dpr=2` pour dessiner avec moins de pixels.
+
+La suite est l'historique : l'état du 20 décembre, les mesures, les pistes étudiées et le détail
+de l'adoption.
+
+---
+
+Note de reprise, écrite le 20 décembre 2026. Sujet alors ouvert : la carte d'Explorer (et la carte
 des questions « Où est-il ? ») saccade sur téléphone. Appareil de test : Samsung S10e, Chrome.
 
 ## Où on en est
@@ -104,12 +136,3 @@ Flou en gros plan, et beaucoup de fichiers à stocker hors ligne. Peu adapté.
 - Ne redessiner en cours de geste que lorsque le doigt marque une pause.
 - En vue monde, ne pas dessiner les 107 départements (quelques pixels chacun), seulement les régions.
 - Mettre le fond (monde, voisins) dans une couche séparée des territoires.
-
-## Autres points en suspens
-
-- `env(safe-area-inset-bottom)` vaut environ 60 px sur le S10e (Chrome y compte la barre de
-  navigation Android). L'onglet « Territoires » d'Explorer a été corrigé ; six autres fichiers
-  utilisent encore cette valeur comme marge basse (feuilles, boutons du bas, tiroir ouvert).
-- L'onboarding se termine maintenant sur l'écran principal, et le premier lancement garde
-  l'écran d'accueil avec un bouton « Démarrer » : deux écarts voulus par rapport à
-  `docs/specification.md`, qui n'a pas été modifiée.

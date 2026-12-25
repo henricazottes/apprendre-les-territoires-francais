@@ -1,6 +1,6 @@
 <script lang="ts">
 	/**
-	 * La carte d'Explorer, dessinée par MapLibre GL JS (WebGL), voir notes/fluidite-carte.md.
+	 * La carte d'Explorer, dessinée par MapLibre GL JS (WebGL), voir notes/closed/fluidite-carte.md.
 	 * La carte graphique redessine les tracés à chaque image : le geste reste fluide sur téléphone,
 	 * ce que le SVG de MapView (les autres cartes de l'app) ne tenait pas sur une carte du monde.
 	 *

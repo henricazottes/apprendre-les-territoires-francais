@@ -1,5 +1,5 @@
 /**
- * Les tracés de la carte en GeoJSON, pour l'essai MapLibre (notes/fluidite-carte.md).
+ * Les tracés de la carte en GeoJSON, pour la carte MapLibre (notes/closed/fluidite-carte.md).
  *
  * MapLibre impose Web Mercator. Le repère de nos tracés est déjà un Mercator à 1 % près
  * (les deux axes n'ont pas tout à fait la même échelle) : plutôt que de revenir aux vraies
