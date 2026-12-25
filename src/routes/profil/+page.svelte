@@ -4,7 +4,6 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import IconButton from '#lib/components/IconButton.svelte';
 	import MapView from '#lib/components/MapView.svelte';
-	import PrenomModal from '#lib/components/PrenomModal.svelte';
 	import TerritoryTile from '#lib/components/TerritoryTile.svelte';
 	import { HEXAGONE, OUTRE_MER, PETITE_COURONNE, REGIONS, unionBBox } from '#lib/data/index.ts';
 	import { lireCaracs } from '#lib/db/partie.ts';
@@ -16,7 +15,6 @@
 	let caracs = $state<Caracs>(new Map());
 	let jours = $state<Set<string>>(new Set());
 	let aJoue = $state(false);
-	let edition = $state(false);
 	let pret = $state(false);
 
 	const cleJour = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
@@ -85,9 +83,7 @@
 
 	<div class="identite">
 		<div class="avatar">{(etat.profil.prenom.trim()[0] ?? '?').toUpperCase()}</div>
-		<div class="textes">
-			<div class="nom"><h2>{etat.profil.prenom}</h2><button type="button" class="crayon" aria-label="Modifier le nom" onclick={() => (edition = true)}><Icon nom="crayon" taille={18} /></button></div>
-		</div>
+		<h2>{etat.profil.prenom}</h2>
 	</div>
 
 	<section class="card compteur">
@@ -163,18 +159,14 @@
 	</section>
 </div>
 
-{#if edition}<PrenomModal onfermer={() => (edition = false)} />{/if}
 
 <style>
 	.profil { padding-bottom: 24px; gap: var(--sp-4); }
 	.profil > :global(*:not(header)) { margin-left: var(--page-x); margin-right: var(--page-x); }
 	.profil :global(.droite) { margin-left: auto; }
-	.identite { display: flex; align-items: center; gap: var(--sp-4); }
+	.identite { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); text-align: center; }
 	.avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--yellow); display: flex; align-items: center; justify-content: center; font-size: var(--fs-xxl); font-weight: 900; flex: none; }
-	.textes { flex: 1; min-width: 0; }
-	.nom { display: flex; align-items: center; gap: var(--sp-2); }
-	.nom h2 { font-size: var(--fs-xl); font-weight: 900; overflow-wrap: anywhere; }
-	.crayon { width: 44px; height: 44px; margin: -6px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+	.identite h2 { font-size: var(--fs-xl); font-weight: 900; overflow-wrap: anywhere; }
 
 	.compteur { padding: 14px 14px 12px; }
 	.niveau { text-align: center; font-size: var(--fs-xxl); font-weight: 900; line-height: 1.15; }

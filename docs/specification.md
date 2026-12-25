@@ -294,7 +294,7 @@ Après l’onboarding, l’utilisateur arrive sur le choix de sa première régi
 
 | Code | Écran | Contenu et règles |
 | --- | --- | --- |
-| 6 | Profil | Avatar et prénom ; carte du niveau : son nom en grand (« Niveau 1 · Promeneur »), un palier tous les 10, puis « 19 / 107 territoires appris » ; « Ma carte » (Hexagone puis Outre-mer) colorée par statut, avec légende et régions complètes entourées de turquoise avec une coche ; « Progression » : calendrier du mois avec flèches |
+| 6 | Profil | Avatar centré, prénom en dessous (il se modifie dans les réglages) ; carte du niveau : son nom en grand (« Niveau 1 · Promeneur »), un palier tous les 10, puis « 19 / 107 territoires appris » ; « Ma carte » (Hexagone puis Outre-mer) colorée par statut, avec légende et régions complètes entourées de turquoise avec une coche ; « Progression » : calendrier du mois avec flèches |
 | 6 bis | Profil vide | 0 / 107, Débutant, carte grise, message à la place du calendrier |
 | 6 ter | Outre-mer complet | Pastille turquoise avec coche à droite du titre « Outre-mer » |
 | 6c | Réglages | Prénom ; Sons ; Vibrations ; Exporter ; Importer ; À propos (mise à jour, crédits) ; Réinitialiser la progression, en rouge danger |
