@@ -4,7 +4,7 @@
 	 * Les réponses d'un territoire se donnent l'une après l'autre ; « Valider » les note toutes.
 	 */
 	import { tick } from 'svelte';
-	import { HEXAGONE, TRACES, deTerritoire, estOutreMer, libelleType, territoire, unionBBox, valeur } from '#lib/data/index.ts';
+	import { HEXAGONE, PETITE_COURONNE, TRACES, deTerritoire, estOutreMer, libelleType, territoire, unionBBox, valeur, type BBox } from '#lib/data/index.ts';
 	import { ecranSuivant, terminer, validerEcran } from '#lib/db/partie.ts';
 	import { db } from '#lib/db/schema.ts';
 	import { totalPoints, rangQuestion } from '#lib/domain/session.ts';
@@ -13,6 +13,7 @@
 	import { retour } from '#lib/retour.ts';
 	import Button from './Button.svelte';
 	import IconButton from './IconButton.svelte';
+	import MapGL from './MapGL.svelte';
 	import MapView from './MapView.svelte';
 	import Modal from './Modal.svelte';
 	import Ronde from './Ronde.svelte';
@@ -37,12 +38,13 @@
 	let notes = $state<ReponseDonnee[] | null>(null);
 	let reveles = $state(0);
 	let popup = $state<'quitter' | 'sansReponse' | null>(null);
-	let pleinEcran = $state(false);
+	/** Carte en grand : celle de la réponse à placer, ou celle de l'indice (où se trouve le territoire) */
+	let pleinEcran = $state<'reponse' | 'indice' | null>(null);
 	let chargement = $state(false);
 	let occupe = $state(false);
 	let statut = $state<Caracteristique | undefined>(undefined);
-	let carte = $state<MapView>();
-	let grande = $state<MapView>();
+	let carte = $state<MapGL>();
+	let grande = $state<MapGL>();
 	let champ = $state<HTMLInputElement>();
 
 	// Mise en place d'un écran (et reprise d'un écran déjà validé avant fermeture)
@@ -105,12 +107,14 @@
 		if (d?.mode !== 'saisie') return;
 		saisies[actif] = brouillon.trim() ? brouillon.trim() : null;
 	}
+	/** Touche « OK » du clavier : la réponse est retenue et la question suivante s'ouvre */
 	function validerSaisie() {
 		retenirBrouillon();
-		if (saisies[actif] !== null) {
-			champ?.blur();
-			suivante();
-		}
+		if (saisies[actif] === null) return;
+		const avant = actif;
+		suivante();
+		// plus rien à saisir (ou la suivante n'est pas une saisie) : le clavier se range
+		if (actif === avant || ecran.demandes[actif].mode !== 'saisie') champ?.blur();
 	}
 
 	async function valider(force = false) {
@@ -121,7 +125,7 @@
 			return;
 		}
 		popup = null;
-		pleinEcran = false;
+		pleinEcran = null;
 		occupe = true;
 		try {
 			const resultat = await validerEcran(session, $state.snapshot(saisies));
@@ -166,8 +170,18 @@
 	const enJeuOM = $derived(session.enJeu.filter(estOutreMer));
 	const cadreJeu = $derived(enJeuHexagone.length ? unionBBox(enJeuHexagone) : undefined);
 
-	const couleurQuestion = (i: number) => (code: string) => (saisies[i] === code ? 'var(--accent)' : 'var(--map-land)');
-	const couleurCorrection = (n: ReponseDonnee) => (code: string) => (code === ecran.code ? 'var(--ok)' : !n.juste && n.valeur === code ? 'var(--ko)' : 'var(--map-land)');
+	// Les territoires en jeu sont gris ; le reste de la France est blanc, avec ses limites de département
+	const fondCarte = (code: string) => (enJeuHexagone.includes(code) ? 'var(--map-land)' : 'var(--map-land-out)');
+	const couleurQuestion = (i: number) => (code: string) => (saisies[i] === code ? 'var(--accent)' : fondCarte(code));
+	const couleurCorrection = (n: ReponseDonnee) => (code: string) => (code === ecran.code ? 'var(--ok)' : !n.juste && n.valeur === code ? 'var(--ko)' : fondCarte(code));
+	const couleurIndice = (code: string) => (code === ecran.code ? 'var(--accent)' : estOutreMer(code) ? 'var(--ocean)' : 'var(--map-land)');
+	const SANS_ETIQUETTE = { numero: false, nom: false, chefLieu: false };
+	/** Le territoire de l'indice et ses alentours */
+	const cadreIndice = $derived.by((): BBox => {
+		const [x0, y0, x1, y1] = unionBBox(PETITE_COURONNE.includes(ecran.code) ? PETITE_COURONNE : [ecran.code]);
+		const mx = x1 - x0, my = y1 - y0;
+		return [x0 - mx, y0 - my, x1 + mx, y1 + my];
+	});
 	const bandeauOM = (n: ReponseDonnee, code: string) => (code === ecran.code ? 'ok' : !n.juste && n.valeur === code ? 'ko' : 'neutre');
 </script>
 
@@ -177,17 +191,16 @@
 
 {#snippet zoneCarte(i: number, n: ReponseDonnee | null, hauteur: string)}
 	{#if enJeuHexagone.length}
-		<div class="cadre-carte" style:height={hauteur}>
-			<MapView
+		<div class="cadre-carte" style:height={hauteur} data-choisi={n ? undefined : (saisies[i] ?? '')}>
+			<MapGL
 				bind:this={carte}
-				codes={HEXAGONE}
-				enJeu={enJeuHexagone}
+				anonyme
+				calques={SANS_ETIQUETTE}
 				cadre={cadreJeu}
 				marge={0.1}
-				interactif
 				couleur={n ? couleurCorrection(n) : couleurQuestion(i)}
 				surlignes={!n && saisies[i] && !estOutreMer(saisies[i]!) ? [{ code: saisies[i]!, trait: 'var(--accent-strong)' }] : []}
-				cliquables={n ? null : 'tous'}
+				cliquables={n ? [] : enJeuHexagone}
 				tailleMin={24}
 				label={n ? 'Carte de correction : le bon territoire est en vert' : 'Carte sans information : touchez un territoire'}
 				onchoix={(code) => (saisies[i] = code)}
@@ -196,7 +209,7 @@
 				<IconButton taille="sm" label="Zoomer" onclick={() => carte?.zoomer(1.6)}>+</IconButton>
 				<IconButton taille="sm" label="Dézoomer" onclick={() => carte?.zoomer(1 / 1.6)}>−</IconButton>
 			</div>
-			<IconButton class="plein" taille="sm" icone="pleinEcran" label={n ? 'Plein écran' : 'Ouvrir la carte en plein écran'} onclick={() => (pleinEcran = true)} />
+			<IconButton class="plein" taille="sm" icone="pleinEcran" label={n ? 'Plein écran' : 'Ouvrir la carte en plein écran'} onclick={() => (pleinEcran = 'reponse')} />
 		</div>
 	{/if}
 	{#if enJeuOM.length}
@@ -237,6 +250,7 @@
 						<svg viewBox="{TRACES.territoires[ecran.code].bb[0]} {TRACES.territoires[ecran.code].bb[1]} {TRACES.territoires[ecran.code].bb[2] - TRACES.territoires[ecran.code].bb[0]} {TRACES.territoires[ecran.code].bb[3] - TRACES.territoires[ecran.code].bb[1]}"><path d={TRACES.territoires[ecran.code].d} /></svg>
 					</div>
 					<div class="position">
+						<IconButton class="agrandir" taille="sm" icone="pleinEcran" label="Agrandir la carte" onclick={() => (pleinEcran = 'indice')} />
 						{#if estOutreMer(ecran.code)}
 							<MapView fond codes={[ecran.code]} cadre={TRACES.monde} marge={0} couleur={() => 'var(--accent)'} cercles={[ecran.code]} label="Position du territoire sur le globe" />
 						{:else}
@@ -287,6 +301,12 @@
 								{/if}
 							</div>
 						{/if}
+					{:else if saisies[i] != null}
+						<!-- pas encore corrigée : elle garde l'aspect d'une réponse donnée -->
+						<div class="carte-reponse donnee">
+							{@render rond('?', 'info')}
+							<div class="texte"><div class="petit">{libelleType(d.type, ecran.code)}</div><div class="fort">{retenue(d, saisies[i]!)}</div></div>
+						</div>
 					{:else}
 						<div class="carte-reponse attente">{@render rond('?', 'gris')}<span class="moyen">{libelleType(d.type, ecran.code)}</span></div>
 					{/if}
@@ -295,8 +315,7 @@
 						{#if d.mode === 'saisie'}
 							<label class="entete" for="saisie">{@render rond('?', 'accent')}<span class="fort">{question(d.type)}</span></label>
 							<form class="saisie" onsubmit={(e) => { e.preventDefault(); validerSaisie(); }}>
-								<input id="saisie" class="input" bind:this={champ} bind:value={brouillon} inputmode={d.type === 'numero' ? 'numeric' : 'text'} autocomplete="off" autocorrect="off" autocapitalize={d.type === 'numero' ? 'characters' : 'words'} spellcheck="false" enterkeyhint="done" />
-								<Button type="submit" class="valider-saisie">Valider</Button>
+								<input id="saisie" class="input" bind:this={champ} bind:value={brouillon} inputmode={d.type === 'numero' ? 'numeric' : 'text'} autocomplete="off" autocorrect="off" autocapitalize={d.type === 'numero' ? 'characters' : 'words'} spellcheck="false" enterkeyhint={saisies.some((v, k) => v === null && k !== i) ? 'next' : 'done'} />
 							</form>
 							{#if d.type === 'numero'}
 								<div class="corse"><span class="hint">Corse :</span><button type="button" class="suggest" onclick={() => (brouillon = '2A')}>2A</button><button type="button" class="suggest" onclick={() => (brouillon = '2B')}>2B</button></div>
@@ -334,26 +353,49 @@
 		</div>
 	</div>
 
-	{#if pleinEcran}
+	{#if pleinEcran === 'indice'}
+		<div class="plein-ecran" role="dialog" aria-modal="true" aria-label="Carte en plein écran">
+			<MapGL
+				bind:this={grande}
+				anonyme
+				calques={SANS_ETIQUETTE}
+				cadre={cadreIndice}
+				marge={0.08}
+				retrait={{ haut: 80, bas: 90 }}
+				couleur={couleurIndice}
+				surlignes={[{ code: ecran.code, trait: 'var(--accent-strong)' }]}
+				cliquables={[]}
+				label="Carte en plein écran : le territoire à reconnaître est en couleur"
+			/>
+			<div class="rappel">
+				<IconButton icone="croix" label="Fermer la carte" onclick={() => (pleinEcran = null)} />
+				<div class="bulle"><span class="type">{libelleType('lieu', ecran.code)}</span><span>Quel est ce territoire ?</span></div>
+			</div>
+			<div class="zoom-grand">
+				<IconButton label="Zoomer" onclick={() => grande?.zoomer(1.6)}>+</IconButton>
+				<IconButton label="Dézoomer" onclick={() => grande?.zoomer(1 / 1.6)}>−</IconButton>
+			</div>
+			<div class="action"><Button onclick={() => (pleinEcran = null)}>Fermer</Button></div>
+		</div>
+	{:else if pleinEcran}
 		{const i = $derived(notes ? ecran.demandes.findIndex((d) => d.mode === 'carte') : actif)}
 		<div class="plein-ecran" role="dialog" aria-modal="true" aria-label="Carte en plein écran">
-			<MapView
+			<MapGL
 				bind:this={grande}
-				codes={HEXAGONE}
-				enJeu={enJeuHexagone}
+				anonyme
+				calques={SANS_ETIQUETTE}
 				cadre={cadreJeu}
 				marge={0.08}
 				retrait={{ haut: 80, bas: 90 }}
-				interactif
 				couleur={notes ? couleurCorrection(notes[i]) : couleurQuestion(i)}
 				surlignes={!notes && saisies[i] && !estOutreMer(saisies[i]!) ? [{ code: saisies[i]!, trait: 'var(--accent-strong)' }] : []}
-				cliquables={notes ? null : 'tous'}
+				cliquables={notes ? [] : enJeuHexagone}
 				tailleMin={24}
 				label="Carte en plein écran"
 				onchoix={(code) => (saisies[i] = code)}
 			/>
 			<div class="rappel">
-				<IconButton icone="croix" label="Fermer la carte" onclick={() => (pleinEcran = false)} />
+				<IconButton icone="croix" label="Fermer la carte" onclick={() => (pleinEcran = null)} />
 				<div class="bulle"><span class="type">{libelleType(ecran.indice, ecran.code)}</span>{#if ecran.indice !== 'lieu'}<strong>{valeur(ecran.code, ecran.indice)}</strong>{/if}<span>· Où est-il ?</span></div>
 			</div>
 			<div class="zoom-grand">
@@ -362,9 +404,9 @@
 			</div>
 			<div class="action">
 				{#if notes}
-					<Button onclick={() => (pleinEcran = false)}>Fermer</Button>
+					<Button onclick={() => (pleinEcran = null)}>Fermer</Button>
 				{:else}
-					<Button disabled={!saisies[i]} onclick={() => (pleinEcran = false)}>Choisir ce département</Button>
+					<Button disabled={!saisies[i]} onclick={() => (pleinEcran = null)}>Choisir ce département</Button>
 				{/if}
 			</div>
 		</div>
@@ -407,7 +449,8 @@
 	.forme { flex: 1; height: 150px; border-radius: var(--r-md); background: var(--surface); display: flex; align-items: center; justify-content: center; }
 	.forme svg { width: 130px; height: 130px; }
 	.forme path { fill: var(--accent); stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-	.position { flex: 1.2; height: 150px; border-radius: var(--r-md); overflow: hidden; background: var(--sea); }
+	.position { position: relative; flex: 1.2; height: 150px; border-radius: var(--r-md); overflow: hidden; background: var(--sea); }
+	.position :global(.agrandir) { position: absolute; right: 6px; bottom: 6px; z-index: 1; }
 
 	.reponses { display: flex; flex-direction: column; gap: var(--sp-2); }
 	.carte-reponse { display: flex; align-items: center; gap: var(--sp-2); border-radius: var(--r-md); padding: 10px 14px; border: 2px solid transparent; text-align: left; width: 100%; box-sizing: border-box; font-family: inherit; color: var(--ink); animation: apparition 0.25s ease-out; }
@@ -440,7 +483,6 @@
 	.explication { font-size: var(--fs-sm); font-weight: 700; margin-top: 10px; }
 	.saisie { display: flex; gap: var(--sp-2); }
 	.saisie .input { flex: 1; min-width: 0; }
-	.saisie :global(.valider-saisie) { width: 96px; flex: none; }
 	.corse { display: flex; align-items: center; gap: var(--sp-2); margin-top: 10px; }
 	.corse .hint { font-size: var(--fs-sm); }
 	.lignes { display: flex; flex-direction: column; gap: var(--sp-2); }

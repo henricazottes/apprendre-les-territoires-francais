@@ -10,7 +10,7 @@
 	import { lireCaracs } from '#lib/db/partie.ts';
 	import { db } from '#lib/db/schema.ts';
 	import { regionComplete, statutTerritoire, type Caracs } from '#lib/domain/learning.ts';
-	import { PALIERS, TOTAL, niveau, prochainPalier } from '#lib/domain/levels.ts';
+	import { PALIERS, TOTAL, niveau } from '#lib/domain/levels.ts';
 	import { etat } from '#lib/etat.svelte.ts';
 
 	let caracs = $state<Caracs>(new Map());
@@ -31,14 +31,12 @@
 
 	const appris = $derived(etat.profil.apprisUneFois.length);
 	const niv = $derived(niveau(appris));
-	const palier = $derived(prochainPalier(appris));
 	// Les paliers sont espacés régulièrement sur la jauge, y compris le dernier (100 → 107)
 	const position = (n: number) => {
 		const i = PALIERS.findLastIndex((p) => p <= n);
 		const suivant = PALIERS[i + 1];
 		return ((i + (suivant ? (n - PALIERS[i]) / (suivant - PALIERS[i]) : 0)) / (PALIERS.length - 1)) * 100;
 	};
-	const objectif = $derived(palier ? `${palier.reste === 1 ? "Plus qu'1 territoire" : `Plus que ${palier.reste} territoires`} avant ${palier.libelle}` : 'France complète !');
 
 	const COULEURS = { appris: 'var(--st-learned)', enCours: 'var(--st-progress)', oublie: 'var(--st-forgot)', nouveau: 'var(--st-new)' } as const;
 	const BANDEAUX = { appris: 'appris', enCours: 'enCours', oublie: 'oublie', nouveau: 'neutre' } as const;
@@ -89,13 +87,11 @@
 		<div class="avatar">{(etat.profil.prenom.trim()[0] ?? '?').toUpperCase()}</div>
 		<div class="textes">
 			<div class="nom"><h2>{etat.profil.prenom}</h2><button type="button" class="crayon" aria-label="Modifier le nom" onclick={() => (edition = true)}><Icon nom="crayon" taille={18} /></button></div>
-			<div class="niveau">{niv.libelle}</div>
 		</div>
 	</div>
 
 	<section class="card compteur">
-		<div class="total"><span class="grand">{appris}</span><span class="sur"> / {TOTAL}</span></div>
-		<div class="legende-total">territoires appris</div>
+		<div class="niveau">{niv.libelle}</div>
 		<div class="paliers" role="img" aria-label="{appris} territoires appris sur {TOTAL}">
 			<div class="piste"></div>
 			<div class="fait" style:width="{position(appris)}%"></div>
@@ -106,7 +102,7 @@
 				</div>
 			{/each}
 		</div>
-		<div class="objectif">{objectif}</div>
+		<div class="total"><strong>{appris}</strong> / {TOTAL} territoires appris</div>
 	</section>
 
 	<section class="card serre">
@@ -179,14 +175,11 @@
 	.nom { display: flex; align-items: center; gap: var(--sp-2); }
 	.nom h2 { font-size: var(--fs-xl); font-weight: 900; overflow-wrap: anywhere; }
 	.crayon { width: 44px; height: 44px; margin: -6px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); }
-	.niveau { font-size: var(--fs-md); color: var(--muted); }
 
 	.compteur { padding: 14px 14px 12px; }
-	.total { text-align: center; line-height: 1; }
-	.grand { font-size: var(--fs-hero); font-weight: 900; }
-	.sur { font-size: var(--fs-lg); font-weight: 800; color: var(--muted); }
-	.legende-total, .objectif { text-align: center; font-size: var(--fs-sm); font-weight: 700; color: var(--muted); }
-	.legende-total { margin-top: var(--sp-1); }
+	.niveau { text-align: center; font-size: var(--fs-xxl); font-weight: 900; line-height: 1.15; }
+	.total { text-align: center; font-size: var(--fs-sm); font-weight: 700; color: var(--muted); }
+	.total strong { font-size: var(--fs-md); font-weight: 900; color: var(--ink); }
 	.paliers { position: relative; height: 46px; margin: 14px 14px 0; }
 	.piste, .fait { position: absolute; left: 0; top: 7px; height: 6px; border-radius: var(--r-pill); }
 	.piste { width: 100%; background: var(--line); }

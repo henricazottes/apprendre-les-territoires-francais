@@ -1,6 +1,7 @@
 <script lang="ts">
 	/**
-	 * La carte d'Explorer, dessinée par MapLibre GL JS (WebGL), voir notes/closed/fluidite-carte.md.
+	 * La carte de l'accueil, d'Explorer et des questions, dessinée par MapLibre GL JS (WebGL),
+	 * voir notes/closed/fluidite-carte.md.
 	 * La carte graphique redessine les tracés à chaque image : le geste reste fluide sur téléphone,
 	 * ce que le SVG de MapView (les autres cartes de l'app) ne tenait pas sur une carte du monde.
 	 *
@@ -29,6 +30,9 @@
 		dpr,
 		label = 'Carte',
 		onchoix,
+		anonyme = false,
+		cliquables,
+		tailleMin = 0,
 		defile = false,
 		ongeste,
 		auMin = $bindable(false),
@@ -49,6 +53,12 @@
 		dpr?: number;
 		label?: string;
 		onchoix?: (code: string) => void;
+		/** Carte de question : ni numéro, ni nom, ni repère d'outre-mer, ni contour de région */
+		anonyme?: boolean;
+		/** Territoires que l'on peut toucher ; par défaut, tous */
+		cliquables?: string[];
+		/** Taille à l'écran (px) sous laquelle un territoire n'est pas sélectionnable */
+		tailleMin?: number;
 		/** Fond d'écran : la carte prend de la hauteur et défile seule autour du globe */
 		defile?: boolean;
 		/** Pendant le défilé, l'utilisateur a pris la carte en main (glisser, zoomer) */
@@ -58,6 +68,7 @@
 	} = $props();
 
 	let conteneur: HTMLDivElement;
+	let racine: HTMLDivElement;
 	let carte: Carte | undefined;
 	let pret = $state(false);
 
@@ -243,7 +254,7 @@
 	}
 
 	function reglerCalques() {
-		if (!carte) return;
+		if (!carte || anonyme) return;
 		const visible = (v: boolean) => (v ? 'visible' : 'none');
 		for (const g of groupes) {
 			carte.setLayoutProperty(`petit-${g}`, 'visibility', visible(calques.numero));
@@ -256,6 +267,20 @@
 	}
 
 	// ---------- Dessin ----------
+	// Les formes sont calculées une fois ; seules les couleurs changent ensuite (réponse choisie, correction)
+	let formes: ReturnType<typeof contour<object>>[] | undefined;
+	let teintes = '';
+	function territoires() {
+		formes ??= CODES.map((code) => contour(code, {}));
+		const blanc = css('--map-land-out'), clair = css('--map-dept-border'), gris = css('--neutral-strong');
+		return collection(
+			CODES.map((code, i) => {
+				const teinte = resoudre(couleur(code));
+				// la limite d'un département est blanche ; sur un département blanc (pas encore en jeu), elle est grise
+				return { ...formes![i], properties: { code, couleur: teinte, bord: teinte.toLowerCase() === blanc.toLowerCase() ? gris : clair, om: estOutreMer(code) } };
+			})
+		);
+	}
 	function dessiner() {
 		if (!carte) return;
 		const terre = { 'fill-color': css('--map-land-out') };
@@ -265,8 +290,9 @@
 
 		carte.addSource('monde', { type: 'geojson', data: collection([surface('monde', TRACES.fond.monde, {})]) });
 		carte.addSource('voisins', { type: 'geojson', data: collection([surface('voisins', TRACES.fond.voisins, {})]) });
-		carte.addSource('territoires', { type: 'geojson', data: collection(CODES.map((code) => contour(code, { code, couleur: couleur(code), om: estOutreMer(code) }))) });
-		carte.addSource('regions', { type: 'geojson', data: collection(Object.entries(FINS.regions).map(([code, d]) => surface('rf' + code, d, { code }))) });
+		teintes = CODES.map(couleur).join('|');
+		carte.addSource('territoires', { type: 'geojson', data: territoires() });
+		if (!anonyme) carte.addSource('regions', { type: 'geojson', data: collection(Object.entries(FINS.regions).map(([code, d]) => surface('rf' + code, d, { code }))) });
 		carte.addSource('surlignes', { type: 'geojson', data: collection([]) });
 
 		const calquesCarte: AddLayerObject[] = [
@@ -275,17 +301,17 @@
 			{ id: 'voisins', type: 'fill', source: 'voisins', paint: terre },
 			{ id: 'voisins-cote', type: 'line', source: 'voisins', layout: rond, paint: cote },
 			{ id: 'territoires', type: 'fill', source: 'territoires', paint: { 'fill-color': ['get', 'couleur'] } },
-			{ id: 'limites', type: 'line', source: 'territoires', filter: ['!', om], layout: rond, paint: { 'line-color': css('--map-dept-border'), 'line-width': 0.7 } },
+			{ id: 'limites', type: 'line', source: 'territoires', filter: ['!', om], layout: rond, paint: { 'line-color': ['get', 'bord'], 'line-width': 0.7 } },
 			// outre-mer : un trait de la couleur du territoire, pour que les petites îles se voient
 			{ id: 'limites-om', type: 'line', source: 'territoires', filter: om, layout: rond, paint: { 'line-color': ['get', 'couleur'], 'line-width': 1.2 } },
-			{ id: 'regions', type: 'line', source: 'regions', layout: rond, paint: { 'line-color': css('--map-border'), 'line-width': 1.4 } },
+			...(anonyme ? [] : [{ id: 'regions', type: 'line', source: 'regions', layout: rond, paint: { 'line-color': css('--map-border'), 'line-width': 1.4 } } as AddLayerObject]),
 			{ id: 'surlignes', type: 'line', source: 'surlignes', layout: rond, paint: { 'line-color': ['get', 'trait'], 'line-width': 2.2 } }
 		];
 		for (const c of calquesCarte) carte.addLayer(c);
 	}
 
 	function etiqueter() {
-		if (!carte) return;
+		if (!carte || anonyme) return;
 		// les images des étiquettes sont fabriquées à la demande, quand un calque en a besoin
 		carte.setMissingStyleImageResolver(async (id) => fabriquer(id));
 		carte.addSource('centres', { type: 'geojson', data: collection(CODES.map((code) => point(T[code].c, { code, g: groupe(code) }))) });
@@ -298,8 +324,11 @@
 	function toucher(x: number, y: number) {
 		if (!carte || !onchoix) return;
 		const layers = ['territoires'];
-		const f = carte.queryRenderedFeatures([x, y], { layers })[0] ?? carte.queryRenderedFeatures([[x - 8, y - 8], [x + 8, y + 8]], { layers })[0];
-		if (f) onchoix(String(f.properties.code));
+		const k = echelleDe(carte.getZoom());
+		const permis = (code: string) => (!cliquables || cliquables.includes(code)) && (!tailleMin || taille(T[code].bb) * k >= tailleMin);
+		const trouve = (zone: [number, number] | [[number, number], [number, number]]) => carte!.queryRenderedFeatures(zone, { layers }).map((f) => String(f.properties.code)).find(permis);
+		const code = trouve([x, y]) ?? trouve([[x - 8, y - 8], [x + 8, y + 8]]);
+		if (code) onchoix(code);
 	}
 
 	onMount(() => {
@@ -325,6 +354,11 @@
 			pixelRatio: dpr
 		});
 		carte = c;
+		// position à l'écran du centre d'un territoire : la carte est un canvas, les tests n'ont que cela pour le toucher
+		(racine as HTMLDivElement & { pointDe?: (code: string) => [number, number] }).pointDe = (code) => {
+			const p = c.project(position(...T[code].c)), r = conteneur.getBoundingClientRect();
+			return [r.left + p.x, r.top + p.y];
+		};
 		c.touchZoomRotate.disableRotation();
 		c.keyboard.disableRotation();
 		c.getCanvas().setAttribute('aria-label', label);
@@ -357,6 +391,13 @@
 			clearTimeout(attente);
 			c.remove();
 		};
+	});
+
+	$effect(() => {
+		const cle = CODES.map(couleur).join('|');
+		if (!pret || cle === teintes) return;
+		teintes = cle;
+		carte?.getSource<GeoJSONSource>('territoires')?.setData(territoires());
 	});
 
 	$effect(() => {
@@ -448,7 +489,7 @@
 	}
 </script>
 
-<div class="carte">
+<div class="carte" bind:this={racine} data-codes={cliquables?.join(' ')} data-pret={pret}>
 	<div class="gl" bind:this={conteneur}></div>
 	{#if mesure}<pre class="hud" bind:this={hud}>mesures : bougez la carte</pre>{/if}
 </div>

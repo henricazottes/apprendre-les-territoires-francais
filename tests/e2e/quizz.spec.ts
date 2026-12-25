@@ -13,8 +13,10 @@ test('un quizz créé se joue, se partage par lien et donne les mêmes questions
 	await page.getByRole('button', { name: 'Créer' }).click();
 	await expect(page.getByRole('heading', { name: 'Quizz prêt !' })).toBeVisible();
 	await cliche(page, '6c-quizz-cree');
-	const lien = 'http://' + (await page.locator('.modal .lien').innerText()).trim();
-	expect(lien).toMatch(/\/q\/[\w-]+\?de=H%C3%A9lo%C3%AFse$/);
+	// le lien n'est plus affiché : « Partager » le confie au téléphone (ou le copie, sur ordinateur)
+	await expect(page.getByRole('button', { name: 'Partager' })).toBeVisible();
+	const lien = (await page.locator('.modal .boutons').getAttribute('data-lien'))!;
+	expect(lien).toMatch(/\/q\/[a-z]+-[a-z]+-[\w-]+\?de=H%C3%A9lo%C3%AFse$/);
 
 	await page.getByRole('button', { name: 'Démarrer' }).click();
 	await cliche(page, '7a-quizz-question');
@@ -26,7 +28,7 @@ test('un quizz créé se joue, se partage par lien et donne les mêmes questions
 
 	// Le quizz ne touche pas à la progression de l'entraînement
 	await page.goto('/profil');
-	await expect(page.locator('.compteur .grand')).toHaveText('0');
+	await expect(page.locator('.compteur .total strong')).toHaveText('0');
 
 	// L'invité ouvre le lien sur un appareil vierge : pas d'onboarding, mêmes territoires dans le même ordre
 	const ailleurs = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'fr-FR' });

@@ -18,8 +18,9 @@ Chrome). Elle est maintenant dessinée par MapLibre GL JS et reste fluide sur ce
   (`traces-fines.json`, contours de l'IGN) ; les cartes SVG gardent des tracés légers.
 - **Une seule carte pour l'accueil et Explorer**, gardée en mémoire par `+layout.svelte`
   (42 Mo environ) : elle réapparaît aussitôt au retour d'une autre page.
-- **Ce qui n'a pas changé.** La carte des questions « Où est-il ? » est toujours en SVG. Elle
-  faisait partie du sujet au départ et n'a pas été remesurée sur le téléphone (voir `notes/todo.md`).
+- **La carte des questions « Où est-il ? »** est passée à son tour sur `MapGL`, avec son plein
+  écran. Elle n'a pas été remesurée sur le téléphone. Les cartes fixes (profil, sélection,
+  vignette de l'indice) restent en SVG.
 - **Le prix.** 416 Ko de plus à télécharger (compressés), et les territoires de cette carte ne
   sont plus atteignables au clavier ni par un lecteur d'écran (la recherche les donne tous).
 

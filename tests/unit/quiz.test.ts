@@ -1,18 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { CODES, region, territoire, valeur } from '#lib/data/index.ts';
 import { mulberry32, type Contexte } from '#lib/domain/questions.ts';
-import { decoder, dureeEstimee, encoder, genererQuestions, lienDePartage, VERSION, type Quizz } from '#lib/domain/quiz.ts';
+import { ADJECTIFS, NOMS } from '#lib/domain/mots.ts';
+import { decoder, dureeEstimee, encoder, genererQuestions, lienDePartage, NB_GRAINES, VERSION, type Quizz } from '#lib/domain/quiz.ts';
 import { totalPoints } from '#lib/domain/session.ts';
 import { PARAMS_QUIZZ } from '#lib/domain/types.ts';
 
 const ctx: Contexte = { codes: CODES, voisins: (c) => territoire(c).voisins, valeur };
-const q = { territoires: [...region('BRE').territoires, '971', '988'].sort((a, b) => CODES.indexOf(a) - CODES.indexOf(b)), params: { ...PARAMS_QUIZZ, indice: 'numero' as const, mode: 'qcm' as const }, graine: 0xdeadbeef };
+const q = { territoires: [...region('BRE').territoires, '971', '988'].sort((a, b) => CODES.indexOf(a) - CODES.indexOf(b)), params: { ...PARAMS_QUIZZ, indice: 'numero' as const, mode: 'qcm' as const }, graine: 1234 };
 
 describe('lien de quizz', () => {
 	it('se décode à l’identique', () => {
 		const code = encoder(q, CODES);
-		expect(code).toMatch(/^[A-Za-z0-9_-]+$/);
-		expect(code.length).toBeLessThanOrEqual(32);
+		expect(code).toMatch(/^[a-z]+-[a-z]+-[A-Za-z0-9_-]{24}$/);
+		expect(code.startsWith(`${NOMS[19]}-${ADJECTIFS[18]}-`)).toBe(true);
 		expect(decoder(code, CODES)).toEqual({ version: VERSION, ...q });
 	});
 	it('garde les réponses attendues choisies une à une', () => {
@@ -28,9 +29,32 @@ describe('lien de quizz', () => {
 		expect(decoder('pas-un-code', CODES)).toBeNull();
 		expect(decoder(code.slice(0, -3), CODES)).toBeNull();
 		expect(decoder('!!' + code.slice(2), CODES)).toBeNull();
-		// l'octet de version passe de 1 à 2
-		expect(decoder('Ag' + code.slice(2), CODES)).toBeNull();
+		const [nom, adjectif, reste] = [code.split('-')[0], code.split('-')[1], code.split('-').slice(2).join('-')];
+		expect(decoder(`${nom}-inconnu-${reste}`, CODES)).toBeNull();
+		expect(decoder(reste, CODES)).toBeNull();
+		// l'octet de version passe de 2 à 3
+		expect(reste.startsWith('Ag')).toBe(true);
+		expect(decoder(`${nom}-${adjectif}-Aw${reste.slice(2)}`, CODES)).toBeNull();
 		expect(decoder(encoder({ ...q, territoires: [] }, CODES), CODES)).toBeNull();
+	});
+	it('lit toujours les liens de la version 1, tout en base64url', () => {
+		// Bretagne (22, 29, 35, 56), indice numéro, QCM, toutes les autres, 10 questions, graine 0xdeadbeef
+		const o = new Uint8Array(22);
+		o[0] = 1;
+		for (const c of ['22', '29', '35', '56']) o[1 + (CODES.indexOf(c) >> 3)] |= 1 << (CODES.indexOf(c) & 7);
+		o.set([0 | (1 << 3), 16, 10, 0xde, 0xad, 0xbe, 0xef], 15);
+		const v1 = btoa(String.fromCharCode(...o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+		const lu = decoder(v1, CODES)!;
+		expect(lu).toMatchObject({ version: 1, territoires: ['22', '29', '35', '56'], graine: 0xdeadbeef });
+		expect(genererQuestions(lu, ctx).length).toBeGreaterThan(0);
+	});
+	it('a des listes de mots sans doublon, en minuscules sans accent', () => {
+		for (const liste of [NOMS, ADJECTIFS]) {
+			expect(liste).toHaveLength(64);
+			expect(new Set(liste).size).toBe(64);
+			for (const mot of liste) expect(mot).toMatch(/^[a-z]+$/);
+		}
+		expect(NB_GRAINES).toBe(4096);
 	});
 	it('ne contient ni score ni prénom ; le prénom voyage à part', () => {
 		expect(lienDePartage('https://exemple.fr', 'abc', 'Héloïse')).toBe('https://exemple.fr/q/abc?de=H%C3%A9lo%C3%AFse');

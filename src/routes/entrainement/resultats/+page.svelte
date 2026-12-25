@@ -5,8 +5,9 @@
 	import Button from '#lib/components/Button.svelte';
 	import Decor from '#lib/components/Decor.svelte';
 	import IconButton from '#lib/components/IconButton.svelte';
+	import Modal from '#lib/components/Modal.svelte';
 	import ScoreRing from '#lib/components/ScoreRing.svelte';
-	import { cleDeTri, libelleType, territoire } from '#lib/data/index.ts';
+	import { cleDeTri, libelleType, region, territoire } from '#lib/data/index.ts';
 	import { abandonner, demarrerEntrainement } from '#lib/db/partie.ts';
 	import { db } from '#lib/db/schema.ts';
 	import { TOTAL, niveau, prochainPalier } from '#lib/domain/levels.ts';
@@ -14,12 +15,26 @@
 
 	let s = $state<SessionTerminee | null>(null);
 	let occupe = $state(false);
+	/*
+	 * Niveau gagné, région terminée, nouveaux départements : chacun s'annonce dans sa popup, l'une
+	 * après l'autre, à la première ouverture des résultats. Leurs cartes restent dans la page.
+	 */
+	type Fete = 'niveau' | 'region' | 'nouveaux';
+	let fetes = $state<Fete[]>([]);
+	const fermerFete = () => (fetes = fetes.slice(1));
 
 	onMount(async () => {
 		const id = page.url.searchParams.get('s');
 		const trouvee = id ? await db.sessions.get(id) : (await db.sessions.orderBy('date').reverse().filter((x) => x.mode === 'entrainement').first());
 		if (!trouvee || !trouvee.bilan) await goto('/entrainement', { replaceState: true });
-		else s = trouvee;
+		else {
+			s = trouvee;
+			const b = trouvee.bilan, vues = `fetes:${trouvee.id}`;
+			if (!sessionStorage.getItem(vues)) {
+				sessionStorage.setItem(vues, '1');
+				fetes = [...(b.niveauAtteint !== null ? ['niveau' as const] : []), ...(b.regionComplete ? ['region' as const] : []), ...(b.nouveaux.length ? ['nouveaux' as const] : [])];
+			}
+		}
 	});
 
 	const bilan = $derived(s?.bilan);
@@ -133,10 +148,55 @@
 			<Button disabled={occupe} onclick={nouvelle}>Nouvelle session</Button>
 		</div>
 	</div>
+
+	{#if fetes[0] === 'niveau' && niv}
+		<Modal label="Nouveau niveau" centre onfermer={fermerFete}>
+			<div class="fete">
+				<div class="medaille grande"><span class="niv">{niv.niveau === 10 ? 'MAX' : 'NIV.'}</span>{#if niv.niveau < 10}<span class="chiffre">{niv.niveau}</span>{/if}</div>
+				<h2 class="titre-fete">{niv.niveau === 10 ? 'Niveau Max atteint !' : `Niveau ${niv.niveau} atteint !`}</h2>
+				<p class="texte-fete">Vous êtes maintenant <strong>{niv.titre}</strong>.</p>
+				<p class="mention">{bilan.apprisApres} / {TOTAL} territoires appris{palier ? ` · prochain palier : ${palier.seuil}` : ''}</p>
+				<Button onclick={fermerFete}>Continuer</Button>
+			</div>
+		</Modal>
+	{:else if fetes[0] === 'region' && bilan.regionComplete}
+		<Modal label="Région complète" centre onfermer={fermerFete}>
+			<div class="fete">
+				<div class="medaille grande etoile">★</div>
+				<h2 class="titre-fete">Région complète !</h2>
+				<p class="texte-fete">Vous connaissez tous les territoires de <strong>{region(bilan.regionComplete).nom}</strong>.</p>
+				<p class="mention">Vous choisirez la région suivante à la prochaine session.</p>
+				<Button onclick={fermerFete}>Continuer</Button>
+			</div>
+		</Modal>
+	{:else if fetes[0] === 'nouveaux'}
+		<Modal label="Nouveaux départements" centre onfermer={fermerFete}>
+			<div class="fete">
+				<div class="medaille grande jaune">+{bilan.nouveaux.length}</div>
+				<h2 class="titre-fete">{bilan.nouveaux.length > 1 ? `${bilan.nouveaux.length} nouveaux départements` : 'Un nouveau département'}</h2>
+				<p class="texte-fete">À découvrir à la prochaine session :</p>
+				<div class="debloques">
+					{#each bilan.nouveaux as code (code)}<span class="debloque"><strong>{code}</strong> {territoire(code).nom}</span>{/each}
+				</div>
+				<Button onclick={fermerFete}>Continuer</Button>
+			</div>
+		</Modal>
+	{/if}
 {/if}
 
 <style>
 	.resultats { position: relative; }
+	.fete { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); }
+	.fete :global(.btn) { align-self: stretch; margin-top: var(--sp-3); }
+	.medaille.grande { width: 96px; height: 96px; margin-bottom: var(--sp-2); animation: pop 0.45s ease-out; }
+	.medaille.grande .niv { font-size: var(--fs-sm); }
+	.medaille.grande .chiffre { font-size: var(--fs-hero); }
+	.medaille.etoile, .medaille.jaune { background: var(--yellow-tint); color: var(--yellow-ink); font-size: var(--fs-hero); font-weight: 900; }
+	.titre-fete { font-size: var(--fs-xl); font-weight: 900; }
+	.texte-fete { font-size: var(--fs-md); font-weight: 700; }
+	.mention { font-size: var(--fs-sm); font-weight: 700; color: var(--muted); }
+	.debloques { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); max-height: 40dvh; overflow-y: auto; }
+	.debloque { font-size: var(--fs-sm); font-weight: 700; padding: 5px 10px; border-radius: var(--r-pill); background: var(--field); }
 	.haut { position: relative; padding: 14px var(--page-x) 6px; text-align: center; }
 	.haut :global(.fermer) { position: absolute; left: var(--page-x); top: 14px; }
 	.anneau { margin: 52px auto 10px; }

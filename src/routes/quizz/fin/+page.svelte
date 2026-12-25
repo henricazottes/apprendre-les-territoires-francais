@@ -13,7 +13,7 @@
 	import { decoder, lienDePartage } from '#lib/domain/quiz.ts';
 	import type { SessionTerminee } from '#lib/domain/types.ts';
 	import { etat } from '#lib/etat.svelte.ts';
-	import { partagerLien } from '#lib/partage.ts';
+	import { estOrdinateur, partagerLien } from '#lib/partage.ts';
 	import { dePrenom, departIndice, pluriel, resumeTerritoires } from '#lib/resume.ts';
 
 	let s = $state<SessionTerminee | null>(null);
@@ -59,7 +59,7 @@
 				<ARevoir erreurs={s.quizz.erreurs} />
 			{/if}
 			<div class="boutons">
-				<Button onclick={partager}><Icon nom="partage" taille={18} />Partager ce quizz</Button>
+				<Button onclick={partager}><Icon nom="partage" taille={18} />{estOrdinateur() ? 'Copier le lien' : 'Partager ce quizz'}</Button>
 				{#if connu}
 					<Button variante="secondary" href="/quizz">Nouveau quizz</Button>
 				{:else}

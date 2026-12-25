@@ -13,7 +13,7 @@
 	import { decoder, encoder, lienDePartage, nouvelleGraine } from '#lib/domain/quiz.ts';
 	import type { Parametres } from '#lib/domain/types.ts';
 	import { etat, majReglages } from '#lib/etat.svelte.ts';
-	import { partagerLien } from '#lib/partage.ts';
+	import { estOrdinateur, partagerLien } from '#lib/partage.ts';
 	import { resumeParametres } from '#lib/resume.ts';
 
 	const selection = $derived(etat.reglages.selectionQuizz);
@@ -67,10 +67,9 @@
 		<div class="rond"><Icon nom="coche" taille={28} /></div>
 		<h2>Quizz prêt !</h2>
 		<div class="resume">{resumeParametres(cree.nb, cree.params)}</div>
-		<div class="lien">{lien.replace(/^https?:\/\//, '')}</div>
-		<div class="boutons">
+		<div class="boutons" data-lien={lien}>
 			<Button disabled={occupe} onclick={demarrer}>Démarrer</Button>
-			<Button variante="secondary" onclick={() => partagerLien(lien, 'Quizz sur les territoires français', 'Je vous défie sur les territoires français !')}><Icon nom="partage" />Partager</Button>
+			<Button variante="secondary" onclick={() => partagerLien(lien, 'Quizz sur les territoires français', 'Je vous défie sur les territoires français !')}><Icon nom="partage" />{estOrdinateur() ? 'Copier le lien' : 'Partager'}</Button>
 		</div>
 	</Modal>
 {/if}
@@ -82,6 +81,5 @@
 	.rond { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: var(--on-accent); margin: 0 auto var(--sp-4); display: flex; align-items: center; justify-content: center; }
 	h2 { font-size: var(--fs-xl); font-weight: 900; }
 	.resume { font-size: var(--fs-md); color: var(--muted); font-weight: 700; margin-top: var(--sp-2); }
-	.lien { font-family: ui-monospace, Menlo, monospace; font-size: var(--fs-sm); background: var(--accent-soft); border-radius: var(--r-sm); padding: 8px 10px; word-break: break-all; margin: var(--sp-4) 0; user-select: all; }
-	.boutons { display: flex; flex-direction: column; gap: var(--sp-3); }
+	.boutons { display: flex; flex-direction: column; gap: var(--sp-3); margin-top: var(--sp-4); }
 </style>

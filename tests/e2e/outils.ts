@@ -46,7 +46,7 @@ export async function repondre(page: Page, juste = true) {
 			const cible = juste ? code : await autreCode(page, code);
 			const tuile = active.locator(`.tuiles-om [data-code="${cible}"]`);
 			if (await tuile.count()) await tuile.click();
-			else await active.locator(`path.territoire[data-code="${cible}"]`).dispatchEvent('click');
+			else await toucherCarte(page, cible);
 			break; // la carte est la dernière question de l'écran
 		}
 		const bonne = question.includes('nom') ? t.nom : t.chefLieu;
@@ -58,10 +58,23 @@ export async function repondre(page: Page, juste = true) {
 }
 
 async function autreCode(page: Page, code: string) {
-	// la carte dessine ses tracés une fois mesurée
-	await expect(page.locator('.carte-reponse.active [data-code]').first()).toBeAttached();
-	const codes = await page.locator('.carte-reponse.active [data-code]').evaluateAll((els) => els.map((e) => e.getAttribute('data-code')!));
-	return codes.find((c) => c !== code) ?? code;
+	const active = page.locator('.carte-reponse.active');
+	await expect(active.locator('[data-code], [data-codes]').first()).toBeAttached();
+	const tuiles = await active.locator('[data-code]').evaluateAll((els) => els.map((e) => e.getAttribute('data-code')!));
+	const carte = await active.locator('[data-codes]').evaluateAll((els) => els.flatMap((e) => e.getAttribute('data-codes')!.split(' ')));
+	return [...tuiles, ...carte].find((c) => c && c !== code) ?? code;
+}
+
+/** Touche un territoire sur la carte de la question (un canvas) : au centre du territoire. */
+async function toucherCarte(page: Page, code: string) {
+	const carte = page.locator('.carte-reponse.active [data-codes][data-pret="true"]');
+	await expect(carte).toBeVisible();
+	await carte.scrollIntoViewIfNeeded();
+	await expect(async () => {
+		const [x, y] = await carte.evaluate((el, c) => (el as HTMLElement & { pointDe: (code: string) => [number, number] }).pointDe(c), code);
+		await page.mouse.click(x, y);
+		await expect(page.locator('.carte-reponse.active .cadre-carte')).toHaveAttribute('data-choisi', code, { timeout: 1000 });
+	}).toPass({ timeout: 10_000 });
 }
 
 /** Enchaîne les écrans jusqu'au dernier ; renvoie les numéros des territoires rencontrés, dans l'ordre. */

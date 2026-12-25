@@ -1,18 +1,26 @@
 /**
  * Quizz : encodage du lien de partage et tirage déterministe des questions. Module pur.
  *
- * Le lien contient tout : version de format, territoires (masque de 107 bits), indice,
- * réponses attendues, mode de réponse, nombre de questions et graine de 32 bits.
+ * Le lien contient tout : la graine du tirage, écrite en deux mots (« renard-malicieux »), puis
+ * la version de format, les territoires (masque de 107 bits), l'indice, les réponses attendues,
+ * le mode de réponse et le nombre de questions, en base64url.
  * Un même code produit toujours les mêmes questions. Toute évolution du tirage ajoute
  * une version : le code des anciennes versions reste en place (voir GENERATEURS).
+ *
+ * La version 1 écrivait tout en base64url, graine de 32 bits comprise : ses liens se lisent toujours.
  */
+import { ADJECTIFS, NOMS } from './mots';
 import { leurres, melanger, mulberry32, ORDRE_TYPES, parametresValides, tirer, typesDemandes, maxQuestions, type Contexte } from './questions';
 import type { Ecran, Indice, ModeReponse, Parametres, TypeCarac } from './types';
 
-export const VERSION = 1;
+export const VERSION = 2;
 const NB_BITS = 107;
 const OCTETS_MASQUE = Math.ceil(NB_BITS / 8); // 14
-const LONGUEUR = 1 + OCTETS_MASQUE + 1 + 1 + 1 + 4; // 22 octets, 30 caractères
+const LONGUEUR = 1 + OCTETS_MASQUE + 1 + 1 + 1; // 18 octets, 24 caractères
+const LONGUEUR_V1 = LONGUEUR + 4; // la graine suivait, sur 4 octets
+/** Nombre de graines qui s'écrivent en deux mots */
+export const NB_GRAINES = NOMS.length * ADJECTIFS.length;
+const mots = (graine: number) => `${NOMS[Math.floor(graine / ADJECTIFS.length)]}-${ADJECTIFS[graine % ADJECTIFS.length]}`;
 
 const INDICES: Indice[] = ['numero', 'nom', 'chefLieu', 'lieu', 'aleatoire'];
 const MODES: ModeReponse[] = ['auto', 'qcm', 'saisie'];
@@ -41,7 +49,7 @@ function depuisBase64url(code: string): Uint8Array | null {
 	}
 }
 
-/** `codes` : les 107 codes dans l'ordre canonique. */
+/** `codes` : les 107 codes dans l'ordre canonique. La graine est ramenée à l'une de celles qui s'écrivent en deux mots. */
 export function encoder(q: Omit<Quizz, 'version'>, codes: string[]): string {
 	const o = new Uint8Array(LONGUEUR);
 	o[0] = VERSION;
@@ -55,15 +63,19 @@ export function encoder(q: Omit<Quizz, 'version'>, codes: string[]): string {
 	if (!q.params.toutesLesAutres) ORDRE_TYPES.forEach((t, i) => { if (q.params.reponses.includes(t)) bits |= 1 << i; });
 	o[p++] = bits;
 	o[p++] = Math.max(1, Math.min(255, q.params.nbQuestions));
-	const g = q.graine >>> 0;
-	o[p++] = g >>> 24; o[p++] = (g >>> 16) & 255; o[p++] = (g >>> 8) & 255; o[p++] = g & 255;
-	return base64url(o);
+	return `${mots((q.graine >>> 0) % NB_GRAINES)}-${base64url(o)}`;
 }
 
 /** Renvoie null pour un code illisible, d'une version inconnue, sans territoire ou sans question possible. */
 export function decoder(code: string, codes: string[]): Quizz | null {
-	const o = depuisBase64url(code);
-	if (!o || o.length !== LONGUEUR || !(o[0] in GENERATEURS)) return null;
+	// « nom-adjectif-reste » ; les codes de la version 1 n'ont pas de mots
+	const m = /^([a-z]+)-([a-z]+)-(.+)$/.exec(code);
+	const iNom = m ? NOMS.indexOf(m[1]) : -1, iAdjectif = m ? ADJECTIFS.indexOf(m[2]) : -1;
+	if (m && (iNom < 0 || iAdjectif < 0)) return null;
+	const o = depuisBase64url(m ? m[3] : code);
+	if (!o || !(o[0] in GENERATEURS)) return null;
+	// les mots vont avec la version 2, et elle seule
+	if ((o[0] === 1) === !!m || o.length !== (m ? LONGUEUR : LONGUEUR_V1)) return null;
 	const territoires = codes.filter((_, i) => i < NB_BITS && (o[1 + (i >> 3)] >> (i & 7)) & 1);
 	// aucun bit ne doit traîner au-delà du 107e
 	for (let i = codes.length; i < OCTETS_MASQUE * 8; i++) if ((o[1 + (i >> 3)] >> (i & 7)) & 1) return null;
@@ -77,7 +89,7 @@ export function decoder(code: string, codes: string[]): Quizz | null {
 	const toutesLesAutres = bits === 16;
 	const reponses = toutesLesAutres ? [] : ORDRE_TYPES.filter((_, i) => (bits >> i) & 1);
 	const nbQuestions = o[p++];
-	const graine = ((o[p] << 24) | (o[p + 1] << 16) | (o[p + 2] << 8) | o[p + 3]) >>> 0;
+	const graine = m ? iNom * ADJECTIFS.length + iAdjectif : ((o[p] << 24) | (o[p + 1] << 16) | (o[p + 2] << 8) | o[p + 3]) >>> 0;
 	const params: Parametres = { indice, reponses, toutesLesAutres, mode, nbQuestions };
 	if (nbQuestions < 1 || !parametresValides(params)) return null;
 	return { version: o[0], territoires, params, graine };
@@ -86,10 +98,10 @@ export function decoder(code: string, codes: string[]): Quizz | null {
 export const nouvelleGraine = (): number => {
 	const a = new Uint32Array(1);
 	crypto.getRandomValues(a);
-	return a[0];
+	return a[0] % NB_GRAINES;
 };
 
-/** Version 1 du tirage. Ne plus modifier : ajouter une version 2 à la place. */
+/** Tirage des versions 1 et 2 (seule l'écriture du lien les distingue). Ne plus modifier : ajouter une version à la place. */
 function genererV1(q: Quizz, ctx: Contexte): Ecran[] {
 	const hasard = mulberry32(q.graine);
 	const p = q.params;
@@ -121,7 +133,7 @@ function genererV1(q: Quizz, ctx: Contexte): Ecran[] {
 	return ecrans;
 }
 
-const GENERATEURS: Record<number, (q: Quizz, ctx: Contexte) => Ecran[]> = { 1: genererV1 };
+const GENERATEURS: Record<number, (q: Quizz, ctx: Contexte) => Ecran[]> = { 1: genererV1, 2: genererV1 };
 
 export function genererQuestions(q: Quizz, ctx: Contexte): Ecran[] {
 	return GENERATEURS[q.version](q, ctx);

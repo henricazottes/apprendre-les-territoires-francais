@@ -34,7 +34,7 @@ L’app est un site statique : tout le code tourne dans le navigateur, et le seu
 | Hors ligne | `vite-plugin-pwa` (Workbox) | Précache de tous les fichiers, manifeste, mise à jour |
 | Données utilisateur | IndexedDB via Dexie | Plus `navigator.storage.persist()` au premier lancement |
 | Répétition espacée | `ts-fsrs` | Une carte FSRS par caractéristique apprise |
-| Cartes | SVG générés au build pour les cartes de l’app ; MapLibre GL JS (WebGL) pour la carte de l’accueil et de l’Explorer | Le SVG ne tenait pas la fluidité sur téléphone pour une carte du monde (voir `notes/closed/fluidite-carte.md`). Pas de tuiles à télécharger : tout reste hors ligne |
+| Cartes | SVG générés au build pour les cartes de l’app ; MapLibre GL JS (WebGL) pour les cartes que l’on déplace : accueil, Explorer, questions « lieu » | Le SVG ne tenait pas la fluidité sur téléphone pour une carte du monde (voir `notes/closed/fluidite-carte.md`). Pas de tuiles à télécharger : tout reste hors ligne |
 | Recherche et saisie | Fonction maison | Normalisation + distance de Levenshtein |
 | Partage | Paramètres du quizz dans l’URL + Web Share API | Repli : copie du lien dans le presse-papiers |
 | Tests | Vitest (logique) + Playwright (parcours) |  |
@@ -220,10 +220,10 @@ L’Entraînement et le Quizz partagent le même écran de question et la même 
 ### Anatomie de l’écran
 
 1. **En-tête** : croix (quitter), barre de progression, compteur « 7/20 ».
-2. **Indice de départ** : carte bleu nuit avec le type en petit (NUMÉRO, NOM, PRÉFECTURE) et la valeur en grand. Quand l’indice est le lieu, la carte montre le territoire en couleur (4d), ou sa tuile pour l’outre-mer (4d bis).
+2. **Indice de départ** : carte bleu nuit avec le type en petit (NUMÉRO, NOM, PRÉFECTURE) et la valeur en grand. Quand l’indice est le lieu, la carte montre le territoire en couleur (4d), ou sa tuile pour l’outre-mer (4d bis) ; un bouton « Agrandir » ouvre la carte en plein écran, zoomable, sans étiquette, cadrée sur le territoire et ses alentours.
 3. **Réponses déjà données** sur cet écran : cartes bleu info (type + valeur retenue).
 4. **Question active** : carte à bordure d’accent, avec QCM, champ de saisie ou carte.
-5. **Questions à venir** : cartes en pointillés (« Lieu : à placer sur la carte »).
+5. **Questions à venir** : cartes en pointillés (« Lieu : à placer sur la carte »). Toucher une carte y passe : il n’y a pas de bouton « Valider » par question. En saisie libre, la touche « Suivant » du clavier retient la réponse et ouvre la question suivante.
 6. **Bouton « Valider »** en bas d’écran.
 
 Les réponses attendues d’un même territoire se posent l’une après l’autre sur le même écran, et sont notées séparément.
@@ -243,7 +243,7 @@ Les réponses attendues d’un même territoire se posent l’une après l’aut
 
 ### Validation
 
-- « Valider » valide toutes les questions de l’écran d’un coup.
+- « Valider » valide toutes les questions de l’écran d’un coup. Les corrections se dévoilent l’une après l’autre ; en attendant la sienne, une réponse donnée garde sa carte bleue (seule une question sans réponse est en pointillés).
 - S’il reste une question sans réponse, une popup « Une question est sans réponse » propose « Répondre » ou « Valider quand même » (4e). Dans le second cas, la question compte comme « je ne sais pas ».
 - La croix ouvre une popup de confirmation (4a bis). La session interrompue est conservée et se reprend depuis l’écran 2 bis.
 
@@ -294,7 +294,7 @@ Après l’onboarding, l’utilisateur arrive sur le choix de sa première régi
 
 | Code | Écran | Contenu et règles |
 | --- | --- | --- |
-| 6 | Profil | Avatar, prénom, niveau et titre ; stepper « 19 / 107 » avec un palier tous les 10 et le prochain objectif ; « Ma carte » (Hexagone puis Outre-mer) colorée par statut, avec légende et régions complètes entourées de turquoise avec une coche ; « Progression » : calendrier du mois avec flèches |
+| 6 | Profil | Avatar et prénom ; carte du niveau : son nom en grand (« Niveau 1 · Promeneur »), un palier tous les 10, puis « 19 / 107 territoires appris » ; « Ma carte » (Hexagone puis Outre-mer) colorée par statut, avec légende et régions complètes entourées de turquoise avec une coche ; « Progression » : calendrier du mois avec flèches |
 | 6 bis | Profil vide | 0 / 107, Débutant, carte grise, message à la place du calendrier |
 | 6 ter | Outre-mer complet | Pastille turquoise avec coche à droite du titre « Outre-mer » |
 | 6c | Réglages | Prénom ; Sons ; Vibrations ; Exporter ; Importer ; À propos (mise à jour, crédits) ; Réinitialiser la progression, en rouge danger |
@@ -316,7 +316,7 @@ Après l’onboarding, l’utilisateur arrive sur le choix de sa première régi
 | 2f | Départements d’une région | Popup à cases à cocher pour affiner une région |
 | 3 | Paramètres | Indice de départ (radios : Numéro, Nom, Préfecture, Lieu, Aléatoire) ; Réponses attendues (cases : Numéro, Nom, Préfecture, Lieu, Toutes les autres) ; Mode de réponse (Auto, QCM, Saisie libre) ; Questions par session ; Réglages avancés (taille des lots, seuil de déblocage) |
 | 4a à 4f | Session | Voir « Questions » |
-| 5 | Résultats | Dans l’ordre : anneau du score et décor ; carte « Niveau atteint » si un palier est franchi ; « Nouveaux départements » si un lot se débloque ; « Caractéristiques apprises » avec leur liste si au moins une ; « Progression par département », toujours affichée ; « Nouvelle session » |
+| 5 | Résultats | Dans l’ordre : anneau du score et décor ; carte « Niveau atteint » si un palier est franchi ; « Région complète » si la région est finie ; « Nouveaux départements » si un lot se débloque (ces trois événements s’annoncent d’abord chacun dans une popup, l’une après l’autre, à la première ouverture des résultats ; leurs cartes restent dans la page) ; « Caractéristiques apprises » avec leur liste si au moins une ; « Progression par département », toujours affichée ; « Nouvelle session » |
 | 5 ter | Résultats sans nouveauté | Score et tableau de progression seulement |
 
 Le tableau « Progression par département » a une ligne par territoire de la session et une colonne par caractéristique posée : ▲ en progrès, = inchangé. Les régressions ne sont pas mises en avant. La première colonne reste fixe et le tableau défile horizontalement.
@@ -332,7 +332,7 @@ Le Quizz reprend le parcours de l’Entraînement en jaune, sans mode histoire, 
 | 7 | Choix des territoires | Carte et tuiles à cocher, raccourcis, bouton « Créer ». Bouton réglages vers les paramètres |
 | 7b | Départements d’une région | Popup à cases à cocher |
 | 7c | Paramètres | Comme l’Entraînement, sans réglages avancés ; 10 questions par défaut ; bouton « Créer » |
-| 7b bis | Quizz prêt | Popup avec le lien, « Démarrer » et « Partager » |
+| 7b bis | Quizz prêt | Popup avec « Démarrer » et « Partager » (« Copier le lien » sur ordinateur) |
 | 8a à 8f | Session | Voir « Questions ». Pas de pastille de statut |
 | 9 | Fin de quizz | Score, décor, récapitulatif des paramètres, « À revoir » (les erreurs), « Partager ce quizz », « Nouveau quizz » |
 | 9b | Arrivée par un lien | « \<Prénom> vous défie ! », bloc « Au programme » (carte, tuiles, liste des territoires, nombre de questions, indice, durée estimée), « Relever le défi », « Découvrir l’application » |
@@ -347,12 +347,13 @@ Il n’y a pas de serveur : le lien contient tout ce qu’il faut pour rejouer e
 https://apprendre-les-territoires-francais.hcaz.fr/q/<code>?de=<prénom>
 ```
 
-- `<code>` encode en base64url : une version de format (1 octet), les territoires choisis (masque de 107 bits), l’indice de départ, les réponses attendues, le mode de réponse, le nombre de questions et une graine aléatoire de 32 bits. Soit environ 28 caractères.
+- `<code>` s’écrit `<nom>-<adjectif>-<reste>`, par exemple `renard-malicieux-AgAAA…`. Les deux mots sont la graine du tirage (64 noms × 64 adjectifs, listes figées de `src/lib/domain/mots.ts`). `<reste>` encode en base64url, sur 24 caractères : une version de format (1 octet), les territoires choisis (masque de 107 bits), l’indice de départ, les réponses attendues, le mode de réponse et le nombre de questions.
+- Les liens de la version 1 (tout en base64url, graine de 32 bits comprise) se lisent toujours.
 - `de` porte le prénom de la personne qui partage. Il est facultatif : sans lui, l’écran 9b affiche « On vous défie ! ».
 - Le tirage des questions est déterministe : un générateur pseudo-aléatoire initialisé avec la graine (mulberry32) choisit territoires, indices et leurres. Toute évolution de l’algorithme incrémente la version de format, et l’app garde le code des anciennes versions.
 - Un code illisible, d’une version inconnue ou sans territoire mène à l’écran 9d.
 - **Le score n’est jamais partagé.** Le lien ne contient aucun résultat, et chacun ne voit que le sien.
-- « Partager » utilise la Web Share API ; à défaut, le lien est copié et un message le confirme.
+- Le lien n’est pas affiché. Sur téléphone, « Partager » utilise la Web Share API ; à défaut, le lien est copié et un message le confirme. Sur ordinateur (pointeur précis qui survole : `(hover: hover) and (pointer: fine)`), le bouton s’appelle « Copier le lien » et copie directement.
 - La durée estimée de l’écran 9b compte environ 18 secondes par question, arrondie à la minute.
 
 Une personne qui arrive par un lien joue sans onboarding. « Découvrir l’application » la mène ensuite à l’onboarding (0c).
@@ -361,7 +362,7 @@ GitHub Pages ne connaît pas les routes dynamiques : la route `/q/<code>` est se
 
 ## Cartes
 
-Toutes les cartes sont dessinées par un seul composant `MapView`, à partir des tracés SVG embarqués. Chaque territoire est un `<path>` avec son code, ce qui permet de le colorer et de le rendre cliquable sans image supplémentaire.
+Les cartes fixes (profil, sélection, vignette de l’indice) sont dessinées par le composant `MapView`, à partir des tracés SVG embarqués : chaque territoire est un `<path>` avec son code. Les cartes que l’on déplace (accueil, Explorer, question « lieu » et ses plein écran) sont dessinées par `MapGL` (MapLibre GL JS).
 
 | Carte | Remplissage des territoires | Contours | Étiquettes |
 | --- | --- | --- | --- |
@@ -369,7 +370,7 @@ Toutes les cartes sont dessinées par un seul composant `MapView`, à partir des
 | Explorer | Couleur de la région ; pays voisins blancs ; mer `--sea` | Départements en blanc, régions en gris ; territoire sélectionné en `--map-selected` | Numéro au-dessus du nom en zoom fort, numéro seul en zoom faible |
 | Profil | Couleur du statut (appris, en cours, oublié, pas commencé) | Régions en gris ; région complète en turquoise avec une coche | Aucune |
 | Sélection (entraînement, quizz) | Couleur d’accent si coché, gris sinon | Départements en blanc, régions en gris | Aucune |
-| Question | En jeu : `--map-land` ; hors jeu : blanc, sans contour ; sélection : couleur d’accent | Départements en jeu en blanc (0,7) ; frontière de la zone en jeu en `--map-border` (1,4) ; sélection en accent fort (1,4) | Aucune : la carte ne donne aucun indice |
+| Question | En jeu : `--map-land` ; hors jeu : blanc ; sélection : couleur d’accent | Départements en jeu en blanc (0,7) ; départements hors jeu en gris clair (0,7), pour situer la zone dans la France entière ; sélection en accent fort | Aucune : la carte ne donne aucun indice |
 | Correction | Bon territoire en vert, territoire touché par erreur en rouge | Comme la question | Aucune |
 
 Comportements :
@@ -379,7 +380,7 @@ Comportements :
 - **Paris et petite couronne** : l’accueil et le profil affichent un encart agrandi (75, 92, 93, 94). Dans une question « lieu » qui les concerne, la carte s’ouvre zoomée sur la zone en jeu.
 - **Cadrage d’une question** : la carte s’ouvre cadrée sur l’ensemble des territoires en jeu, avec une marge. Si cet ensemble mêle Hexagone et outre-mer, les tuiles d’outre-mer en jeu s’affichent sous la carte.
 - **Cibles tactiles** : un territoire trop petit à l’écran (moins de 24 px) n’est sélectionnable qu’après zoom ; le bouton plein écran reste toujours disponible.
-- **Accessibilité** : sur les cartes SVG, chaque `<path>` cliquable porte le nom du territoire. La carte de l’Explorer est un canvas : ses territoires ne sont pas atteignables au clavier, la recherche les donne tous. Dans une question, il porte seulement « territoire », pour ne pas donner la réponse.
+- **Accessibilité** : sur les cartes SVG, chaque `<path>` cliquable porte le nom du territoire. Les cartes `MapGL` sont des canvas : leurs territoires ne sont pas atteignables au clavier, la recherche les donne tous. Dans une question, il porte seulement « territoire », pour ne pas donner la réponse.
 
 ## Design system
 
