@@ -106,8 +106,9 @@ describe('niveaux', () => {
 		expect(niveau(10).libelle).toBe('Niveau 1 · Promeneur');
 		expect(niveau(19).niveau).toBe(1);
 		expect(niveau(20).titre).toBe('Touriste');
-		expect(niveau(100).libelle).toBe('Niveau Max');
-		expect(niveau(107).complet).toBe(true);
+		expect(niveau(100).libelle).toBe('Niveau 10 · Grand Cartographe');
+		expect(niveau(106).complet).toBe(false);
+		expect(niveau(107)).toEqual({ niveau: 10, titre: 'Cartographe Légendaire', libelle: 'Cartographe Légendaire', complet: true });
 	});
 	it('annonce le prochain palier', () => {
 		expect(prochainPalier(19)).toMatchObject({ seuil: 20, reste: 1 });

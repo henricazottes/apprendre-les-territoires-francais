@@ -10,6 +10,9 @@
 	import { tick } from 'svelte';
 	import { pushState } from '$app/navigation';
 	import { page } from '$app/state';
+	import { apercu } from '#lib/apercu.ts';
+	import { niveau } from '#lib/domain/levels.ts';
+	import Couronne from './Couronne.svelte';
 	import Button from '#lib/components/Button.svelte';
 	import ChoiceRow from '#lib/components/ChoiceRow.svelte';
 	import Icon from '#lib/components/Icon.svelte';
@@ -34,6 +37,7 @@
 	} = $props();
 	const enAccueil = $derived(accueil && !page.state.explorer);
 	const initiale = $derived((etat.profil.prenom.trim()[0] ?? '?').toUpperCase());
+	const couronne = $derived(niveau(etat.profil.apprisUneFois.length).complet || apercu(page.url, 'france-complete'));
 	/** L'adresse devient /explorer sans changer de page : la carte reste en place, et « retour » ramène l'accueil. */
 	const explorer = () => pushState('/explorer', { explorer: true });
 	$effect(() => {
@@ -163,7 +167,7 @@
 	{#if enAccueil}
 		<div class="haut">
 			<h1 class="app">Apprendre les Territoires Français</h1>
-			<a class="avatar" href="/profil" aria-label="Profil">{initiale}</a>
+			<a class="avatar" href="/profil" aria-label="Profil">{#if couronne}<span class="couronne"><Couronne taille={26} reflet={{ diametre: 44, haut: -13 }} /></span>{/if}{initiale}</a>
 		</div>
 		<div class="modes">
 			<Button variante="explorer" class="large" onclick={explorer}><Icon nom="planisphere" taille={22} />Explorer</Button>
@@ -295,6 +299,7 @@
 	.haut { top: calc(14px + env(safe-area-inset-top)); background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-btn); padding: 10px 62px; }
 	.app { font-size: var(--fs-xl); white-space: normal; text-align: center; }
 	.avatar { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--yellow); box-shadow: var(--shadow-btn-accent); display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink); font-weight: 900; font-size: var(--fs-md); }
+	.couronne { position: absolute; left: 50%; top: -13px; transform: translateX(-50%); z-index: 1; }
 	.modes { bottom: calc(14px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
 	.modes :global(.large) { grid-column: 1 / -1; }
 	.modes :global(.btn) { padding: 0 var(--sp-2); }

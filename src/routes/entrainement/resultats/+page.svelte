@@ -2,10 +2,13 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { apercu } from '#lib/apercu.ts';
 	import Button from '#lib/components/Button.svelte';
+	import Couronne from '#lib/components/Couronne.svelte';
 	import Decor from '#lib/components/Decor.svelte';
 	import IconButton from '#lib/components/IconButton.svelte';
 	import Modal from '#lib/components/Modal.svelte';
+	import NiveauModal from '#lib/components/NiveauModal.svelte';
 	import ScoreRing from '#lib/components/ScoreRing.svelte';
 	import { cleDeTri, libelleType, region, territoire } from '#lib/data/index.ts';
 	import { abandonner, demarrerEntrainement } from '#lib/db/partie.ts';
@@ -16,14 +19,28 @@
 	let s = $state<SessionTerminee | null>(null);
 	let occupe = $state(false);
 	/*
-	 * Niveau gagné, région terminée, nouveaux départements : chacun s'annonce dans sa popup, l'une
-	 * après l'autre, à la première ouverture des résultats. Leurs cartes restent dans la page.
+	 * Niveau gagné, région terminée, nouveaux départements, France complète (les 107 territoires
+	 * appris, en grande pompe) : chacun s'annonce dans sa popup, l'une après l'autre, à la première ouverture des résultats. Leurs cartes restent dans la page.
 	 */
-	type Fete = 'niveau' | 'region' | 'nouveaux';
+	type Fete = 'niveau' | 'region' | 'nouveaux' | 'complete';
 	let fetes = $state<Fete[]>([]);
 	const fermerFete = () => (fetes = fetes.slice(1));
 
+	/** Aperçu de développement : une session inventée, qui vient de franchir un niveau ou d'apprendre le 107e territoire */
+	function inventee(niveauAtteint: number | null): SessionTerminee {
+		const apres = niveauAtteint === null ? TOTAL : niveauAtteint * 10;
+		const progression = ['22', '29', '35', '56'].map((code) => ({ code, types: { nom: 'progres', chefLieu: 'progres', lieu: 'egal' } as const }));
+		return { id: 'apercu', date: new Date().toISOString(), mode: 'entrainement', sousMode: 'histoire', score: 12, total: 12, territoires: ['22', '29', '35', '56'], bilan: { niveauAtteint, apprisAvant: apres - 2, apprisApres: apres, nouveaux: [], caracsApprises: [], progression, regionComplete: null } };
+	}
+
 	onMount(async () => {
+		for (const [nom, n] of [['france-complete', null], ['niveau-10', 10], ['niveau', 3]] as const) {
+			if (apercu(page.url, nom)) {
+				s = inventee(n);
+				fetes = [n === null ? 'complete' : 'niveau'];
+				return;
+			}
+		}
 		const id = page.url.searchParams.get('s');
 		const trouvee = id ? await db.sessions.get(id) : (await db.sessions.orderBy('date').reverse().filter((x) => x.mode === 'entrainement').first());
 		if (!trouvee || !trouvee.bilan) await goto('/entrainement', { replaceState: true });
@@ -32,7 +49,7 @@
 			const b = trouvee.bilan, vues = `fetes:${trouvee.id}`;
 			if (!sessionStorage.getItem(vues)) {
 				sessionStorage.setItem(vues, '1');
-				fetes = [...(b.niveauAtteint !== null ? ['niveau' as const] : []), ...(b.regionComplete ? ['region' as const] : []), ...(b.nouveaux.length ? ['nouveaux' as const] : [])];
+				fetes = [...(b.niveauAtteint !== null ? ['niveau' as const] : []), ...(b.regionComplete ? ['region' as const] : []), ...(b.nouveaux.length ? ['nouveaux' as const] : []), ...(b.apprisAvant < TOTAL && b.apprisApres >= TOTAL ? ['complete' as const] : [])];
 			}
 		}
 	});
@@ -40,7 +57,8 @@
 	const bilan = $derived(s?.bilan);
 	const part = $derived(s && s.total ? s.score / s.total : 0);
 	const titre = $derived(part >= 0.8 ? 'Bravo !' : part >= 0.5 ? 'Bien joué !' : 'On continue !');
-	const niv = $derived(bilan ? niveau(bilan.apprisApres) : null);
+	// la carte du niveau gagné : celle des 107 territoires a la sienne, « France complète »
+	const niv = $derived(bilan ? niveau(Math.min(bilan.apprisApres, TOTAL - 1)) : null);
 	const palier = $derived(bilan ? prochainPalier(bilan.apprisApres) : null);
 
 	const COLONNES: { type: TypeCarac; titre: string }[] = [
@@ -85,14 +103,18 @@
 		<div class="cartes">
 			{#if bilan.niveauAtteint !== null && niv}
 				<section class="card niveau">
-					<div class="medaille"><span class="niv">{niv.niveau === 10 ? 'MAX' : 'NIV.'}</span>{#if niv.niveau < 10}<span class="chiffre">{niv.niveau}</span>{/if}</div>
+					<div class="medaille"><span class="niv">NIV.</span><span class="chiffre">{niv.niveau}</span></div>
 					<div class="corps">
-						<h2>{niv.niveau === 10 ? 'Niveau Max atteint !' : `Niveau ${niv.niveau} atteint !`}</h2>
+						<h2>Niveau {niv.niveau} atteint !</h2>
 						<div class="doux">Vous êtes maintenant <strong>{niv.titre}</strong></div>
 						<div class="jauge"><div style:width="{(bilan.apprisApres / TOTAL) * 100}%"></div></div>
 						<div class="mini">{bilan.apprisApres} / {TOTAL} territoires{#if palier} · prochain palier : {palier.seuil}{/if}</div>
 					</div>
 				</section>
+			{/if}
+
+			{#if bilan.apprisAvant < TOTAL && bilan.apprisApres >= TOTAL}
+				<section class="card ligne"><span class="pastille"><Couronne taille={26} /></span><div><h2>France complète</h2><div class="texte">Vous êtes <strong>{niveau(TOTAL).titre}</strong> : la couronne orne votre profil.</div></div></section>
 			{/if}
 
 			{#if bilan.regionComplete}
@@ -149,16 +171,8 @@
 		</div>
 	</div>
 
-	{#if fetes[0] === 'niveau' && niv}
-		<Modal label="Nouveau niveau" centre onfermer={fermerFete}>
-			<div class="fete">
-				<div class="medaille grande"><span class="niv">{niv.niveau === 10 ? 'MAX' : 'NIV.'}</span>{#if niv.niveau < 10}<span class="chiffre">{niv.niveau}</span>{/if}</div>
-				<h2 class="titre-fete">{niv.niveau === 10 ? 'Niveau Max atteint !' : `Niveau ${niv.niveau} atteint !`}</h2>
-				<p class="texte-fete">Vous êtes maintenant <strong>{niv.titre}</strong>.</p>
-				<p class="mention">{bilan.apprisApres} / {TOTAL} territoires appris{palier ? ` · prochain palier : ${palier.seuil}` : ''}</p>
-				<Button onclick={fermerFete}>Continuer</Button>
-			</div>
-		</Modal>
+	{#if fetes[0] === 'complete' || fetes[0] === 'niveau'}
+		<NiveauModal appris={bilan.apprisApres} complete={fetes[0] === 'complete'} annonce onfermer={fermerFete} />
 	{:else if fetes[0] === 'region' && bilan.regionComplete}
 		<Modal label="Région complète" centre onfermer={fermerFete}>
 			<div class="fete">
@@ -189,10 +203,9 @@
 	.fete { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); }
 	.fete :global(.btn) { align-self: stretch; margin-top: var(--sp-3); }
 	.medaille.grande { width: 96px; height: 96px; margin-bottom: var(--sp-2); animation: pop 0.45s ease-out; }
-	.medaille.grande .niv { font-size: var(--fs-sm); }
-	.medaille.grande .chiffre { font-size: var(--fs-hero); }
 	.medaille.etoile, .medaille.jaune { background: var(--yellow-tint); color: var(--yellow-ink); font-size: var(--fs-hero); font-weight: 900; }
 	.titre-fete { font-size: var(--fs-xl); font-weight: 900; }
+
 	.texte-fete { font-size: var(--fs-md); font-weight: 700; }
 	.mention { font-size: var(--fs-sm); font-weight: 700; color: var(--muted); }
 	.debloques { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); max-height: 40dvh; overflow-y: auto; }

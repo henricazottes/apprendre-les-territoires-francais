@@ -1,7 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Header from '#lib/components/Header.svelte';
+	import { page } from '$app/state';
+	import { apercu } from '#lib/apercu.ts';
+	import Couronne from '#lib/components/Couronne.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import NiveauModal from '#lib/components/NiveauModal.svelte';
 	import IconButton from '#lib/components/IconButton.svelte';
 	import MapView from '#lib/components/MapView.svelte';
 	import TerritoryTile from '#lib/components/TerritoryTile.svelte';
@@ -27,8 +31,12 @@
 		pret = true;
 	});
 
-	const appris = $derived(etat.profil.apprisUneFois.length);
+	// aperçu de développement : le profil de qui a tout appris
+	const appris = $derived(apercu(page.url, 'france-complete') ? TOTAL : etat.profil.apprisUneFois.length);
+	let popupNiveau = $state(false);
 	const niv = $derived(niveau(appris));
+	// la couronne : tout appris, donc toutes les régions finies et le niveau Max atteint
+	const couronne = $derived(niv.complet);
 	// Les paliers sont espacés régulièrement sur la jauge, y compris le dernier (100 → 107)
 	const position = (n: number) => {
 		const i = PALIERS.findLastIndex((p) => p <= n);
@@ -82,7 +90,7 @@
 	</Header>
 
 	<div class="identite">
-		<div class="avatar">{(etat.profil.prenom.trim()[0] ?? '?').toUpperCase()}</div>
+		<button type="button" class="avatar" aria-label="Voir mon niveau : {niv.libelle}" onclick={() => (popupNiveau = true)}>{#if couronne}<span class="couronne"><Couronne taille={44} reflet={{ diametre: 64, haut: -24 }} /></span>{/if}{(etat.profil.prenom.trim()[0] ?? '?').toUpperCase()}</button>
 		<h2>{etat.profil.prenom}</h2>
 	</div>
 
@@ -160,12 +168,16 @@
 </div>
 
 
+{#if popupNiveau}<NiveauModal {appris} onfermer={() => (popupNiveau = false)} />{/if}
+
 <style>
 	.profil { padding-bottom: 24px; gap: var(--sp-4); }
 	.profil > :global(*:not(header)) { margin-left: var(--page-x); margin-right: var(--page-x); }
 	.profil :global(.droite) { margin-left: auto; }
 	.identite { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); text-align: center; }
-	.avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--yellow); display: flex; align-items: center; justify-content: center; font-size: var(--fs-xxl); font-weight: 900; flex: none; }
+	.couronne { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); z-index: 1; }
+	.identite:has(.couronne) { padding-top: 18px; }
+	.avatar { position: relative; border: 0; padding: 0; color: var(--ink); cursor: pointer; width: 64px; height: 64px; border-radius: 50%; background: var(--yellow); display: flex; align-items: center; justify-content: center; font-size: var(--fs-xxl); font-weight: 900; flex: none; }
 	.identite h2 { font-size: var(--fs-xl); font-weight: 900; overflow-wrap: anywhere; }
 
 	.compteur { padding: 14px 14px 12px; }

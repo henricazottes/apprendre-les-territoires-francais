@@ -189,8 +189,8 @@ Le compteur de référence est le nombre de territoires appris au moins une fois
 | 70 | 7 | Navigateur |
 | 80 | 8 | Géographe |
 | 90 | 9 | Cartographe |
-| 100 | 10 | Niveau Max |
-| 107 | — | France complète (dernier palier du stepper, sans niveau supplémentaire) |
+| 100 | 10 | Grand Cartographe |
+| 107 | Max | Cartographe Légendaire : la France est complète (dernier palier du stepper). L’avatar porte une couronne et un reflet le traverse |
 
 Il n’y a pas de succès ni de badges.
 
@@ -294,7 +294,7 @@ Après l’onboarding, l’utilisateur arrive sur le choix de sa première régi
 
 | Code | Écran | Contenu et règles |
 | --- | --- | --- |
-| 6 | Profil | Avatar centré, prénom en dessous (il se modifie dans les réglages) ; carte du niveau : son nom en grand (« Niveau 1 · Promeneur »), un palier tous les 10, puis « 19 / 107 territoires appris » ; « Ma carte » (Hexagone puis Outre-mer) colorée par statut, avec légende et régions complètes entourées de turquoise avec une coche ; « Progression » : calendrier du mois avec flèches |
+| 6 | Profil | Avatar centré, prénom en dessous (il se modifie dans les réglages) ; toucher l’avatar ouvre la popup du niveau en cours ; à 107 territoires appris, l’avatar porte une couronne et un reflet le traverse (sur l’accueil aussi) ; carte du niveau : son nom en grand (« Niveau 1 · Promeneur »), un palier tous les 10, puis « 19 / 107 territoires appris » ; « Ma carte » (Hexagone puis Outre-mer) colorée par statut, avec légende et régions complètes entourées de turquoise avec une coche ; « Progression » : calendrier du mois avec flèches |
 | 6 bis | Profil vide | 0 / 107, Débutant, carte grise, message à la place du calendrier |
 | 6 ter | Outre-mer complet | Pastille turquoise avec coche à droite du titre « Outre-mer » |
 | 6c | Réglages | Prénom ; Sons ; Vibrations ; Exporter ; Importer ; À propos (mise à jour, crédits) ; Réinitialiser la progression, en rouge danger |
@@ -316,7 +316,7 @@ Après l’onboarding, l’utilisateur arrive sur le choix de sa première régi
 | 2f | Départements d’une région | Popup à cases à cocher pour affiner une région |
 | 3 | Paramètres | Indice de départ (radios : Numéro, Nom, Préfecture, Lieu, Aléatoire) ; Réponses attendues (cases : Numéro, Nom, Préfecture, Lieu, Toutes les autres) ; Mode de réponse (Auto, QCM, Saisie libre) ; Questions par session ; Réglages avancés (taille des lots, seuil de déblocage) |
 | 4a à 4f | Session | Voir « Questions » |
-| 5 | Résultats | Dans l’ordre : anneau du score et décor ; carte « Niveau atteint » si un palier est franchi ; « Région complète » si la région est finie ; « Nouveaux départements » si un lot se débloque (ces trois événements s’annoncent d’abord chacun dans une popup, l’une après l’autre, à la première ouverture des résultats ; leurs cartes restent dans la page) ; « Caractéristiques apprises » avec leur liste si au moins une ; « Progression par département », toujours affichée ; « Nouvelle session » |
+| 5 | Résultats | Dans l’ordre : anneau du score et décor ; carte « Niveau atteint » si un palier est franchi ; « Région complète » si la région est finie ; « Nouveaux départements » si un lot se débloque (ces événements s’annoncent d’abord chacun dans une popup, l’une après l’autre, à la première ouverture des résultats ; leurs cartes restent dans la page) ; au 107e territoire appris, carte et popup « France complète » : médaille d’or « NIV. MAX » couronnée, rayons, étincelles et confettis, « Vous êtes maintenant : Cartographe Légendaire ! » (sans animation si le système demande moins de mouvement) ; « Caractéristiques apprises » avec leur liste si au moins une ; « Progression par département », toujours affichée ; « Nouvelle session » |
 | 5 ter | Résultats sans nouveauté | Score et tableau de progression seulement |
 
 Le tableau « Progression par département » a une ligne par territoire de la session et une colonne par caractéristique posée : ▲ en progrès, = inchangé. Les régressions ne sont pas mises en avant. La première colonne reste fixe et le tableau défile horizontalement.
